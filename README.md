@@ -35,10 +35,11 @@ The system integrates:
 
 ## Installation
 
-### Step 1 — Clone or extract the project
+### Step 1 — Clone the repository
 
-```
-cd path\to\SmartCompta_AI
+```bash
+git clone https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI.git
+cd SmartCompta_AI
 ```
 
 ### Step 2 — Create a virtual environment
