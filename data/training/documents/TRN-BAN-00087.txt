@@ -1,0 +1,16 @@
+== RELEVÉ MENSUEL ==
+Établissement: ATTIJARIWAFA BANK
+Numéro de compte: MA40 0045 0090 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ BENSOUDA COMMERCE
+Mois: 01/03/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/03/2025: 14 597 MAD
+Transactions du mois:
+06/02/2026  INTERETS CREDITEURS                        19 986                      68 939
+26/12/2026  VIREMENT RECU REF6290                      18 983                     179 618
+28/10/2026  FRAIS BANCAIRES                                          78 645        98 608
+24/08/2026  COTISATION ASSURANCE                                                   24 781
+28/05/2026  VIR SEPA FOURNISSEUR REF6716                             28 687       177 960
+06/08/2026  VIR SEPA FOURNISSEUR REF8559               12 777                     188 618
+08/05/2026  CHEQUE N°730347                             2 440                      14 392
+Solde au 28/03/2025: 271 366 MAD

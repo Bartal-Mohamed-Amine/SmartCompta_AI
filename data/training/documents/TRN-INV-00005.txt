@@ -1,0 +1,13 @@
+FACTURE
+N° ZEP-389-9036
+Date : 17/06/2026
+Fournisseur : ZEPHYR INFORMATIQUE
+Client : ÉTABLISSEMENTS FILALI
+Description : Impression et édition
+Quantité : 2 | Prix unitaire HT : 2535 MAD
+Total HT : 29177 MAD
+TVA 20% : 5835.4 MAD
+TOTAL TTC : 35012.4 MAD
+Mode de règlement : Virement bancaire
+Référence : REF37936
+Échéance : 22/02/2026

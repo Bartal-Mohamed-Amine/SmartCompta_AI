@@ -13,25 +13,6 @@ build/
 .ruff_cache/
 *.log
 
-# Generated data (keep structure, ignore generated files)
-data/evaluation/invoices/pdf/*.pdf
-data/evaluation/invoices/images/*.jpg
-data/evaluation/bank_statements/pdf/*.pdf
-data/evaluation/bank_statements/images/*.jpg
-data/evaluation/other_documents/*.pdf
-data/evaluation/other_documents/*.jpg
-data/training/documents/*.txt
-data/exports/*.xlsx
-models/*.joblib
-
-# Keep ground truth and manifests in git for reference
-# data/evaluation/ground_truth/
-# data/evaluation/manifests/
-# data/training/labels/
-
-# Reports
-reports/*.json
-
 # IDE
 .vscode/
 .idea/

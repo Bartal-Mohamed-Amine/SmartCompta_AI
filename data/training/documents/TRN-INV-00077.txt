@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: MAG-910-9578
+Fournisseur: MAGHREB CONSULTING GROUP
+Adresse: 41 Rue Anfa, Casablanca
+RC: RC-850673-CASABLANCA
+Client: COOPÉRATIVE AMAZIGH
+Date émission: 16/08/2026 | Date échéance: 03/08/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Restauration d'entre     3     4038    10934
+-----------------------------------------
+Total HT: 10934 MAD
+TVA 7%: 765.38 MAD
+TOTAL TTC: 11699.38 MAD
+Mode règlement: Virement bancaire

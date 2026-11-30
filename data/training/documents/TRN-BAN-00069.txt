@@ -1,0 +1,22 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BANQUE POPULAIRE RÉGION CENTRE
+Account Holder: GROUPE BENKIRANE SA
+Account Number: MA40 0018 0036 0000 1234 5678
+Statement Period: 01/04/2025 to 28/04/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 25 560 MAD
+
+TRANSACTIONS:
+16/09/2026  COMMISSION VIREMENT                        10 690                      59 615
+21/05/2026  CHEQUE N°285492                            19 482                     162 605
+17/02/2026  FRAIS BANCAIRES                            10 609                     196 931
+08/10/2026  VIREMENT RECU REF3855                       6 063                      85 300
+21/06/2026  VIREMENT RECU REF6822                      13 387                      34 296
+21/10/2026  DEPOT ESPECES                                                          52 146
+23/12/2026  CHEQUE N°565912                             8 077                      94 704
+08/11/2026  REMISE CHEQUE REF6365                                                 195 056
+18/11/2026  VERSEMENT CLIENT REF3050                                 24 916       117 206
+14/10/2026  VERSEMENT CLIENT REF7737                                 75 087        58 868
+
+Closing Balance: 56 669 MAD

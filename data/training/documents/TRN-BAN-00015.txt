@@ -1,0 +1,20 @@
+RELEVÉ DE COMPTE
+Banque: CRÉDIT DU MAROC
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Compte: MA40 0011 0022 0000 1234 5678
+Période: 01/12/2024 au 28/12/2024
+Devise: MAD
+Solde d'ouverture: 180 956 MAD
+-----------------------------------------
+08/09/2026  VIREMENT ENTRANT REF1229                                  5 746       126 580
+11/07/2026  VIREMENT ENTRANT REF3500                                 53 867       186 843
+26/11/2026  VIREMENT RECU REF2441                       7 485                      48 052
+25/07/2026  VIREMENT ENTRANT REF2541                   19 350                     183 364
+16/07/2026  FRAIS BANCAIRES                             8 022                     104 184
+04/02/2026  COMMISSION VIREMENT                        19 603                      85 922
+28/07/2026  CHEQUE N°303809                                          37 441        52 453
+14/04/2026  COMMISSION VIREMENT                         5 474                     147 195
+21/11/2026  COTISATION ASSURANCE                        1 098                      44 948
+24/01/2026  COTISATION ASSURANCE                        7 869                      66 863
+-----------------------------------------
+Solde de clôture: 70 783 MAD

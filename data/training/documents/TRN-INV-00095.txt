@@ -1,0 +1,13 @@
+FACTURE
+N° SAH-142-5154
+Date : 23/10/2026
+Fournisseur : SAHARA IMPORT EXPORT
+Client : SOCIÉTÉ BENSOUDA COMMERCE
+Description : Audit qualité
+Quantité : 5 | Prix unitaire HT : 331 MAD
+Total HT : 38111 MAD
+TVA 20% : 7622.2 MAD
+TOTAL TTC : 45733.2 MAD
+Mode de règlement : Virement bancaire
+Référence : REF82601
+Échéance : 25/11/2026

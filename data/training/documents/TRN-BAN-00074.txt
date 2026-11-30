@@ -1,0 +1,17 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BMCE BANK OF AFRICA
+Account Holder: COOPÉRATIVE AMAZIGH
+Account Number: MA40 0006 0012 0000 1234 5678
+Statement Period: 01/12/2026 to 28/12/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 102 493 MAD
+
+TRANSACTIONS:
+06/01/2026  COMMISSION VIREMENT                         8 652                     193 916
+12/02/2026  CHEQUE N°561977                            19 593                      51 640
+09/10/2026  COTISATION ASSURANCE                                     49 783       164 665
+17/02/2026  VIR SEPA FOURNISSEUR REF3993                3 140                      82 682
+07/04/2026  VIREMENT ENTRANT REF3370                   15 834                     132 365
+
+Closing Balance: 53 919 MAD

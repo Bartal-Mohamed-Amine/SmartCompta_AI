@@ -1,0 +1,13 @@
+FACTURE
+N° RIA-429-9165
+Date : 27/02/2026
+Fournisseur : RIAD SERVICES SARL
+Client : COOPÉRATIVE AMAZIGH
+Description : Restauration d'entreprise
+Quantité : 2 | Prix unitaire HT : 4807 MAD
+Total HT : 4321 MAD
+TVA 10% : 432.1 MAD
+TOTAL TTC : 4753.1 MAD
+Mode de règlement : Chèque
+Référence : REF37251
+Échéance : 16/08/2026

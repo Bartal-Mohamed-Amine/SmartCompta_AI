@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-446-3022
+Acheteur: SOCIÉTÉ BENSOUDA COMMERCE
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Date commande: 17/11/2026
+Désignation: Développement informatique
+Quantité commandée: 15
+Prix unitaire indicatif: 1095 MAD
+Montant estimé: 34165 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.

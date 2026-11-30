@@ -1,0 +1,14 @@
+Relevé bancaire — CFG BANK
+Compte MA40 0028 0056 0000 1234 5678 — ENTREPRISE NADORI
+Du 01/11/2026 au 28/11/2026
+Solde initial: 102 184 MAD | Solde final: 145 308 MAD
+25/11/2026  COMMISSION VIREMENT                        19 283                     126 239
+14/03/2026  REGLEMENT FACTURE REF4097                   4 951                     182 886
+01/10/2026  VIR SEPA FOURNISSEUR REF4852               11 711                     116 513
+04/09/2026  COMMISSION VIREMENT                        15 415                      88 831
+10/02/2026  VIREMENT RECU REF2159                       5 582                      99 653
+19/09/2026  CHEQUE N°213836                                          60 247        25 258
+17/10/2026  VIREMENT RECU REF1106                      15 040                      28 278
+19/02/2026  FRAIS BANCAIRES                            14 801                      89 538
+15/09/2026  VIREMENT ENTRANT REF8919                    7 722                      91 419
+01/04/2026  PRLV FOURNISSEUR REF4355                                 58 099       106 205

@@ -1,0 +1,17 @@
+== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0037 0074 0000 1234 5678
+Titulaire du compte: GROUPE ALAMI HOLDING
+Mois: 01/04/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/04/2025: 11 439 MAD
+Transactions du mois:
+24/01/2026  COTISATION ASSURANCE                       10 427                     119 637
+15/01/2026  COTISATION ASSURANCE                       11 920                      34 323
+25/02/2026  FRAIS TENUE COMPTE                                       64 088       161 998
+09/02/2026  REGLEMENT FACTURE REF3327                                              68 119
+09/11/2026  VIR SEPA FOURNISSEUR REF7837                             38 318       193 279
+24/09/2026  INTERETS CREDITEURS                         6 873                      65 046
+14/01/2026  PRLV FOURNISSEUR REF3048                                              181 264
+12/10/2026  VIREMENT ENTRANT REF5378                   19 625                     163 845
+Solde au 28/04/2025: 120 173 MAD

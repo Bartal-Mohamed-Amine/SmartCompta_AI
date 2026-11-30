@@ -1,0 +1,15 @@
+BANQUE BANQUE POPULAIRE RÉGION CENTRE | Cpte MA40 0040 0080 0000 1234 5678
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Période: 01/02/2025 - 28/02/2025
+Solde ouv.: 258 392 | Clôture: 192 405 MAD
+27/09/2026  INTERETS CREDITEURS                        12 624                     121 206
+06/09/2026  DEPOT ESPECES                                            44 400        51 208
+21/04/2026  REGLEMENT FACTURE REF2619                                47 769       118 475
+28/01/2026  FRAIS TENUE COMPTE                         11 917                      73 013
+19/03/2026  FRAIS TENUE COMPTE                         13 770                      52 722
+04/12/2026  FRAIS TENUE COMPTE                         15 099                      15 296
+25/12/2026  VIREMENT RECU REF8612                                    69 487       100 344
+05/12/2026  FRAIS TENUE COMPTE                                       15 471       129 911
+11/08/2026  FRAIS TENUE COMPTE                                                    187 901
+06/03/2026  FRAIS TENUE COMPTE                         11 521                     172 634
+16/08/2026  VIREMENT RECU REF8217                      19 970                     134 565

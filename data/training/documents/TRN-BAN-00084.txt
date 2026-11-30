@@ -1,0 +1,16 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: GROUPE BENKIRANE SA
+Account Number: MA40 0039 0078 0000 1234 5678
+Statement Period: 01/05/2024 to 28/05/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 166 532 MAD
+
+TRANSACTIONS:
+04/10/2026  CHEQUE N°885780                             1 778                      27 974
+12/06/2026  VERSEMENT CLIENT REF5379                   14 456                     118 848
+01/07/2026  CHEQUE N°189981                            13 476                     148 009
+07/05/2026  FRAIS TENUE COMPTE                          9 430                     142 332
+
+Closing Balance: 225 873 MAD

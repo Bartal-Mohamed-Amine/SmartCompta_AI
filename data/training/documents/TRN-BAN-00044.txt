@@ -1,0 +1,23 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: ATTIJARIWAFA BANK
+Account Holder: COMPAGNIE TAZI & ASSOCIÉS
+Account Number: MA40 0039 0078 0000 1234 5678
+Statement Period: 01/01/2026 to 28/01/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 281 584 MAD
+
+TRANSACTIONS:
+09/09/2026  PRLV FOURNISSEUR REF7259                    1 384                      95 269
+17/05/2026  VIREMENT RECU REF9773                      14 332                      56 342
+10/12/2026  VIREMENT RECU REF9435                       6 897                      19 487
+21/09/2026  COMMISSION VIREMENT                        11 601                      94 599
+05/07/2026  VIREMENT RECU REF6497                                    40 649       170 893
+27/03/2026  COMMISSION VIREMENT                        18 814                     193 676
+23/10/2026  FRAIS TENUE COMPTE                         19 050                     198 495
+06/07/2026  COMMISSION VIREMENT                         3 979                     121 424
+10/01/2026  REMISE CHEQUE REF4953                                    11 943       127 026
+23/07/2026  VERSEMENT CLIENT REF9625                   15 795                     140 799
+02/03/2026  FRAIS TENUE COMPTE                                       42 388       194 017
+
+Closing Balance: 53 364 MAD

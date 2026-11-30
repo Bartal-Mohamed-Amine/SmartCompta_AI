@@ -1,0 +1,21 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CIH BANK
+Account Holder: GROUPE BENKIRANE SA
+Account Number: MA40 0021 0042 0000 1234 5678
+Statement Period: 01/07/2026 to 28/07/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 222 567 MAD
+
+TRANSACTIONS:
+02/12/2026  COTISATION ASSURANCE                       10 267                     170 683
+21/03/2026  REGLEMENT FACTURE REF8075                   1 888                      93 137
+06/07/2026  VIREMENT RECU REF5936                      11 026                     138 927
+24/10/2026  INTERETS CREDITEURS                        15 140                      24 574
+24/06/2026  VIREMENT ENTRANT REF2052                    4 882                     193 776
+05/01/2026  VERSEMENT CLIENT REF1640                                 25 147       126 968
+03/01/2026  REMISE CHEQUE REF3120                                    20 300       192 500
+21/08/2026  VIREMENT ENTRANT REF8409                      840                     158 961
+03/09/2026  FRAIS BANCAIRES                               444                     137 741
+
+Closing Balance: 200 524 MAD

@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: GAM-156-7138
+Fournisseur: GAMMA TECH INDUSTRIES
+Adresse: 159 Rue Hassan II, Casablanca
+RC: RC-565319-CASABLANCA
+Client: GROUPE ALAMI HOLDING
+Date émission: 16/12/2026 | Date échéance: 04/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Travaux de peinture     13      569    34730
+-----------------------------------------
+Total HT: 34730 MAD
+TVA 7%: 2431.1 MAD
+TOTAL TTC: 37161.1 MAD
+Mode règlement: Espèces

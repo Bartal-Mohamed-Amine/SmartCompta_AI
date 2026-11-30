@@ -1,0 +1,11 @@
+BANQUE SOCIÉTÉ GÉNÉRALE MAROC | Cpte MA40 0041 0082 0000 1234 5678
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Période: 01/10/2026 - 28/10/2026
+Solde ouv.: 204 708 | Clôture: 195 475 MAD
+21/08/2026  CHEQUE N°998163                            16 780                      51 434
+28/12/2026  VIR SEPA FOURNISSEUR REF1914                9 978                     150 643
+17/09/2026  INTERETS CREDITEURS                                      50 323        98 531
+12/10/2026  REMISE CHEQUE REF5650                                    77 546        81 508
+15/11/2026  DEPOT ESPECES                              11 521                      91 599
+06/12/2026  VIR SEPA FOURNISSEUR REF3802                             49 788        12 996
+12/01/2026  REGLEMENT FACTURE REF4554                   2 602                      15 893

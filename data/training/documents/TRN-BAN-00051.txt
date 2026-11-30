@@ -1,0 +1,8 @@
+Relevé bancaire — CFG BANK
+Compte MA40 0002 0004 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/09/2025 au 28/09/2025
+Solde initial: 114 120 MAD | Solde final: 10 889 MAD
+13/05/2026  VIREMENT ENTRANT REF8988                    2 441                      60 741
+23/12/2026  VIR SEPA FOURNISSEUR REF1405               19 300                      55 927
+24/03/2026  VIREMENT RECU REF8022                       2 287                      62 153
+15/02/2026  DEPOT ESPECES                                            53 876       192 485

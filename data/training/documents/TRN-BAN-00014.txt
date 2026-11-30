@@ -1,0 +1,21 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CFG BANK
+Account Holder: COOPÉRATIVE AMAZIGH
+Account Number: MA40 0016 0032 0000 1234 5678
+Statement Period: 01/08/2024 to 28/08/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 94 196 MAD
+
+TRANSACTIONS:
+27/02/2026  VIR SEPA FOURNISSEUR REF6991               10 748                      77 273
+12/08/2026  REGLEMENT FACTURE REF2321                  16 945                      11 143
+04/09/2026  COTISATION ASSURANCE                       16 807                      14 901
+27/11/2026  COMMISSION VIREMENT                                                   130 689
+18/07/2026  INTERETS CREDITEURS                         2 282                     118 421
+07/01/2026  PRLV FOURNISSEUR REF5650                   13 536                      34 136
+11/11/2026  REGLEMENT FACTURE REF6598                   8 342                     180 571
+13/08/2026  COMMISSION VIREMENT                        12 357                      70 173
+11/06/2026  CHEQUE N°262559                               672                     116 812
+
+Closing Balance: 33 852 MAD

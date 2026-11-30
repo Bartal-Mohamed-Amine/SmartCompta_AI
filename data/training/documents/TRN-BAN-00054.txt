@@ -1,0 +1,22 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CIH BANK
+Account Holder: SOCIÉTÉ BENSOUDA COMMERCE
+Account Number: MA40 0016 0032 0000 1234 5678
+Statement Period: 01/09/2025 to 28/09/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 252 641 MAD
+
+TRANSACTIONS:
+04/03/2026  FRAIS BANCAIRES                               465                      45 122
+26/08/2026  REMISE CHEQUE REF6528                       2 092                     145 869
+25/02/2026  CHEQUE N°886229                            12 192                     129 234
+03/02/2026  VIR SEPA FOURNISSEUR REF8982                                          149 748
+01/12/2026  VIR SEPA FOURNISSEUR REF3819               17 307                      96 696
+22/05/2026  VIREMENT ENTRANT REF3287                   10 813                      10 034
+28/12/2026  REGLEMENT FACTURE REF6777                  19 749                     143 741
+27/06/2026  INTERETS CREDITEURS                                      49 587        18 911
+14/08/2026  VIREMENT ENTRANT REF9112                                               21 194
+03/08/2026  FRAIS TENUE COMPTE                          6 476                     123 014
+
+Closing Balance: 84 973 MAD

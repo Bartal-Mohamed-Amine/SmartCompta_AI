@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: IST-218-9986
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 180 Rue Anfa, Casablanca
+RC: RC-616520-CASABLANCA
+Client: GROUPE ALAMI HOLDING
+Date émission: 11/03/2026 | Date échéance: 28/07/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Impression et éditio     6     3204    32803
+-----------------------------------------
+Total HT: 32803 MAD
+TVA 20%: 6560.6 MAD
+TOTAL TTC: 39363.6 MAD
+Mode règlement: Chèque

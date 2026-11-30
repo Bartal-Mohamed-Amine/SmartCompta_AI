@@ -1,0 +1,15 @@
+== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0032 0064 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ ALAOUI IMPORT
+Mois: 01/02/2024
+Devise: Dirham Marocain (MAD)
+Solde au 01/02/2024: 10 484 MAD
+Transactions du mois:
+06/05/2026  CHEQUE N°112694                            10 724                      75 478
+23/03/2026  FRAIS TENUE COMPTE                          7 210                      94 873
+24/10/2026  CHEQUE N°804160                             8 970                     141 911
+25/01/2026  VIREMENT ENTRANT REF8229                                              171 620
+10/01/2026  INTERETS CREDITEURS                                                    36 034
+24/03/2026  VERSEMENT CLIENT REF9802                    2 336                      68 947
+Solde au 28/02/2024: 277 038 MAD

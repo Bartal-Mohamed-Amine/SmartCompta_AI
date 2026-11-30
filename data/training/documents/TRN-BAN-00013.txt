@@ -1,0 +1,9 @@
+BANQUE BANQUE CENTRALE DU MAROC | Cpte MA40 0026 0052 0000 1234 5678
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Période: 01/12/2025 - 28/12/2025
+Solde ouv.: 33 015 | Clôture: 190 928 MAD
+22/01/2026  FRAIS BANCAIRES                                                       130 255
+13/01/2026  REGLEMENT FACTURE REF4770                                28 880        42 180
+23/11/2026  DEPOT ESPECES                              14 074                     191 426
+04/06/2026  INTERETS CREDITEURS                         7 389                      69 791
+07/08/2026  REGLEMENT FACTURE REF5260                  13 224                      72 746

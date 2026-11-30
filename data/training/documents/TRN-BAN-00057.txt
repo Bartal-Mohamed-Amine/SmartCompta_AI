@@ -1,0 +1,17 @@
+== RELEVÉ MENSUEL ==
+Établissement: ATTIJARIWAFA BANK
+Numéro de compte: MA40 0029 0058 0000 1234 5678
+Titulaire du compte: COMPAGNIE TAZI & ASSOCIÉS
+Mois: 01/12/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/12/2026: 117 824 MAD
+Transactions du mois:
+03/07/2026  CHEQUE N°894224                             1 687                     140 396
+25/09/2026  INTERETS CREDITEURS                                                   162 615
+24/07/2026  CHEQUE N°558725                             4 144                     141 382
+17/10/2026  VIR SEPA FOURNISSEUR REF6255                  730                      27 587
+13/08/2026  VERSEMENT CLIENT REF1036                                 68 283        31 186
+10/02/2026  VIREMENT ENTRANT REF2174                    3 059                     157 191
+05/03/2026  CHEQUE N°111801                                          51 560       108 711
+16/04/2026  FRAIS BANCAIRES                                          47 087       131 517
+Solde au 28/12/2026: 240 886 MAD

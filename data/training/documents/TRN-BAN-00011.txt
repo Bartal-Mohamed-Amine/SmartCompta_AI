@@ -1,0 +1,11 @@
+Relevé bancaire — BANQUE CENTRALE DU MAROC
+Compte MA40 0023 0046 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/03/2025 au 28/03/2025
+Solde initial: 91 106 MAD | Solde final: 188 031 MAD
+27/10/2026  VERSEMENT CLIENT REF7134                    4 756                      35 758
+17/02/2026  REGLEMENT FACTURE REF7067                                              39 819
+09/01/2026  COTISATION ASSURANCE                                                  118 578
+22/03/2026  DEPOT ESPECES                               5 931                     174 198
+09/06/2026  VIR SEPA FOURNISSEUR REF5409               14 761                      73 250
+09/12/2026  DEPOT ESPECES                              14 468                     129 957
+23/12/2026  FRAIS BANCAIRES                            12 502                      10 130

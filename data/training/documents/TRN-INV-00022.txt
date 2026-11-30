@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: IST-952-4885
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 88 Rue Mohammed V, Casablanca
+RC: RC-821799-CASABLANCA
+Client: SOCIÉTÉ LALAMI FRÈRES
+Date émission: 23/09/2026 | Date échéance: 02/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Conseil en gestion      14      471    35842
+-----------------------------------------
+Total HT: 35842 MAD
+TVA 10%: 3584.2 MAD
+TOTAL TTC: 39426.2 MAD
+Mode règlement: Virement bancaire

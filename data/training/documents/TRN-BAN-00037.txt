@@ -1,0 +1,18 @@
+== RELEVÉ MENSUEL ==
+Établissement: CFG BANK
+Numéro de compte: MA40 0022 0044 0000 1234 5678
+Titulaire du compte: GROUPE ALAMI HOLDING
+Mois: 01/05/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/05/2026: 244 219 MAD
+Transactions du mois:
+01/01/2026  REGLEMENT FACTURE REF5447                  11 227                     128 772
+11/12/2026  COTISATION ASSURANCE                                     70 753       123 843
+26/11/2026  VERSEMENT CLIENT REF4470                   16 611                     186 841
+22/02/2026  VERSEMENT CLIENT REF5707                    2 806                     195 059
+14/01/2026  DEPOT ESPECES                               5 506                     178 242
+10/12/2026  COMMISSION VIREMENT                         9 563                      55 014
+13/04/2026  COTISATION ASSURANCE                          807                      71 885
+06/05/2026  FRAIS BANCAIRES                            16 734                      40 941
+21/05/2026  CHEQUE N°772026                            15 851                     168 312
+Solde au 28/05/2026: 167 841 MAD

@@ -1,0 +1,14 @@
+Relevé bancaire — BANQUE POPULAIRE RÉGION CENTRE
+Compte MA40 0017 0034 0000 1234 5678 — SOCIÉTÉ ALAOUI IMPORT
+Du 01/01/2024 au 28/01/2024
+Solde initial: 150 439 MAD | Solde final: 38 596 MAD
+19/08/2026  FRAIS BANCAIRES                            15 696                     158 802
+10/01/2026  REMISE CHEQUE REF4438                                     2 897        47 820
+24/11/2026  COMMISSION VIREMENT                                      68 773       113 858
+09/12/2026  DEPOT ESPECES                               4 492                      52 653
+27/02/2026  FRAIS TENUE COMPTE                         11 220                     147 910
+15/11/2026  CHEQUE N°911966                             2 492                     102 989
+22/04/2026  FRAIS BANCAIRES                             6 744                      54 122
+24/12/2026  INTERETS CREDITEURS                         1 305                      87 834
+10/04/2026  VIREMENT ENTRANT REF4413                   11 487                     112 819
+14/09/2026  VIREMENT RECU REF9346                      16 993                     148 693

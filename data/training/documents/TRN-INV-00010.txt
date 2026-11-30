@@ -1,0 +1,13 @@
+FACTURE
+N° FLA-773-9003
+Date : 02/01/2026
+Fournisseur : FLANDRE ELECTRONIQUE MA
+Client : SOCIÉTÉ ALAOUI IMPORT
+Description : Services juridiques
+Quantité : 18 | Prix unitaire HT : 2105 MAD
+Total HT : 19954 MAD
+TVA 10% : 1995.4 MAD
+TOTAL TTC : 21949.4 MAD
+Mode de règlement : Virement bancaire
+Référence : REF53242
+Échéance : 26/04/2026

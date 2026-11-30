@@ -1,0 +1,13 @@
+FACTURE
+N° ATL-680-8419
+Date : 18/01/2026
+Fournisseur : ATLAS DISTRIBUTION
+Client : SOCIÉTÉ BENSOUDA COMMERCE
+Description : Fournitures médicales
+Quantité : 18 | Prix unitaire HT : 1399 MAD
+Total HT : 21374 MAD
+TVA 7% : 1496.18 MAD
+TOTAL TTC : 22870.18 MAD
+Mode de règlement : Chèque
+Référence : REF21653
+Échéance : 07/12/2026

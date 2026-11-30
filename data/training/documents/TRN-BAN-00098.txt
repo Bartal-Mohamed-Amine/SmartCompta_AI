@@ -1,0 +1,13 @@
+BANQUE BMCE BANK OF AFRICA | Cpte MA40 0046 0092 0000 1234 5678
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Période: 01/10/2024 - 28/10/2024
+Solde ouv.: 51 251 | Clôture: 230 967 MAD
+03/10/2026  CHEQUE N°508070                               192                      79 067
+05/10/2026  VIREMENT RECU REF7394                       9 242                      31 367
+01/12/2026  FRAIS BANCAIRES                             5 634                     106 384
+18/04/2026  COTISATION ASSURANCE                                     68 904        56 475
+21/09/2026  VERSEMENT CLIENT REF2653                    3 015                      30 069
+06/11/2026  DEPOT ESPECES                               8 756                     174 778
+23/01/2026  VIR SEPA FOURNISSEUR REF8386                3 388                      68 429
+21/03/2026  COMMISSION VIREMENT                         1 499                     101 551
+19/09/2026  INTERETS CREDITEURS                                                   115 615

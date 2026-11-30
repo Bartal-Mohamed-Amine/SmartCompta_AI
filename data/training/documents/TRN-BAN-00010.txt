@@ -1,0 +1,17 @@
+RELEVÉ DE COMPTE
+Banque: BANQUE POPULAIRE RÉGION CENTRE
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Compte: MA40 0041 0082 0000 1234 5678
+Période: 01/05/2024 au 28/05/2024
+Devise: MAD
+Solde d'ouverture: 285 244 MAD
+-----------------------------------------
+19/03/2026  VIREMENT ENTRANT REF8430                    2 756                      64 884
+10/07/2026  VIREMENT ENTRANT REF3111                                               63 355
+17/09/2026  VIREMENT RECU REF1342                                    71 377       162 463
+13/08/2026  FRAIS BANCAIRES                            15 812                      22 677
+01/06/2026  FRAIS BANCAIRES                                          60 414       126 416
+23/11/2026  VERSEMENT CLIENT REF3440                                               86 824
+09/03/2026  PRLV FOURNISSEUR REF1017                                               80 760
+-----------------------------------------
+Solde de clôture: 83 668 MAD

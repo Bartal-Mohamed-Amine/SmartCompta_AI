@@ -1,0 +1,41 @@
+{
+  "generation_date": "2026-11-25T12:16:46.698097+00:00",
+  "random_seed": 42,
+  "project": "SmartCompta AI — Synthetic Dataset Generator",
+  "authors": [
+    "Bartal Mohamed Amine",
+    "Guelzim Ali"
+  ],
+  "institution": "Université Internationale de Rabat (UIR)",
+  "year": "4th Year — Artificial Intelligence",
+  "num_evaluation_cases": 24,
+  "num_valid_invoices": 18,
+  "num_invalid_documents": 6,
+  "num_non_accounting": 2,
+  "num_inconsistent": 2,
+  "num_unreadable": 2,
+  "num_bank_statements": 4,
+  "num_transactions": 34,
+  "reconciliation_status_distribution": {
+    "MATCHED": 4,
+    "PARTIALLY_MATCHED": 2,
+    "UNMATCHED": 4,
+    "MANUAL_REVIEW": 6,
+    "NOT_APPLICABLE": 2
+  },
+  "num_training_samples": 300,
+  "training_class_distribution": {
+    "OTHER": 100,
+    "INVOICE": 100,
+    "BANK_STATEMENT": 100
+  },
+  "validation": {
+    "dataset_checks_passed": 141,
+    "dataset_checks_failed": 0,
+    "consistency_checks_passed": 30,
+    "consistency_checks_failed": 0,
+    "overall_status": "PASS",
+    "errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,16 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BANQUE POPULAIRE RÉGION CENTRE
+Account Holder: SOCIÉTÉ LALAMI FRÈRES
+Account Number: MA40 0023 0046 0000 1234 5678
+Statement Period: 01/01/2024 to 28/01/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 234 888 MAD
+
+TRANSACTIONS:
+02/03/2026  REMISE CHEQUE REF1204                       6 543                     121 984
+19/11/2026  VIREMENT ENTRANT REF8517                                 78 208        34 690
+04/12/2026  PRLV FOURNISSEUR REF2800                    3 538                     109 856
+12/06/2026  COMMISSION VIREMENT                                      61 642       115 503
+
+Closing Balance: 206 963 MAD

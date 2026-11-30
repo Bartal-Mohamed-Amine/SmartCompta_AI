@@ -1,0 +1,17 @@
+== RELEVÉ MENSUEL ==
+Établissement: CRÉDIT DU MAROC
+Numéro de compte: MA40 0004 0008 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ BENSOUDA COMMERCE
+Mois: 01/09/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/09/2026: 264 295 MAD
+Transactions du mois:
+18/08/2026  FRAIS BANCAIRES                                          15 335        64 110
+18/01/2026  FRAIS TENUE COMPTE                         16 966                     111 036
+06/01/2026  COTISATION ASSURANCE                        4 084                     156 692
+04/12/2026  VERSEMENT CLIENT REF4625                   14 133                     180 037
+07/07/2026  COTISATION ASSURANCE                       15 308                      54 803
+13/01/2026  CHEQUE N°778606                                          70 978       112 102
+25/07/2026  FRAIS TENUE COMPTE                          2 732                      91 748
+02/03/2026  VIREMENT RECU REF2785                      16 123                     171 047
+Solde au 28/09/2026: 75 542 MAD

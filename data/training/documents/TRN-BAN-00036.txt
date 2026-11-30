@@ -1,0 +1,8 @@
+Relevé bancaire — ATTIJARIWAFA BANK
+Compte MA40 0049 0098 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/09/2026 au 28/09/2026
+Solde initial: 137 922 MAD | Solde final: 141 218 MAD
+15/03/2026  FRAIS BANCAIRES                                          61 023       137 053
+13/05/2026  VIR SEPA FOURNISSEUR REF1590                                          142 429
+08/03/2026  VERSEMENT CLIENT REF4411                   18 942                     102 871
+27/01/2026  COTISATION ASSURANCE                        6 809                      82 177

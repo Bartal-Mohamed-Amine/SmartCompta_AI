@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-987-1689
+Acheteur: GROUPE ALAMI HOLDING
+Fournisseur: MAROC TECH SOLUTIONS
+Date commande: 24/03/2026
+Désignation: Expertise technique
+Quantité commandée: 4
+Prix unitaire indicatif: 4873 MAD
+Montant estimé: 18732 MAD HT
+Délai de livraison souhaité: 14 jours
+Bon de commande à valider avant exécution.

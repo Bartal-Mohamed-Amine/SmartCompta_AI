@@ -1,0 +1,16 @@
+BANQUE BANQUE CENTRALE DU MAROC | Cpte MA40 0028 0056 0000 1234 5678
+Titulaire: GROUPE ALAMI HOLDING
+Période: 01/05/2025 - 28/05/2025
+Solde ouv.: 179 450 | Clôture: 231 287 MAD
+25/12/2026  VERSEMENT CLIENT REF1712                                 62 478       103 264
+05/05/2026  VERSEMENT CLIENT REF5781                   16 818                     124 818
+20/05/2026  REMISE CHEQUE REF9343                                    67 393       182 911
+09/03/2026  REGLEMENT FACTURE REF6169                                53 424       164 281
+12/10/2026  COTISATION ASSURANCE                        3 789                      56 546
+22/11/2026  VIREMENT RECU REF9538                      18 011                     144 231
+22/09/2026  DEPOT ESPECES                              16 083                     171 651
+20/06/2026  CHEQUE N°470833                               560                      83 922
+12/11/2026  REMISE CHEQUE REF5882                                    66 416       144 376
+05/02/2026  VIREMENT RECU REF2508                      12 034                      18 649
+04/03/2026  FRAIS TENUE COMPTE                                                     30 364
+28/10/2026  REMISE CHEQUE REF2773                       7 113                     125 509

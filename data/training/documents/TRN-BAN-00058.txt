@@ -1,0 +1,14 @@
+BANQUE ATTIJARIWAFA BANK | Cpte MA40 0040 0080 0000 1234 5678
+Titulaire: COOPÉRATIVE AMAZIGH
+Période: 01/04/2025 - 28/04/2025
+Solde ouv.: 231 821 | Clôture: 298 965 MAD
+14/01/2026  FRAIS TENUE COMPTE                                       32 876       192 989
+12/06/2026  REGLEMENT FACTURE REF7152                  19 187                     153 992
+23/08/2026  PRLV FOURNISSEUR REF3848                   10 647                      14 753
+03/08/2026  COMMISSION VIREMENT                                      57 082        73 043
+28/10/2026  VIREMENT RECU REF6852                       9 022                     140 007
+17/09/2026  COTISATION ASSURANCE                                                  121 667
+27/07/2026  VIR SEPA FOURNISSEUR REF4613               10 060                      88 262
+07/09/2026  INTERETS CREDITEURS                                      31 246        86 667
+05/06/2026  VIREMENT RECU REF8912                      16 286                      34 200
+19/03/2026  VIR SEPA FOURNISSEUR REF5051                4 993                      87 850

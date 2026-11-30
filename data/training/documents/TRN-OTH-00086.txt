@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-190-9897
+Acheteur: ÉTABLISSEMENTS FILALI
+Fournisseur: ORIENT EXPRESS COMMERCE
+Date commande: 17/07/2026
+Désignation: Nettoyage industriel
+Quantité commandée: 37
+Prix unitaire indicatif: 732 MAD
+Montant estimé: 31295 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.

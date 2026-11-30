@@ -1,0 +1,14 @@
+RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Compte: MA40 0032 0064 0000 1234 5678
+Période: 01/12/2026 au 28/12/2026
+Devise: MAD
+Solde d'ouverture: 177 920 MAD
+-----------------------------------------
+20/12/2026  REGLEMENT FACTURE REF4832                   9 347                      83 085
+27/09/2026  INTERETS CREDITEURS                         6 824                      70 068
+26/12/2026  REMISE CHEQUE REF2790                                    65 283       155 745
+17/09/2026  VIR SEPA FOURNISSEUR REF9367                3 054                     120 866
+-----------------------------------------
+Solde de clôture: 10 063 MAD

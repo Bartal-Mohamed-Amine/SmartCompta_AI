@@ -1,0 +1,16 @@
+== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0003 0006 0000 1234 5678
+Titulaire du compte: ENTREPRISE NADORI
+Mois: 01/03/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/03/2026: 286 492 MAD
+Transactions du mois:
+06/12/2026  REGLEMENT FACTURE REF3739                                 5 878        52 093
+21/05/2026  COMMISSION VIREMENT                         1 052                      68 376
+19/05/2026  PRLV FOURNISSEUR REF5729                    2 237                      37 783
+11/06/2026  VERSEMENT CLIENT REF1314                                 39 780       198 077
+28/10/2026  DEPOT ESPECES                               7 334                     154 562
+25/02/2026  REGLEMENT FACTURE REF7661                   5 133                      50 481
+05/11/2026  FRAIS BANCAIRES                               985                      19 215
+Solde au 28/03/2026: 151 670 MAD

@@ -1,0 +1,12 @@
+Relevé bancaire — BANQUE POPULAIRE RÉGION CENTRE
+Compte MA40 0010 0020 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/06/2025 au 28/06/2025
+Solde initial: 297 568 MAD | Solde final: 97 786 MAD
+25/03/2026  FRAIS TENUE COMPTE                                                    132 359
+03/08/2026  REMISE CHEQUE REF6713                                    71 861        19 958
+06/11/2026  VIR SEPA FOURNISSEUR REF2306                             16 176       153 565
+16/05/2026  FRAIS TENUE COMPTE                                       67 128       117 441
+25/11/2026  FRAIS TENUE COMPTE                                       40 907       156 780
+01/07/2026  INTERETS CREDITEURS                         1 756                      99 687
+25/01/2026  INTERETS CREDITEURS                                      53 645       115 351
+12/08/2026  VIREMENT RECU REF9782                       6 162                     153 890

@@ -1,0 +1,23 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BANQUE POPULAIRE RÉGION CENTRE
+Account Holder: COMPAGNIE TAZI & ASSOCIÉS
+Account Number: MA40 0021 0042 0000 1234 5678
+Statement Period: 01/04/2026 to 28/04/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 105 090 MAD
+
+TRANSACTIONS:
+10/03/2026  VIREMENT RECU REF8472                                    45 560       145 442
+23/12/2026  CHEQUE N°823857                            10 706                     176 243
+04/01/2026  VIREMENT RECU REF1038                      12 747                      68 231
+24/01/2026  COTISATION ASSURANCE                                     40 968        47 964
+21/06/2026  COMMISSION VIREMENT                                                    74 650
+26/01/2026  VERSEMENT CLIENT REF2152                   19 012                     189 867
+27/06/2026  INTERETS CREDITEURS                                      19 878        23 334
+02/07/2026  CHEQUE N°475437                            10 684                      89 023
+20/12/2026  COMMISSION VIREMENT                                      41 974        51 663
+14/10/2026  CHEQUE N°486203                                                       126 252
+10/05/2026  COTISATION ASSURANCE                                      2 836        14 701
+
+Closing Balance: 288 710 MAD

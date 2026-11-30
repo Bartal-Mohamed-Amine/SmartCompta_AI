@@ -1,0 +1,13 @@
+FACTURE
+N° RIA-435-2708
+Date : 13/10/2026
+Fournisseur : RIAD SERVICES SARL
+Client : SOCIÉTÉ LALAMI FRÈRES
+Description : Publicité et marketing
+Quantité : 5 | Prix unitaire HT : 4452 MAD
+Total HT : 24683 MAD
+TVA 10% : 2468.3 MAD
+TOTAL TTC : 27151.3 MAD
+Mode de règlement : Chèque
+Référence : REF33340
+Échéance : 15/02/2026

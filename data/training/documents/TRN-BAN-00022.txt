@@ -1,0 +1,21 @@
+== RELEVÉ MENSUEL ==
+Établissement: CIH BANK
+Numéro de compte: MA40 0036 0072 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ LALAMI FRÈRES
+Mois: 01/02/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/02/2026: 163 099 MAD
+Transactions du mois:
+13/07/2026  VIREMENT RECU REF2731                                    55 781       187 360
+08/06/2026  VERSEMENT CLIENT REF6421                                 31 892        41 430
+18/05/2026  DEPOT ESPECES                              17 156                      79 335
+23/08/2026  REMISE CHEQUE REF4209                       9 051                     143 512
+18/07/2026  VERSEMENT CLIENT REF1640                    2 541                     111 088
+26/10/2026  PRLV FOURNISSEUR REF8098                   12 830                     163 960
+26/05/2026  DEPOT ESPECES                               5 543                      40 631
+02/02/2026  INTERETS CREDITEURS                         2 895                      63 123
+28/02/2026  COTISATION ASSURANCE                                      2 309       130 960
+07/06/2026  VIREMENT ENTRANT REF3322                   14 683                      64 325
+04/05/2026  REMISE CHEQUE REF4896                      14 039                      26 643
+26/01/2026  CHEQUE N°288010                             1 552                      31 037
+Solde au 28/02/2026: 81 922 MAD

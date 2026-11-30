@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-848-7319
+Acheteur: COOPÉRATIVE AMAZIGH
+Fournisseur: NEPTUNE FOURNITURES
+Date commande: 10/07/2026
+Désignation: Maintenance préventive équipements
+Quantité commandée: 10
+Prix unitaire indicatif: 3879 MAD
+Montant estimé: 18046 MAD HT
+Délai de livraison souhaité: 14 jours
+Bon de commande à valider avant exécution.

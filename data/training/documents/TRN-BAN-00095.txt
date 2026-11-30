@@ -1,0 +1,14 @@
+RELEVÉ DE COMPTE
+Banque: BANQUE POPULAIRE RÉGION CENTRE
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Compte: MA40 0029 0058 0000 1234 5678
+Période: 01/10/2026 au 28/10/2026
+Devise: MAD
+Solde d'ouverture: 196 253 MAD
+-----------------------------------------
+01/11/2026  VERSEMENT CLIENT REF1699                    2 116                     182 240
+16/04/2026  FRAIS BANCAIRES                                                        45 685
+22/10/2026  REMISE CHEQUE REF5599                                                 162 815
+03/06/2026  VIREMENT RECU REF5970                      18 945                     173 714
+-----------------------------------------
+Solde de clôture: 125 316 MAD

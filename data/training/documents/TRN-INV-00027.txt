@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: FLA-375-1343
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Adresse: 198 Rue Anfa, Casablanca
+RC: RC-166007-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 27/04/2026 | Date échéance: 21/11/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Fournitures de burea     3     1270    12018
+-----------------------------------------
+Total HT: 12018 MAD
+TVA 20%: 2403.6 MAD
+TOTAL TTC: 14421.6 MAD
+Mode règlement: Virement bancaire

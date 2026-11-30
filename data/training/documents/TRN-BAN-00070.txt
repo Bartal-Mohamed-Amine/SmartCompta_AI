@@ -1,0 +1,18 @@
+RELEVÉ DE COMPTE
+Banque: BANQUE CENTRALE DU MAROC
+Titulaire: GROUPE BENKIRANE SA
+Compte: MA40 0036 0072 0000 1234 5678
+Période: 01/12/2025 au 28/12/2025
+Devise: MAD
+Solde d'ouverture: 16 082 MAD
+-----------------------------------------
+01/03/2026  DEPOT ESPECES                                            25 037       182 402
+02/12/2026  DEPOT ESPECES                               2 249                      66 639
+22/10/2026  REGLEMENT FACTURE REF4630                   7 964                      94 882
+14/11/2026  DEPOT ESPECES                               3 423                     150 920
+13/02/2026  REGLEMENT FACTURE REF5589                                              18 077
+25/07/2026  REGLEMENT FACTURE REF8256                   1 010                      36 994
+26/02/2026  VIR SEPA FOURNISSEUR REF6670                             44 036        55 692
+04/09/2026  FRAIS TENUE COMPTE                                       74 794        84 066
+-----------------------------------------
+Solde de clôture: 268 239 MAD

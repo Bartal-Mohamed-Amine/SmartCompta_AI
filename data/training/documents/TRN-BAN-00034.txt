@@ -1,0 +1,18 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: ENTREPRISE NADORI
+Account Number: MA40 0015 0030 0000 1234 5678
+Statement Period: 01/07/2026 to 28/07/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 124 765 MAD
+
+TRANSACTIONS:
+06/04/2026  VERSEMENT CLIENT REF6958                   18 514                     136 337
+18/03/2026  FRAIS BANCAIRES                            15 921                     165 994
+01/03/2026  FRAIS BANCAIRES                            14 155                     188 004
+01/02/2026  CHEQUE N°722171                                          41 592       155 870
+17/09/2026  REMISE CHEQUE REF6180                                     3 034       161 729
+23/04/2026  VERSEMENT CLIENT REF3781                   13 211                     175 913
+
+Closing Balance: 156 685 MAD

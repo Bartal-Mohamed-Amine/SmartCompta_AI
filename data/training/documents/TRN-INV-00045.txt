@@ -1,0 +1,13 @@
+FACTURE
+N° SAH-897-7364
+Date : 20/06/2026
+Fournisseur : SAHARA IMPORT EXPORT
+Client : ENTREPRISE NADORI
+Description : Fournitures médicales
+Quantité : 20 | Prix unitaire HT : 2841 MAD
+Total HT : 7912 MAD
+TVA 20% : 1582.4 MAD
+TOTAL TTC : 9494.4 MAD
+Mode de règlement : Espèces
+Référence : REF14504
+Échéance : 12/08/2026

@@ -1,0 +1,16 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: SOCIÉTÉ BENSOUDA COMMERCE
+Account Number: MA40 0003 0006 0000 1234 5678
+Statement Period: 01/09/2025 to 28/09/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 33 973 MAD
+
+TRANSACTIONS:
+21/02/2026  REGLEMENT FACTURE REF1753                   2 176                     104 368
+26/09/2026  CHEQUE N°144473                                          75 796       189 587
+21/11/2026  VIREMENT ENTRANT REF9522                                  5 761        79 769
+28/02/2026  INTERETS CREDITEURS                        16 323                     142 525
+
+Closing Balance: 91 328 MAD

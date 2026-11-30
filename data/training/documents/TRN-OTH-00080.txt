@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-878-4293
+Acheteur: GROUPE ALAMI HOLDING
+Fournisseur: DELTA SERVICES PRO
+Date commande: 02/04/2026
+Désignation: Fournitures médicales
+Quantité commandée: 12
+Prix unitaire indicatif: 2569 MAD
+Montant estimé: 28761 MAD HT
+Délai de livraison souhaité: 14 jours
+Bon de commande à valider avant exécution.

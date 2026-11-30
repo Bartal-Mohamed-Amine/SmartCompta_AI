@@ -1,0 +1,22 @@
+RELEVÉ DE COMPTE
+Banque: CRÉDIT DU MAROC
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Compte: MA40 0044 0088 0000 1234 5678
+Période: 01/10/2026 au 28/10/2026
+Devise: MAD
+Solde d'ouverture: 95 379 MAD
+-----------------------------------------
+09/12/2026  FRAIS BANCAIRES                             3 939                     151 797
+06/05/2026  REGLEMENT FACTURE REF2947                                12 925       186 253
+21/08/2026  FRAIS TENUE COMPTE                                                     24 494
+15/11/2026  PRLV FOURNISSEUR REF5114                    4 995                      65 005
+04/02/2026  REMISE CHEQUE REF3416                                    26 939        85 372
+13/05/2026  COTISATION ASSURANCE                          203                     119 850
+08/07/2026  REMISE CHEQUE REF2236                      18 289                      38 138
+09/01/2026  VIR SEPA FOURNISSEUR REF7228                             58 903       148 701
+12/02/2026  FRAIS BANCAIRES                                          64 463       112 042
+06/10/2026  INTERETS CREDITEURS                        14 695                      76 878
+11/03/2026  PRLV FOURNISSEUR REF6921                    5 365                     136 048
+02/08/2026  VIREMENT RECU REF5832                                                 127 751
+-----------------------------------------
+Solde de clôture: 113 773 MAD

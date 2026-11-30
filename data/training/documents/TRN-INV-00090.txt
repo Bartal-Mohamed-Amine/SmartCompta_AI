@@ -1,0 +1,13 @@
+FACTURE
+N° CAS-814-8828
+Date : 02/10/2026
+Fournisseur : CASABLANCA LOGISTICS
+Client : SOCIÉTÉ BENSOUDA COMMERCE
+Description : Restauration d'entreprise
+Quantité : 1 | Prix unitaire HT : 2812 MAD
+Total HT : 10307 MAD
+TVA 7% : 721.49 MAD
+TOTAL TTC : 11028.49 MAD
+Mode de règlement : Espèces
+Référence : REF38821
+Échéance : 12/02/2026

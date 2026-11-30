@@ -1,0 +1,20 @@
+RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Compte: MA40 0046 0092 0000 1234 5678
+Période: 01/09/2026 au 28/09/2026
+Devise: MAD
+Solde d'ouverture: 276 914 MAD
+-----------------------------------------
+24/08/2026  REGLEMENT FACTURE REF1436                   1 366                     129 018
+17/05/2026  FRAIS TENUE COMPTE                          7 100                     137 944
+04/08/2026  VIREMENT RECU REF5796                                    49 753        80 647
+12/02/2026  FRAIS BANCAIRES                                          16 277       176 583
+03/06/2026  PRLV FOURNISSEUR REF6938                    4 923                      79 967
+03/09/2026  DEPOT ESPECES                                            23 879        46 624
+26/04/2026  REMISE CHEQUE REF6895                      11 873                     104 793
+08/10/2026  COTISATION ASSURANCE                                                  159 259
+27/11/2026  REMISE CHEQUE REF1316                      17 804                      85 800
+27/03/2026  COTISATION ASSURANCE                       16 146                     161 386
+-----------------------------------------
+Solde de clôture: 170 975 MAD

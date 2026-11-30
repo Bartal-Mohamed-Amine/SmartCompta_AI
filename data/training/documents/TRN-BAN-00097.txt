@@ -1,0 +1,15 @@
+== RELEVÉ MENSUEL ==
+Établissement: BMCE BANK OF AFRICA
+Numéro de compte: MA40 0004 0008 0000 1234 5678
+Titulaire du compte: COMPAGNIE TAZI & ASSOCIÉS
+Mois: 01/12/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/12/2026: 73 993 MAD
+Transactions du mois:
+25/10/2026  VIREMENT RECU REF5120                                    21 534        61 462
+13/09/2026  REMISE CHEQUE REF8214                                    64 780       186 947
+19/01/2026  INTERETS CREDITEURS                        10 907                      79 468
+24/06/2026  REMISE CHEQUE REF4194                                    24 853       175 155
+25/05/2026  REMISE CHEQUE REF9569                      18 675                     187 102
+11/09/2026  COTISATION ASSURANCE                                                   76 850
+Solde au 28/12/2026: 283 073 MAD

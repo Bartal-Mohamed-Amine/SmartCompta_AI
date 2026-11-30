@@ -1,0 +1,13 @@
+FACTURE
+N° ZEP-469-4085
+Date : 20/02/2026
+Fournisseur : ZEPHYR INFORMATIQUE
+Client : SOCIÉTÉ LALAMI FRÈRES
+Description : Audit qualité
+Quantité : 5 | Prix unitaire HT : 2898 MAD
+Total HT : 11550 MAD
+TVA 14% : 1617.0 MAD
+TOTAL TTC : 13167.0 MAD
+Mode de règlement : Chèque
+Référence : REF35981
+Échéance : 20/11/2026

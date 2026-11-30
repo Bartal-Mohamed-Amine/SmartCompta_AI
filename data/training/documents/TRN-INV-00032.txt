@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: PRI-758-5939
+Fournisseur: PRIMA DISTRIBUTION
+Adresse: 112 Rue Anfa, Casablanca
+RC: RC-696746-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 21/03/2026 | Date échéance: 01/10/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Nettoyage industriel     3     3038    12300
+-----------------------------------------
+Total HT: 12300 MAD
+TVA 10%: 1230.0 MAD
+TOTAL TTC: 13530.0 MAD
+Mode règlement: Espèces

@@ -1,0 +1,13 @@
+FACTURE
+N° IST-759-2687
+Date : 12/05/2026
+Fournisseur : ISTIQLAL INDUSTRIES
+Client : ENTREPRISE NADORI
+Description : Audit qualité
+Quantité : 3 | Prix unitaire HT : 709 MAD
+Total HT : 15039 MAD
+TVA 14% : 2105.46 MAD
+TOTAL TTC : 17144.46 MAD
+Mode de règlement : Virement bancaire
+Référence : REF75717
+Échéance : 16/04/2026

@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: ATL-699-9302
+Fournisseur: ATLAS DISTRIBUTION
+Adresse: 103 Rue Mohammed V, Casablanca
+RC: RC-894555-CASABLANCA
+Client: ÉTABLISSEMENTS FILALI
+Date émission: 07/01/2026 | Date échéance: 21/11/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Transport et logisti     7     1768    30677
+-----------------------------------------
+Total HT: 30677 MAD
+TVA 10%: 3067.7 MAD
+TOTAL TTC: 33744.7 MAD
+Mode règlement: Virement bancaire

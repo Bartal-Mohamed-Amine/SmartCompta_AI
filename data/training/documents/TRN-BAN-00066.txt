@@ -1,0 +1,14 @@
+Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0016 0032 0000 1234 5678 — SOCIÉTÉ ALAOUI IMPORT
+Du 01/12/2026 au 28/12/2026
+Solde initial: 215 554 MAD | Solde final: 15 610 MAD
+04/12/2026  FRAIS BANCAIRES                                                        48 889
+05/02/2026  PRLV FOURNISSEUR REF9271                                 50 385        73 274
+10/09/2026  FRAIS BANCAIRES                                          42 945        36 920
+07/05/2026  DEPOT ESPECES                                            75 059        66 904
+15/02/2026  VIREMENT ENTRANT REF6761                                 15 939        61 313
+25/06/2026  VERSEMENT CLIENT REF4219                   10 617                      53 671
+17/09/2026  COTISATION ASSURANCE                       17 406                      60 015
+05/10/2026  CHEQUE N°950650                                          59 968        16 912
+09/02/2026  VIR SEPA FOURNISSEUR REF2453                1 340                      28 517
+26/03/2026  REGLEMENT FACTURE REF2227                  18 316                     106 517

@@ -1,0 +1,22 @@
+RELEVÉ DE COMPTE
+Banque: CIH BANK
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Compte: MA40 0047 0094 0000 1234 5678
+Période: 01/01/2025 au 28/01/2025
+Devise: MAD
+Solde d'ouverture: 149 684 MAD
+-----------------------------------------
+27/01/2026  COTISATION ASSURANCE                                     19 127        72 031
+27/02/2026  CHEQUE N°855807                             3 487                      10 344
+06/06/2026  FRAIS TENUE COMPTE                         13 575                      65 791
+27/05/2026  CHEQUE N°546656                             4 972                      99 888
+07/07/2026  VIREMENT RECU REF4158                      10 353                      87 911
+13/01/2026  VIREMENT RECU REF3167                                    65 439       184 468
+03/07/2026  VIR SEPA FOURNISSEUR REF3173                  831                     147 500
+21/01/2026  FRAIS BANCAIRES                                          57 977       173 416
+27/07/2026  VIREMENT RECU REF7911                      10 748                     194 190
+13/06/2026  CHEQUE N°458110                                                        87 409
+20/12/2026  COTISATION ASSURANCE                        9 120                      90 141
+13/03/2026  VERSEMENT CLIENT REF5435                   11 789                      54 319
+-----------------------------------------
+Solde de clôture: 254 066 MAD

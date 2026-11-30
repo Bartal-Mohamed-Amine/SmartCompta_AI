@@ -1,0 +1,13 @@
+FACTURE
+N° RIA-724-7572
+Date : 12/07/2026
+Fournisseur : RIAD SERVICES SARL
+Client : COOPÉRATIVE AMAZIGH
+Description : Maintenance préventive équipements
+Quantité : 7 | Prix unitaire HT : 4207 MAD
+Total HT : 30978 MAD
+TVA 10% : 3097.8 MAD
+TOTAL TTC : 34075.8 MAD
+Mode de règlement : Virement bancaire
+Référence : REF71251
+Échéance : 14/07/2026

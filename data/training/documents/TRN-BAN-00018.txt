@@ -1,0 +1,15 @@
+BANQUE CFG BANK | Cpte MA40 0045 0090 0000 1234 5678
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Période: 01/10/2025 - 28/10/2025
+Solde ouv.: 194 440 | Clôture: 108 335 MAD
+03/06/2026  DEPOT ESPECES                                            42 189        72 346
+16/04/2026  VIREMENT RECU REF3899                      17 526                      47 900
+12/03/2026  VERSEMENT CLIENT REF5290                                  6 019        79 107
+24/08/2026  VIREMENT RECU REF8719                      17 613                     178 344
+23/04/2026  VIREMENT ENTRANT REF9154                                 32 716        66 624
+11/09/2026  COMMISSION VIREMENT                        19 931                     104 892
+14/08/2026  FRAIS BANCAIRES                                                       198 478
+05/12/2026  DEPOT ESPECES                                                         194 651
+22/10/2026  REMISE CHEQUE REF1396                       6 051                      30 073
+18/10/2026  FRAIS TENUE COMPTE                                       32 933       103 611
+16/04/2026  VIR SEPA FOURNISSEUR REF6968               20 000                      87 457

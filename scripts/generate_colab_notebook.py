@@ -111,8 +111,12 @@ Runs the 8-phase synthetic dataset generation:
     cells.append(code_cell("""import json, pandas as pd
 from pathlib import Path
 
+report_path = Path("reports/generation_report.json")
+if not report_path.exists():
+    !python src/main.py --report
+
 # Load generation report
-with open("reports/generation_report.json", encoding="utf-8") as f:
+with open(report_path, encoding="utf-8") as f:
     report = json.load(f)
 
 print("--- GENERATION & VALIDATION REPORT ---")
@@ -163,9 +167,13 @@ print(metrics['classification_report_str'])
     cells.append(md_cell("""## 7. Capability 5: Export to Excel
 Converts validated records and exceptions into professional multi-sheet Excel spreadsheets."""))
     cells.append(code_cell("""import pandas as pd
+from pathlib import Path
+
+excel_path = Path("data/exports/smartcompta_evaluation.xlsx")
+if not excel_path.exists():
+    !python src/main.py --export-excel
 
 # Load Factures sheet from evaluation workbook
-excel_path = "data/exports/smartcompta_evaluation.xlsx"
 df_factures = pd.read_excel(excel_path, sheet_name="Factures")
 print(f"Factures Exportées ({len(df_factures)} lignes):")
 display(df_factures[['Document ID', 'Fournisseur', 'Total HT', 'Montant TVA', 'Total TTC', 'Mode Paiement', 'Scénario Rapprochement']].head())
@@ -178,7 +186,7 @@ display(df_recon.head())
 if IN_COLAB:
     from google.colab import files
     print("\nClick below to download the generated evaluation Excel workbook:")
-    files.download(excel_path)"""))
+    files.download(str(excel_path))"""))
 
     # ─── Cell 9: Ten-Minute Live Demonstration (Charter Item 9) ──────────────────
     cells.append(md_cell("""## 8. The 10-Minute Live Demonstration (Charter Item 9)

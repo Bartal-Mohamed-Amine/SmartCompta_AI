@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: GAM-272-3552
+Fournisseur: GAMMA TECH INDUSTRIES
+Adresse: 10 Rue Zerktouni, Casablanca
+RC: RC-230834-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 22/10/2026 | Date échéance: 11/05/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Développement inform    18     1494     3247
+-----------------------------------------
+Total HT: 3247 MAD
+TVA 20%: 649.4 MAD
+TOTAL TTC: 3896.4 MAD
+Mode règlement: Espèces

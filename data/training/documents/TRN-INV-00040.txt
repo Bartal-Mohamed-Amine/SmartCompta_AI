@@ -1,0 +1,13 @@
+FACTURE
+N° VER-471-2333
+Date : 01/03/2026
+Fournisseur : VERTEX SOLUTIONS
+Client : COOPÉRATIVE AMAZIGH
+Description : Restauration d'entreprise
+Quantité : 4 | Prix unitaire HT : 1613 MAD
+Total HT : 24259 MAD
+TVA 20% : 4851.8 MAD
+TOTAL TTC : 29110.8 MAD
+Mode de règlement : Virement bancaire
+Référence : REF98588
+Échéance : 13/05/2026

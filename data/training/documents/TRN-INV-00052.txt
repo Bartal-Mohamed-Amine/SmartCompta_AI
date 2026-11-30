@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: DEL-811-2482
+Fournisseur: DELTA SERVICES PRO
+Adresse: 51 Rue Anfa, Casablanca
+RC: RC-835440-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 06/04/2026 | Date échéance: 12/09/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Conseil en gestion      19     1354    36914
+-----------------------------------------
+Total HT: 36914 MAD
+TVA 14%: 5167.96 MAD
+TOTAL TTC: 42081.96 MAD
+Mode règlement: Virement bancaire

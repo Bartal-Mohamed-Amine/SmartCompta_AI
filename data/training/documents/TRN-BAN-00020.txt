@@ -1,0 +1,18 @@
+RELEVÉ DE COMPTE
+Banque: BMCE BANK OF AFRICA
+Titulaire: ÉTABLISSEMENTS FILALI
+Compte: MA40 0017 0034 0000 1234 5678
+Période: 01/04/2025 au 28/04/2025
+Devise: MAD
+Solde d'ouverture: 127 279 MAD
+-----------------------------------------
+15/06/2026  REGLEMENT FACTURE REF5744                   3 507                      32 867
+01/05/2026  COMMISSION VIREMENT                        15 337                     108 795
+13/08/2026  CHEQUE N°414956                            10 405                      46 938
+08/09/2026  REMISE CHEQUE REF1723                       8 816                      88 388
+21/06/2026  PRLV FOURNISSEUR REF9470                   15 472                     142 579
+12/08/2026  CHEQUE N°295254                             3 281                      10 370
+25/08/2026  COTISATION ASSURANCE                       12 497                      87 434
+13/11/2026  FRAIS TENUE COMPTE                          4 772                      87 553
+-----------------------------------------
+Solde de clôture: 290 497 MAD

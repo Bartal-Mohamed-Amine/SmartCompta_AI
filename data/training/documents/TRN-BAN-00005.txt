@@ -1,0 +1,21 @@
+RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: GROUPE ALAMI HOLDING
+Compte: MA40 0003 0006 0000 1234 5678
+Période: 01/01/2024 au 28/01/2024
+Devise: MAD
+Solde d'ouverture: 161 396 MAD
+-----------------------------------------
+22/08/2026  PRLV FOURNISSEUR REF5673                    9 382                     108 552
+02/03/2026  PRLV FOURNISSEUR REF2278                   13 578                     132 394
+13/06/2026  CHEQUE N°967397                            15 777                     145 339
+19/05/2026  PRLV FOURNISSEUR REF3849                   18 821                     102 535
+19/02/2026  VIR SEPA FOURNISSEUR REF2577                             20 988       122 293
+11/11/2026  VIREMENT RECU REF1495                      18 033                      77 719
+22/01/2026  VIR SEPA FOURNISSEUR REF8774               14 976                     173 027
+27/12/2026  FRAIS TENUE COMPTE                                                     36 228
+20/10/2026  VIREMENT RECU REF8764                       3 841                     132 167
+14/05/2026  VIREMENT RECU REF3711                                    16 540       185 226
+13/03/2026  COTISATION ASSURANCE                        7 819                      76 551
+-----------------------------------------
+Solde de clôture: 269 139 MAD

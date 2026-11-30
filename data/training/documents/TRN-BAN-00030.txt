@@ -1,0 +1,18 @@
+RELEVÉ DE COMPTE
+Banque: BANQUE CENTRALE DU MAROC
+Titulaire: ÉTABLISSEMENTS FILALI
+Compte: MA40 0049 0098 0000 1234 5678
+Période: 01/02/2024 au 28/02/2024
+Devise: MAD
+Solde d'ouverture: 19 458 MAD
+-----------------------------------------
+16/02/2026  VIR SEPA FOURNISSEUR REF3510                                          113 655
+02/07/2026  PRLV FOURNISSEUR REF1399                   16 967                     117 424
+26/12/2026  REMISE CHEQUE REF8123                                    38 838        38 561
+07/11/2026  DEPOT ESPECES                               6 167                      92 511
+23/12/2026  VIR SEPA FOURNISSEUR REF8036               12 785                     190 898
+17/01/2026  VIREMENT RECU REF7766                       2 909                     142 423
+08/05/2026  PRLV FOURNISSEUR REF3647                   16 823                     104 264
+16/03/2026  VIR SEPA FOURNISSEUR REF3147                             50 106        59 133
+-----------------------------------------
+Solde de clôture: 207 587 MAD

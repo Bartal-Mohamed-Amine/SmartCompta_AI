@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-396-6959
+Acheteur: SOCIÉTÉ LALAMI FRÈRES
+Fournisseur: CASABLANCA LOGISTICS
+Date commande: 06/06/2026
+Désignation: Transport et logistique
+Quantité commandée: 25
+Prix unitaire indicatif: 4168 MAD
+Montant estimé: 33427 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.

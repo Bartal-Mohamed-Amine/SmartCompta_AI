@@ -1,0 +1,17 @@
+RELEVÉ DE COMPTE
+Banque: ATTIJARIWAFA BANK
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Compte: MA40 0048 0096 0000 1234 5678
+Période: 01/08/2025 au 28/08/2025
+Devise: MAD
+Solde d'ouverture: 251 316 MAD
+-----------------------------------------
+27/03/2026  VIREMENT ENTRANT REF5439                                 64 018        73 938
+18/07/2026  FRAIS TENUE COMPTE                          7 836                      79 373
+03/04/2026  COMMISSION VIREMENT                                      60 238       148 025
+05/07/2026  REMISE CHEQUE REF4317                       3 546                      20 903
+20/08/2026  FRAIS BANCAIRES                             6 553                     127 297
+04/04/2026  CHEQUE N°347821                            16 761                     172 972
+06/12/2026  COTISATION ASSURANCE                       11 831                      26 729
+-----------------------------------------
+Solde de clôture: 43 169 MAD

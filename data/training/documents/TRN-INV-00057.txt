@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: FLA-418-1773
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Adresse: 97 Rue Anfa, Casablanca
+RC: RC-425566-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 15/10/2026 | Date échéance: 28/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Impression et éditio    14     3951    35806
+-----------------------------------------
+Total HT: 35806 MAD
+TVA 10%: 3580.6 MAD
+TOTAL TTC: 39386.6 MAD
+Mode règlement: Espèces

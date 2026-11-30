@@ -1,0 +1,16 @@
+== RELEVÉ MENSUEL ==
+Établissement: CFG BANK
+Numéro de compte: MA40 0041 0082 0000 1234 5678
+Titulaire du compte: COMPAGNIE TAZI & ASSOCIÉS
+Mois: 01/11/2024
+Devise: Dirham Marocain (MAD)
+Solde au 01/11/2024: 130 943 MAD
+Transactions du mois:
+26/03/2026  COMMISSION VIREMENT                                                    85 577
+15/07/2026  REMISE CHEQUE REF2547                      12 453                     110 915
+16/12/2026  FRAIS TENUE COMPTE                                       27 055       159 588
+01/12/2026  INTERETS CREDITEURS                         5 063                      54 525
+11/01/2026  VIREMENT ENTRANT REF2256                    7 153                      15 749
+28/02/2026  COTISATION ASSURANCE                                                  199 124
+12/04/2026  COMMISSION VIREMENT                                                   104 454
+Solde au 28/11/2024: 184 856 MAD

@@ -1,0 +1,14 @@
+BANQUE CIH BANK | Cpte MA40 0045 0090 0000 1234 5678
+Titulaire: ÉTABLISSEMENTS FILALI
+Période: 01/05/2024 - 28/05/2024
+Solde ouv.: 294 837 | Clôture: 107 852 MAD
+02/03/2026  CHEQUE N°779883                            14 409                     119 318
+09/05/2026  CHEQUE N°122852                             7 104                     186 828
+15/01/2026  INTERETS CREDITEURS                         3 837                     138 558
+03/03/2026  INTERETS CREDITEURS                         1 883                      76 605
+21/10/2026  VIREMENT ENTRANT REF5481                    2 205                     153 115
+26/05/2026  FRAIS BANCAIRES                                          42 051       184 579
+26/04/2026  COTISATION ASSURANCE                        5 813                     126 600
+15/08/2026  VIR SEPA FOURNISSEUR REF8018                5 576                     157 390
+09/02/2026  VIR SEPA FOURNISSEUR REF1544                                          109 788
+18/03/2026  COTISATION ASSURANCE                       12 407                      17 888

@@ -1,0 +1,13 @@
+FACTURE
+N° MAG-597-8639
+Date : 13/06/2026
+Fournisseur : MAGHREB CONSULTING GROUP
+Client : ENTREPRISE NADORI
+Description : Impression et édition
+Quantité : 19 | Prix unitaire HT : 3397 MAD
+Total HT : 39465 MAD
+TVA 14% : 5525.1 MAD
+TOTAL TTC : 44990.1 MAD
+Mode de règlement : Virement bancaire
+Référence : REF45273
+Échéance : 23/03/2026

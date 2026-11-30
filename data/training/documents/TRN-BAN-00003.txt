@@ -1,0 +1,12 @@
+BANQUE ATTIJARIWAFA BANK | Cpte MA40 0024 0048 0000 1234 5678
+Titulaire: GROUPE ALAMI HOLDING
+Période: 01/10/2025 - 28/10/2025
+Solde ouv.: 220 455 | Clôture: 139 388 MAD
+16/01/2026  PRLV FOURNISSEUR REF3198                    6 686                      69 836
+20/06/2026  COTISATION ASSURANCE                        8 855                      22 417
+17/07/2026  CHEQUE N°201473                                          75 955        55 438
+16/09/2026  REGLEMENT FACTURE REF1330                                62 606       148 736
+14/04/2026  VIR SEPA FOURNISSEUR REF5206               15 385                      95 180
+16/09/2026  VERSEMENT CLIENT REF9773                   18 186                     154 860
+19/06/2026  VERSEMENT CLIENT REF2902                                  4 720       145 191
+15/09/2026  VERSEMENT CLIENT REF4069                                              106 401

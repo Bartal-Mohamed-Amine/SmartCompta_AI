@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-523-5838
+Acheteur: ÉTABLISSEMENTS FILALI
+Fournisseur: OLYMPUS EQUIPEMENTS
+Date commande: 24/10/2026
+Désignation: Audit qualité
+Quantité commandée: 35
+Prix unitaire indicatif: 558 MAD
+Montant estimé: 22917 MAD HT
+Délai de livraison souhaité: 30 jours
+Bon de commande à valider avant exécution.

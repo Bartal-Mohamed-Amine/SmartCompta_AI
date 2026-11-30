@@ -1,0 +1,18 @@
+== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0001 0002 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ LALAMI FRÈRES
+Mois: 01/03/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/03/2025: 293 442 MAD
+Transactions du mois:
+15/03/2026  PRLV FOURNISSEUR REF7871                    9 229                     199 657
+15/04/2026  FRAIS BANCAIRES                                                       177 123
+17/08/2026  INTERETS CREDITEURS                        14 454                     112 687
+23/05/2026  VERSEMENT CLIENT REF3672                    8 714                     193 349
+26/09/2026  PRLV FOURNISSEUR REF8884                   19 444                     129 730
+15/10/2026  COMMISSION VIREMENT                         1 191                      69 681
+16/02/2026  FRAIS TENUE COMPTE                                                     74 469
+25/03/2026  DEPOT ESPECES                               4 163                      13 801
+12/06/2026  COMMISSION VIREMENT                                      12 389        39 372
+Solde au 28/03/2025: 198 942 MAD

@@ -1,0 +1,19 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: ATTIJARIWAFA BANK
+Account Holder: ENTREPRISE NADORI
+Account Number: MA40 0017 0034 0000 1234 5678
+Statement Period: 01/04/2026 to 28/04/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 210 774 MAD
+
+TRANSACTIONS:
+05/05/2026  VIREMENT RECU REF6637                                                 167 267
+13/05/2026  DEPOT ESPECES                               6 460                     193 449
+22/10/2026  VIREMENT ENTRANT REF7593                                 37 822        84 525
+24/12/2026  REGLEMENT FACTURE REF8887                                22 510        71 182
+24/09/2026  COMMISSION VIREMENT                        16 531                      21 409
+25/08/2026  REGLEMENT FACTURE REF3388                   3 862                     150 033
+22/03/2026  FRAIS TENUE COMPTE                          5 269                     192 517
+
+Closing Balance: 49 229 MAD

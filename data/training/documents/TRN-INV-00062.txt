@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: IST-372-6906
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 25 Rue Hassan II, Casablanca
+RC: RC-402086-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 20/02/2026 | Date échéance: 11/07/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Transport et logisti    19     3551     3646
+-----------------------------------------
+Total HT: 3646 MAD
+TVA 7%: 255.22 MAD
+TOTAL TTC: 3901.22 MAD
+Mode règlement: Espèces

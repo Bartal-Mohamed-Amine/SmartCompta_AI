@@ -1,0 +1,13 @@
+FACTURE
+N° BET-888-4936
+Date : 10/07/2026
+Fournisseur : BETA COMMERCE SARL
+Client : ENTREPRISE NADORI
+Description : Développement informatique
+Quantité : 10 | Prix unitaire HT : 1806 MAD
+Total HT : 2882 MAD
+TVA 14% : 403.48 MAD
+TOTAL TTC : 3285.48 MAD
+Mode de règlement : Chèque
+Référence : REF73026
+Échéance : 24/03/2026

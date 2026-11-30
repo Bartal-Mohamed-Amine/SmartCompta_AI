@@ -1,0 +1,12 @@
+BANQUE CIH BANK | Cpte MA40 0008 0016 0000 1234 5678
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Période: 01/12/2026 - 28/12/2026
+Solde ouv.: 133 207 | Clôture: 296 158 MAD
+15/03/2026  REMISE CHEQUE REF9385                                                 197 227
+23/10/2026  FRAIS BANCAIRES                                          60 300        16 174
+09/04/2026  REMISE CHEQUE REF1902                       2 557                      37 308
+01/11/2026  VIREMENT ENTRANT REF2371                                 53 967       194 751
+04/03/2026  VIREMENT ENTRANT REF9459                                              156 092
+26/03/2026  COMMISSION VIREMENT                                      27 853        99 632
+07/12/2026  VERSEMENT CLIENT REF7700                                 61 754       132 494
+10/05/2026  REMISE CHEQUE REF8232                                                  29 262

@@ -1,0 +1,13 @@
+FACTURE
+N° PRI-636-3653
+Date : 10/07/2026
+Fournisseur : PRIMA DISTRIBUTION
+Client : COMPAGNIE TAZI & ASSOCIÉS
+Description : Travaux de peinture
+Quantité : 20 | Prix unitaire HT : 2890 MAD
+Total HT : 27979 MAD
+TVA 7% : 1958.53 MAD
+TOTAL TTC : 29937.53 MAD
+Mode de règlement : Chèque
+Référence : REF59132
+Échéance : 18/06/2026

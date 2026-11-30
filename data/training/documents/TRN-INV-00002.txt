@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: OLY-514-5304
+Fournisseur: OLYMPUS EQUIPEMENTS
+Adresse: 8 Rue Anfa, Casablanca
+RC: RC-752389-CASABLANCA
+Client: SOCIÉTÉ ALAOUI IMPORT
+Date émission: 11/09/2026 | Date échéance: 07/09/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Formation certifiant     7     1918    14279
+-----------------------------------------
+Total HT: 14279 MAD
+TVA 10%: 1427.9 MAD
+TOTAL TTC: 15706.9 MAD
+Mode règlement: Chèque

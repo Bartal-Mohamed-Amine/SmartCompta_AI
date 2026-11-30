@@ -1,0 +1,15 @@
+RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: ÉTABLISSEMENTS FILALI
+Compte: MA40 0002 0004 0000 1234 5678
+Période: 01/11/2024 au 28/11/2024
+Devise: MAD
+Solde d'ouverture: 216 623 MAD
+-----------------------------------------
+22/10/2026  COMMISSION VIREMENT                        16 537                      68 558
+19/09/2026  FRAIS BANCAIRES                               244                     176 084
+10/01/2026  REGLEMENT FACTURE REF3945                                37 946       142 815
+17/12/2026  VERSEMENT CLIENT REF7803                                              127 563
+25/03/2026  PRLV FOURNISSEUR REF9752                                              131 246
+-----------------------------------------
+Solde de clôture: 115 554 MAD

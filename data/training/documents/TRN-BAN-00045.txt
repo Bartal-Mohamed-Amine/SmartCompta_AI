@@ -1,0 +1,20 @@
+RELEVÉ DE COMPTE
+Banque: CFG BANK
+Titulaire: COOPÉRATIVE AMAZIGH
+Compte: MA40 0041 0082 0000 1234 5678
+Période: 01/08/2026 au 28/08/2026
+Devise: MAD
+Solde d'ouverture: 288 514 MAD
+-----------------------------------------
+03/06/2026  REMISE CHEQUE REF2941                                    25 644       195 646
+26/12/2026  VERSEMENT CLIENT REF8046                                 55 842        97 929
+24/08/2026  PRLV FOURNISSEUR REF9956                    5 847                     181 122
+08/09/2026  VIREMENT ENTRANT REF1720                      439                     198 593
+17/10/2026  VIREMENT RECU REF5045                                    58 062       147 979
+16/08/2026  CHEQUE N°222757                            15 137                      84 132
+27/08/2026  VERSEMENT CLIENT REF3710                   15 086                     143 598
+13/05/2026  REGLEMENT FACTURE REF3531                                             143 107
+28/03/2026  PRLV FOURNISSEUR REF6894                                 29 399       166 317
+01/08/2026  PRLV FOURNISSEUR REF8476                                 77 367       172 463
+-----------------------------------------
+Solde de clôture: 80 119 MAD

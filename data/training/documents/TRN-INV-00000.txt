@@ -1,0 +1,13 @@
+FACTURE
+N° MAG-579-1115
+Date : 09/06/2026
+Fournisseur : MAGHREB CONSULTING GROUP
+Client : GROUPE BENKIRANE SA
+Description : Fournitures de bureau et papeterie
+Quantité : 7 | Prix unitaire HT : 1068 MAD
+Total HT : 7151 MAD
+TVA 10% : 715.1 MAD
+TOTAL TTC : 7866.1 MAD
+Mode de règlement : Espèces
+Référence : REF53907
+Échéance : 25/04/2026

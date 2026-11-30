@@ -1,0 +1,12 @@
+BANQUE BANQUE POPULAIRE RÉGION CENTRE | Cpte MA40 0019 0038 0000 1234 5678
+Titulaire: GROUPE BENKIRANE SA
+Période: 01/06/2026 - 28/06/2026
+Solde ouv.: 14 209 | Clôture: 18 904 MAD
+21/08/2026  VIREMENT ENTRANT REF5129                    5 791                      68 834
+03/12/2026  REGLEMENT FACTURE REF7265                   6 952                     158 087
+04/01/2026  VIREMENT ENTRANT REF2758                   12 440                     133 560
+28/03/2026  FRAIS BANCAIRES                             2 714                     155 382
+27/04/2026  VIR SEPA FOURNISSEUR REF4630                                          187 274
+23/03/2026  COTISATION ASSURANCE                                      8 768       184 330
+17/12/2026  VIR SEPA FOURNISSEUR REF9663                             36 725       195 165
+11/04/2026  COMMISSION VIREMENT                                                    67 433

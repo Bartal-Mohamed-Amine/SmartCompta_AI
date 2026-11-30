@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-201-9886
+Acheteur: ENTREPRISE NADORI
+Fournisseur: PRIMA DISTRIBUTION
+Date commande: 13/03/2026
+Désignation: Nettoyage industriel
+Quantité commandée: 13
+Prix unitaire indicatif: 981 MAD
+Montant estimé: 27642 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.

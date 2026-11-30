@@ -1,0 +1,10 @@
+BON DE COMMANDE N° DOC-205-2319
+Acheteur: ÉTABLISSEMENTS FILALI
+Fournisseur: OLYMPUS EQUIPEMENTS
+Date commande: 10/05/2026
+Désignation: Gardiennage et sécurité
+Quantité commandée: 23
+Prix unitaire indicatif: 3621 MAD
+Montant estimé: 21369 MAD HT
+Délai de livraison souhaité: 21 jours
+Bon de commande à valider avant exécution.

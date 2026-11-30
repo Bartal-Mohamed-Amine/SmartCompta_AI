@@ -1,0 +1,20 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CFG BANK
+Account Holder: SOCIÉTÉ ALAOUI IMPORT
+Account Number: MA40 0049 0098 0000 1234 5678
+Statement Period: 01/02/2026 to 28/02/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 287 326 MAD
+
+TRANSACTIONS:
+05/03/2026  FRAIS TENUE COMPTE                         19 627                     119 910
+04/10/2026  VIREMENT ENTRANT REF7737                   14 412                     142 058
+27/02/2026  VERSEMENT CLIENT REF4534                   14 546                     192 908
+11/11/2026  FRAIS TENUE COMPTE                          5 422                      23 524
+16/03/2026  REGLEMENT FACTURE REF4153                   9 649                      94 007
+21/09/2026  PRLV FOURNISSEUR REF7458                    9 115                      45 201
+11/02/2026  CHEQUE N°670779                                          58 544        81 908
+17/09/2026  CHEQUE N°654416                                          69 636        91 542
+
+Closing Balance: 218 678 MAD

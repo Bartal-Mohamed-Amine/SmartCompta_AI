@@ -1,0 +1,10 @@
+Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0017 0034 0000 1234 5678 — GROUPE BENKIRANE SA
+Du 01/07/2025 au 28/07/2025
+Solde initial: 149 604 MAD | Solde final: 206 978 MAD
+11/03/2026  FRAIS BANCAIRES                               838                      15 707
+11/05/2026  VERSEMENT CLIENT REF4452                   13 227                     144 821
+10/01/2026  VIREMENT RECU REF4863                                                 108 137
+24/02/2026  DEPOT ESPECES                                            60 333       167 741
+08/06/2026  REGLEMENT FACTURE REF2708                                59 998       167 928
+02/05/2026  REMISE CHEQUE REF4043                      18 039                      66 233

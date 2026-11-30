@@ -1,0 +1,13 @@
+FACTURE
+N° ORI-513-9758
+Date : 26/12/2026
+Fournisseur : ORIENT EXPRESS COMMERCE
+Client : COMPAGNIE TAZI & ASSOCIÉS
+Description : Gardiennage et sécurité
+Quantité : 19 | Prix unitaire HT : 364 MAD
+Total HT : 9225 MAD
+TVA 10% : 922.5 MAD
+TOTAL TTC : 10147.5 MAD
+Mode de règlement : Espèces
+Référence : REF35404
+Échéance : 01/04/2026

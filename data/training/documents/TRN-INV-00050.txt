@@ -1,0 +1,13 @@
+FACTURE
+N° ORI-341-4200
+Date : 26/11/2026
+Fournisseur : ORIENT EXPRESS COMMERCE
+Client : SOCIÉTÉ ALAOUI IMPORT
+Description : Gardiennage et sécurité
+Quantité : 4 | Prix unitaire HT : 1076 MAD
+Total HT : 4713 MAD
+TVA 14% : 659.82 MAD
+TOTAL TTC : 5372.82 MAD
+Mode de règlement : Virement bancaire
+Référence : REF25908
+Échéance : 03/10/2026

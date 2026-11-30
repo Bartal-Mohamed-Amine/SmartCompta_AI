@@ -1,0 +1,10 @@
+BANQUE BANQUE POPULAIRE RÉGION CENTRE | Cpte MA40 0032 0064 0000 1234 5678
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Période: 01/10/2024 - 28/10/2024
+Solde ouv.: 137 211 | Clôture: 58 185 MAD
+18/11/2026  VIREMENT RECU REF2218                       7 990                     149 997
+21/04/2026  FRAIS BANCAIRES                             7 300                      27 572
+10/04/2026  PRLV FOURNISSEUR REF7070                   14 993                      25 277
+02/02/2026  VERSEMENT CLIENT REF6837                   17 533                      48 683
+04/01/2026  FRAIS BANCAIRES                                                       166 149
+12/07/2026  COMMISSION VIREMENT                        12 965                      94 611

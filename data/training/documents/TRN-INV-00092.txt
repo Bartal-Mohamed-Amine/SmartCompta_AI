@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: IST-885-1222
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 186 Rue Zerktouni, Casablanca
+RC: RC-772112-CASABLANCA
+Client: GROUPE BENKIRANE SA
+Date émission: 04/12/2026 | Date échéance: 22/08/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Services juridiques      1     4199    27610
+-----------------------------------------
+Total HT: 27610 MAD
+TVA 20%: 5522.0 MAD
+TOTAL TTC: 33132.0 MAD
+Mode règlement: Virement bancaire

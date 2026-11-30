@@ -1,0 +1,15 @@
+BANQUE BANQUE CENTRALE DU MAROC | Cpte MA40 0044 0088 0000 1234 5678
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Période: 01/08/2025 - 28/08/2025
+Solde ouv.: 263 375 | Clôture: 83 350 MAD
+26/05/2026  CHEQUE N°866791                                          11 283       142 127
+21/11/2026  FRAIS TENUE COMPTE                         16 624                      11 298
+14/03/2026  FRAIS TENUE COMPTE                                                     52 898
+20/09/2026  COMMISSION VIREMENT                        14 065                     163 160
+15/03/2026  VIREMENT ENTRANT REF1253                                 55 544       195 444
+06/11/2026  VIREMENT RECU REF8498                                    48 818       143 131
+13/01/2026  VIREMENT RECU REF5985                       2 256                     154 396
+20/04/2026  FRAIS BANCAIRES                            12 849                      51 428
+19/12/2026  INTERETS CREDITEURS                        15 942                     137 349
+09/05/2026  VERSEMENT CLIENT REF6683                    1 562                      81 730
+12/08/2026  INTERETS CREDITEURS                                                    39 609

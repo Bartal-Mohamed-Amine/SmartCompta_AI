@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: OLY-424-6411
+Fournisseur: OLYMPUS EQUIPEMENTS
+Adresse: 181 Rue Hassan II, Casablanca
+RC: RC-145223-CASABLANCA
+Client: ÉTABLISSEMENTS FILALI
+Date émission: 27/04/2026 | Date échéance: 23/03/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Formation certifiant    19     1426     9585
+-----------------------------------------
+Total HT: 9585 MAD
+TVA 14%: 1341.9 MAD
+TOTAL TTC: 10926.9 MAD
+Mode règlement: Chèque

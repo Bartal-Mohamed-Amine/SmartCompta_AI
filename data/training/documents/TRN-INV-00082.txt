@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: SAH-261-2238
+Fournisseur: SAHARA IMPORT EXPORT
+Adresse: 118 Rue Zerktouni, Casablanca
+RC: RC-404485-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 04/07/2026 | Date échéance: 22/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Services de traducti     4     1688     1752
+-----------------------------------------
+Total HT: 1752 MAD
+TVA 14%: 245.28 MAD
+TOTAL TTC: 1997.28 MAD
+Mode règlement: Chèque

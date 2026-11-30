@@ -1,0 +1,21 @@
+RELEVÉ DE COMPTE
+Banque: BMCE BANK OF AFRICA
+Titulaire: GROUPE BENKIRANE SA
+Compte: MA40 0007 0014 0000 1234 5678
+Période: 01/08/2025 au 28/08/2025
+Devise: MAD
+Solde d'ouverture: 239 188 MAD
+-----------------------------------------
+19/12/2026  FRAIS BANCAIRES                                          59 364       107 491
+18/11/2026  VIREMENT ENTRANT REF6265                    5 120                      97 213
+17/12/2026  INTERETS CREDITEURS                        11 599                      85 519
+06/06/2026  PRLV FOURNISSEUR REF7305                                               77 132
+20/11/2026  FRAIS TENUE COMPTE                         10 478                     148 045
+23/08/2026  COTISATION ASSURANCE                       10 708                      80 911
+06/08/2026  CHEQUE N°807332                             1 345                     153 692
+15/01/2026  INTERETS CREDITEURS                                       9 049        38 526
+23/10/2026  VERSEMENT CLIENT REF1777                                 51 279       158 916
+05/12/2026  INTERETS CREDITEURS                        15 847                      45 277
+11/02/2026  VIREMENT ENTRANT REF6120                   18 580                     149 413
+-----------------------------------------
+Solde de clôture: 20 636 MAD

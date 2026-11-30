@@ -1,0 +1,10 @@
+Relevé bancaire — BANQUE POPULAIRE RÉGION CENTRE
+Compte MA40 0015 0030 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/10/2024 au 28/10/2024
+Solde initial: 177 231 MAD | Solde final: 62 938 MAD
+22/04/2026  VERSEMENT CLIENT REF7163                    6 655                     124 256
+24/02/2026  REGLEMENT FACTURE REF4662                   1 659                      16 121
+06/01/2026  FRAIS BANCAIRES                            18 487                      21 485
+25/10/2026  INTERETS CREDITEURS                                      20 715        90 990
+24/08/2026  DEPOT ESPECES                                 723                     173 087
+22/11/2026  COMMISSION VIREMENT                                      55 439       142 024

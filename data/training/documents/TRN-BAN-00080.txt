@@ -1,0 +1,19 @@
+RELEVÉ DE COMPTE
+Banque: CFG BANK
+Titulaire: ENTREPRISE NADORI
+Compte: MA40 0037 0074 0000 1234 5678
+Période: 01/10/2024 au 28/10/2024
+Devise: MAD
+Solde d'ouverture: 170 415 MAD
+-----------------------------------------
+19/09/2026  PRLV FOURNISSEUR REF4651                   14 938                     106 513
+19/12/2026  VERSEMENT CLIENT REF3959                      353                     115 617
+07/12/2026  COMMISSION VIREMENT                                      46 551       189 795
+14/10/2026  REMISE CHEQUE REF6813                                    30 128       168 503
+12/04/2026  INTERETS CREDITEURS                        18 745                      55 874
+13/10/2026  VIREMENT RECU REF8897                                    49 252       195 942
+16/04/2026  FRAIS BANCAIRES                                                       108 354
+05/08/2026  FRAIS TENUE COMPTE                         13 564                     175 025
+26/04/2026  VIR SEPA FOURNISSEUR REF4787               19 321                     183 281
+-----------------------------------------
+Solde de clôture: 186 117 MAD

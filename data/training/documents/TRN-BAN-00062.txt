@@ -1,0 +1,18 @@
+== RELEVÉ MENSUEL ==
+Établissement: CFG BANK
+Numéro de compte: MA40 0044 0088 0000 1234 5678
+Titulaire du compte: ÉTABLISSEMENTS FILALI
+Mois: 01/05/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/05/2026: 85 997 MAD
+Transactions du mois:
+18/02/2026  FRAIS BANCAIRES                            18 788                     127 712
+07/09/2026  FRAIS BANCAIRES                             1 626                     113 936
+08/10/2026  CHEQUE N°170373                                          34 626        87 560
+08/06/2026  COMMISSION VIREMENT                                                   104 992
+20/08/2026  VERSEMENT CLIENT REF8056                    1 240                      77 892
+06/11/2026  VIR SEPA FOURNISSEUR REF4989                4 374                      10 834
+07/10/2026  FRAIS BANCAIRES                                                       143 607
+04/03/2026  VERSEMENT CLIENT REF1005                    1 128                     121 126
+11/07/2026  DEPOT ESPECES                                            77 381        49 271
+Solde au 28/05/2026: 22 810 MAD

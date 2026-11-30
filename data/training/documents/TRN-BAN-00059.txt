@@ -1,0 +1,23 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CIH BANK
+Account Holder: SOCIÉTÉ ALAOUI IMPORT
+Account Number: MA40 0017 0034 0000 1234 5678
+Statement Period: 01/07/2026 to 28/07/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 111 958 MAD
+
+TRANSACTIONS:
+04/03/2026  INTERETS CREDITEURS                        12 326                     110 518
+25/01/2026  COMMISSION VIREMENT                         1 635                     167 627
+27/08/2026  CHEQUE N°435543                            12 836                      76 860
+20/02/2026  VIREMENT RECU REF2866                       6 247                      74 589
+27/09/2026  REMISE CHEQUE REF2319                         435                     196 077
+21/05/2026  CHEQUE N°496538                                                        64 277
+14/01/2026  VIREMENT RECU REF3815                      11 935                      24 539
+14/08/2026  INTERETS CREDITEURS                        16 388                     181 213
+04/04/2026  PRLV FOURNISSEUR REF6565                      141                      84 112
+08/03/2026  PRLV FOURNISSEUR REF3563                                 51 224        67 217
+24/02/2026  VIREMENT RECU REF4060                                    45 081       197 331
+
+Closing Balance: 257 896 MAD

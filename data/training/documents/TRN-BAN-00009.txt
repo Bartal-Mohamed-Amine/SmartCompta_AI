@@ -1,0 +1,18 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: ÉTABLISSEMENTS FILALI
+Account Number: MA40 0040 0080 0000 1234 5678
+Statement Period: 01/10/2026 to 28/10/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 44 272 MAD
+
+TRANSACTIONS:
+23/03/2026  VIREMENT ENTRANT REF6934                                 35 673       185 680
+23/05/2026  PRLV FOURNISSEUR REF1239                   12 304                      67 256
+01/09/2026  COMMISSION VIREMENT                                      43 039       162 465
+08/07/2026  REMISE CHEQUE REF2800                      12 991                      23 409
+27/07/2026  REMISE CHEQUE REF5616                       3 012                      89 220
+02/10/2026  VIREMENT ENTRANT REF7508                   13 029                      18 024
+
+Closing Balance: 163 561 MAD

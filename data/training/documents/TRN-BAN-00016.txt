@@ -1,0 +1,11 @@
+Relevé bancaire — CIH BANK
+Compte MA40 0004 0008 0000 1234 5678 — GROUPE ALAMI HOLDING
+Du 01/01/2025 au 28/01/2025
+Solde initial: 163 566 MAD | Solde final: 259 594 MAD
+07/08/2026  PRLV FOURNISSEUR REF6910                   16 258                      64 719
+26/02/2026  COMMISSION VIREMENT                                      55 692       107 205
+09/11/2026  REGLEMENT FACTURE REF6116                  11 877                      11 651
+19/07/2026  VIREMENT ENTRANT REF5839                    8 316                      12 283
+20/06/2026  VIREMENT RECU REF1340                                                 151 676
+04/05/2026  FRAIS TENUE COMPTE                                                     38 908
+27/05/2026  REGLEMENT FACTURE REF2056                                 4 850        58 590

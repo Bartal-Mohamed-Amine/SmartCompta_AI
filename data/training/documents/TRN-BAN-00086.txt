@@ -1,0 +1,13 @@
+Relevé bancaire — CFG BANK
+Compte MA40 0029 0058 0000 1234 5678 — SOCIÉTÉ ALAOUI IMPORT
+Du 01/10/2025 au 28/10/2025
+Solde initial: 56 251 MAD | Solde final: 145 674 MAD
+02/04/2026  INTERETS CREDITEURS                         6 891                     168 187
+16/09/2026  VIREMENT ENTRANT REF4039                   10 162                     111 153
+03/05/2026  FRAIS BANCAIRES                            10 562                      26 773
+04/03/2026  DEPOT ESPECES                                                          70 816
+14/12/2026  DEPOT ESPECES                              19 965                     138 727
+01/03/2026  VIREMENT ENTRANT REF8080                    8 569                      96 490
+17/01/2026  VIREMENT RECU REF3008                      17 319                     190 708
+09/09/2026  VIREMENT RECU REF2549                      17 499                      11 000
+20/07/2026  FRAIS BANCAIRES                                          52 373       153 698

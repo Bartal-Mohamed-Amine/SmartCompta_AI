@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: VER-980-4959
+Fournisseur: VERTEX SOLUTIONS
+Adresse: 188 Rue Zerktouni, Casablanca
+RC: RC-527606-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 24/09/2026 | Date échéance: 11/02/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Services de traducti    14     3974    22206
+-----------------------------------------
+Total HT: 22206 MAD
+TVA 7%: 1554.42 MAD
+TOTAL TTC: 23760.42 MAD
+Mode règlement: Espèces

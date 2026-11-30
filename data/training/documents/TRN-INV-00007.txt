@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: OLY-468-9977
+Fournisseur: OLYMPUS EQUIPEMENTS
+Adresse: 70 Rue Anfa, Casablanca
+RC: RC-243720-CASABLANCA
+Client: COOPÉRATIVE AMAZIGH
+Date émission: 08/10/2026 | Date échéance: 27/10/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Expertise technique     20     2215    17440
+-----------------------------------------
+Total HT: 17440 MAD
+TVA 20%: 3488.0 MAD
+TOTAL TTC: 20928.0 MAD
+Mode règlement: Chèque

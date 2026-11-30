@@ -1,0 +1,13 @@
+FACTURE
+N° ORI-889-5904
+Date : 23/11/2026
+Fournisseur : ORIENT EXPRESS COMMERCE
+Client : COOPÉRATIVE AMAZIGH
+Description : Impression et édition
+Quantité : 20 | Prix unitaire HT : 1845 MAD
+Total HT : 12086 MAD
+TVA 10% : 1208.6 MAD
+TOTAL TTC : 13294.6 MAD
+Mode de règlement : Chèque
+Référence : REF46913
+Échéance : 12/08/2026

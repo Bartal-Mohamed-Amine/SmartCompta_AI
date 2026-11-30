@@ -1,0 +1,14 @@
+RELEVÉ DE COMPTE
+Banque: BANQUE POPULAIRE RÉGION CENTRE
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Compte: MA40 0006 0012 0000 1234 5678
+Période: 01/02/2025 au 28/02/2025
+Devise: MAD
+Solde d'ouverture: 17 936 MAD
+-----------------------------------------
+16/05/2026  CHEQUE N°578409                                           9 865        85 986
+15/09/2026  CHEQUE N°130899                             6 335                     115 422
+09/11/2026  REGLEMENT FACTURE REF7550                                 2 342       162 060
+21/09/2026  INTERETS CREDITEURS                         9 749                      88 935
+-----------------------------------------
+Solde de clôture: 263 613 MAD

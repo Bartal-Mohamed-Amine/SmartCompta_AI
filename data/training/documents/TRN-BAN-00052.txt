@@ -1,0 +1,16 @@
+== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0012 0024 0000 1234 5678
+Titulaire du compte: COOPÉRATIVE AMAZIGH
+Mois: 01/11/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/11/2025: 205 594 MAD
+Transactions du mois:
+12/08/2026  FRAIS BANCAIRES                                          42 469        18 223
+23/11/2026  COMMISSION VIREMENT                                                   199 627
+20/10/2026  FRAIS TENUE COMPTE                         15 368                      92 793
+20/07/2026  CHEQUE N°708038                            14 941                      14 543
+22/06/2026  CHEQUE N°354612                                          28 138        70 709
+26/04/2026  CHEQUE N°459301                                                       124 795
+23/07/2026  DEPOT ESPECES                              10 103                      52 812
+Solde au 28/11/2025: 61 403 MAD

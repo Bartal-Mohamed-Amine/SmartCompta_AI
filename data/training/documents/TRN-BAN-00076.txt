@@ -1,0 +1,14 @@
+Relevé bancaire — CRÉDIT DU MAROC
+Compte MA40 0027 0054 0000 1234 5678 — SOCIÉTÉ LALAMI FRÈRES
+Du 01/07/2024 au 28/07/2024
+Solde initial: 54 320 MAD | Solde final: 134 544 MAD
+06/08/2026  PRLV FOURNISSEUR REF6245                                              123 339
+08/06/2026  COMMISSION VIREMENT                                      43 758        30 972
+04/09/2026  REGLEMENT FACTURE REF4443                                48 457       134 694
+15/05/2026  REMISE CHEQUE REF8499                                                 169 219
+28/08/2026  COMMISSION VIREMENT                                                    46 561
+22/03/2026  INTERETS CREDITEURS                                      55 668       160 387
+11/07/2026  REMISE CHEQUE REF4666                      19 364                      77 958
+03/06/2026  INTERETS CREDITEURS                        17 019                     153 534
+28/05/2026  VIREMENT RECU REF6945                                    63 494       177 811
+09/10/2026  VIR SEPA FOURNISSEUR REF5722                4 411                      76 434

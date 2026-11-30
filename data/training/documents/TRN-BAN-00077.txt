@@ -1,0 +1,18 @@
+== RELEVÉ MENSUEL ==
+Établissement: ATTIJARIWAFA BANK
+Numéro de compte: MA40 0026 0052 0000 1234 5678
+Titulaire du compte: GROUPE BENKIRANE SA
+Mois: 01/05/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/05/2025: 231 931 MAD
+Transactions du mois:
+24/02/2026  REGLEMENT FACTURE REF7663                   1 156                     138 811
+20/01/2026  INTERETS CREDITEURS                                      22 142        64 559
+24/09/2026  FRAIS TENUE COMPTE                         14 348                      37 809
+09/01/2026  FRAIS BANCAIRES                                          43 524       143 818
+10/06/2026  VIREMENT ENTRANT REF5967                                 12 186        77 107
+07/11/2026  DEPOT ESPECES                              18 817                     156 509
+07/03/2026  PRLV FOURNISSEUR REF2484                                               95 056
+02/11/2026  PRLV FOURNISSEUR REF7466                                              195 827
+25/10/2026  CHEQUE N°524480                            16 518                     160 587
+Solde au 28/05/2025: 182 521 MAD

@@ -1,0 +1,22 @@
+STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: GROUPE ALAMI HOLDING
+Account Number: MA40 0024 0048 0000 1234 5678
+Statement Period: 01/01/2025 to 28/01/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 125 920 MAD
+
+TRANSACTIONS:
+23/04/2026  VIREMENT RECU REF9057                      16 351                     150 136
+02/03/2026  VIREMENT ENTRANT REF6558                   14 234                     197 176
+11/10/2026  COMMISSION VIREMENT                        12 522                      36 722
+07/09/2026  FRAIS TENUE COMPTE                          6 045                     191 777
+28/01/2026  VIR SEPA FOURNISSEUR REF4610               18 146                      82 061
+24/04/2026  PRLV FOURNISSEUR REF8108                    3 665                     129 967
+16/01/2026  REGLEMENT FACTURE REF9820                  13 120                     167 904
+28/01/2026  FRAIS TENUE COMPTE                         14 095                      97 783
+09/05/2026  VIREMENT ENTRANT REF4879                                              110 782
+09/10/2026  PRLV FOURNISSEUR REF1276                                 73 789        63 844
+
+Closing Balance: 226 638 MAD

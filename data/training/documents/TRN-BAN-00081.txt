@@ -1,0 +1,11 @@
+Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0046 0092 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/11/2025 au 28/11/2025
+Solde initial: 263 152 MAD | Solde final: 39 377 MAD
+28/05/2026  INTERETS CREDITEURS                                                   145 291
+01/05/2026  FRAIS BANCAIRES                                          10 853        76 899
+20/05/2026  VERSEMENT CLIENT REF1325                   16 409                     179 382
+22/06/2026  CHEQUE N°638433                                                        32 405
+11/09/2026  VIR SEPA FOURNISSEUR REF8321               18 378                      37 901
+10/02/2026  COMMISSION VIREMENT                        19 974                     140 367
+15/01/2026  FRAIS BANCAIRES                                          37 875       150 758

@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: MAG-278-5171
+Fournisseur: MAGHREB CONSULTING GROUP
+Adresse: 104 Rue Zerktouni, Casablanca
+RC: RC-723498-CASABLANCA
+Client: SOCIÉTÉ ALAOUI IMPORT
+Date émission: 21/04/2026 | Date échéance: 09/06/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Travaux de peinture      9      839    31317
+-----------------------------------------
+Total HT: 31317 MAD
+TVA 14%: 4384.38 MAD
+TOTAL TTC: 35701.38 MAD
+Mode règlement: Virement bancaire

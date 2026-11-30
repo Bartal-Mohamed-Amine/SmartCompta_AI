@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: CAS-689-7715
+Fournisseur: CASABLANCA LOGISTICS
+Adresse: 20 Rue Zerktouni, Casablanca
+RC: RC-268421-CASABLANCA
+Client: SOCIÉTÉ LALAMI FRÈRES
+Date émission: 07/01/2026 | Date échéance: 25/03/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Réparation matériel     12     1465     3601
+-----------------------------------------
+Total HT: 3601 MAD
+TVA 20%: 720.2 MAD
+TOTAL TTC: 4321.2 MAD
+Mode règlement: Chèque

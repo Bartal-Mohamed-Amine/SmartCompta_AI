@@ -1,0 +1,14 @@
+== RELEVÉ MENSUEL ==
+Établissement: BANQUE POPULAIRE RÉGION CENTRE
+Numéro de compte: MA40 0026 0052 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ BENSOUDA COMMERCE
+Mois: 01/01/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/01/2025: 223 987 MAD
+Transactions du mois:
+21/08/2026  FRAIS BANCAIRES                            13 173                      77 836
+14/03/2026  COMMISSION VIREMENT                                      37 802       198 695
+27/08/2026  INTERETS CREDITEURS                                      47 692       171 517
+09/03/2026  CHEQUE N°908902                                          33 809       124 027
+22/01/2026  REGLEMENT FACTURE REF5555                   6 388                     154 755
+Solde au 28/01/2025: 68 561 MAD

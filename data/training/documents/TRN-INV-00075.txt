@@ -1,0 +1,13 @@
+FACTURE
+N° IST-202-7719
+Date : 26/01/2026
+Fournisseur : ISTIQLAL INDUSTRIES
+Client : COMPAGNIE TAZI & ASSOCIÉS
+Description : Abonnement logiciel ERP
+Quantité : 11 | Prix unitaire HT : 768 MAD
+Total HT : 848 MAD
+TVA 10% : 84.8 MAD
+TOTAL TTC : 932.8 MAD
+Mode de règlement : Chèque
+Référence : REF33263
+Échéance : 26/10/2026

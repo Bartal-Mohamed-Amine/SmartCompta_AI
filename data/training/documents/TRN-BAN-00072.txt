@@ -1,0 +1,18 @@
+== RELEVÉ MENSUEL ==
+Établissement: BANQUE CENTRALE DU MAROC
+Numéro de compte: MA40 0013 0026 0000 1234 5678
+Titulaire du compte: GROUPE ALAMI HOLDING
+Mois: 01/08/2024
+Devise: Dirham Marocain (MAD)
+Solde au 01/08/2024: 161 524 MAD
+Transactions du mois:
+14/07/2026  VERSEMENT CLIENT REF4560                    5 755                     150 726
+25/05/2026  COTISATION ASSURANCE                        7 181                     100 080
+05/05/2026  VERSEMENT CLIENT REF8374                                               93 730
+09/09/2026  INTERETS CREDITEURS                         4 379                      52 935
+17/01/2026  VERSEMENT CLIENT REF8419                    5 226                     187 621
+13/09/2026  VIREMENT RECU REF8512                       8 058                      84 021
+19/04/2026  VERSEMENT CLIENT REF1476                   19 484                      55 690
+13/10/2026  VIR SEPA FOURNISSEUR REF9153                3 588                      16 631
+20/03/2026  REMISE CHEQUE REF1523                                    66 038       186 216
+Solde au 28/08/2024: 118 020 MAD

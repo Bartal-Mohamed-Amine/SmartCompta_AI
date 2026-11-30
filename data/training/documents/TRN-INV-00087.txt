@@ -1,0 +1,15 @@
+== FACTURE ==
+Numéro facture: ORI-889-7746
+Fournisseur: ORIENT EXPRESS COMMERCE
+Adresse: 150 Rue Zerktouni, Casablanca
+RC: RC-983814-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 04/12/2026 | Date échéance: 08/01/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Développement inform    10     1196     6621
+-----------------------------------------
+Total HT: 6621 MAD
+TVA 14%: 926.94 MAD
+TOTAL TTC: 7547.94 MAD
+Mode règlement: Virement bancaire
