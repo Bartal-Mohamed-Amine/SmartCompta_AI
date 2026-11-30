@@ -1,0 +1,3722 @@
+document_id,document_type,extracted_text,source_template
+TRN-OTH-00075,OTHER,"NOTE INTERNE
+De: Direction Achats
+À: Service Comptabilité
+Objet: Validation paiement fournisseur FLANDRE ELECTRONIQUE MA
+Date: 24/04/2026
+Référence dossier: REF10384
+Montant à approuver: 6919 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-INV-00087,INVOICE,"== FACTURE ==
+Numéro facture: ORI-889-7746
+Fournisseur: ORIENT EXPRESS COMMERCE
+Adresse: 150 Rue Zerktouni, Casablanca
+RC: RC-983814-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 04/12/2026 | Date échéance: 08/01/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Développement inform    10     1196     6621
+-----------------------------------------
+Total HT: 6621 MAD
+TVA 14%: 926.94 MAD
+TOTAL TTC: 7547.94 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-OTH-00093,OTHER,"NOTE INTERNE
+De: Direction Commercial
+À: Service Comptabilité
+Objet: Validation paiement fournisseur ORIENT EXPRESS COMMERCE
+Date: 26/04/2026
+Référence dossier: REF98239
+Montant à approuver: 12120 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-INV-00093,INVOICE,"FACTURE N° RIA-130-5411 — 09/07/2026
+RIAD SERVICES SARL → COOPÉRATIVE AMAZIGH
+Prestation: Nettoyage industriel
+HT 26543 | TVA 14% 3716.02 | TTC 30259.02 MAD
+Réf. REF22290 | Échéance 28/10/2026",TRAIN_INVOICE_T4
+TRN-BAN-00099,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: SOCIÉTÉ BENSOUDA COMMERCE
+Account Number: MA40 0013 0026 0000 1234 5678
+Statement Period: 01/03/2024 to 28/03/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 290 757 MAD
+
+TRANSACTIONS:
+22/01/2026  COTISATION ASSURANCE                       15 044                      86 447
+12/04/2026  VERSEMENT CLIENT REF2728                                 57 280        14 656
+14/02/2026  CHEQUE N°202036                                          18 583        45 949
+07/02/2026  VERSEMENT CLIENT REF3560                    7 290                     142 515
+
+Closing Balance: 226 504 MAD",TRAIN_BANK_T5
+TRN-OTH-00070,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: DELTA SERVICES PRO (Prestataire) et GROUPE BENKIRANE SA (Client)
+Date de signature: 05/03/2026
+Durée du contrat: 19 mois
+Objet: Restauration d'entreprise
+Montant mensuel: 381 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00030,INVOICE,"FACTURE
+N° BET-888-4936
+Date : 10/07/2026
+Fournisseur : BETA COMMERCE SARL
+Client : ENTREPRISE NADORI
+Description : Développement informatique
+Quantité : 10 | Prix unitaire HT : 1806 MAD
+Total HT : 2882 MAD
+TVA 14% : 403.48 MAD
+TOTAL TTC : 3285.48 MAD
+Mode de règlement : Chèque
+Référence : REF73026
+Échéance : 24/03/2026",TRAIN_INVOICE_T1
+TRN-INV-00006,INVOICE,"Facture fournisseur IST-805-6311 du 16/05/2026
+Émetteur: ISTIQLAL INDUSTRIES | Destinataire: GROUPE BENKIRANE SA
+Gardiennage et sécurité x20 à 4491 MAD
+Sous-total HT: 17019 MAD — TVA 20%: 3403.8 MAD — NET TTC: 20422.8 MAD
+Paiement: Virement bancaire | Réf: REF99523 | Échéance: 18/08/2026
+RC Fournisseur: RC-359197-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00084,OTHER,"DEVIS N° DOC-816-5105
+Établi par: MAROC TECH SOLUTIONS
+Pour: ENTREPRISE NADORI
+Date: 22/06/2026 | Valable jusqu'au: 05/04/2026
+Désignation: Gardiennage et sécurité
+Quantité estimée: 38
+Estimation HT: 15445 MAD | TVA 20%: 3089.0 MAD | TTC estimé: 18534.0 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-OTH-00061,OTHER,"BON DE LIVRAISON N° DOC-342-8845
+Fournisseur: SAHARA IMPORT EXPORT
+Client: SOCIÉTÉ ALAOUI IMPORT
+Date livraison: 22/09/2026
+Bon de commande référence: REF60239
+Articles livrés:
+Audit qualité — Quantité: 24
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-BAN-00058,BANK_STATEMENT,"BANQUE ATTIJARIWAFA BANK | Cpte MA40 0040 0080 0000 1234 5678
+Titulaire: COOPÉRATIVE AMAZIGH
+Période: 01/04/2025 - 28/04/2025
+Solde ouv.: 231 821 | Clôture: 298 965 MAD
+14/01/2026  FRAIS TENUE COMPTE                                       32 876       192 989
+12/06/2026  REGLEMENT FACTURE REF7152                  19 187                     153 992
+23/08/2026  PRLV FOURNISSEUR REF3848                   10 647                      14 753
+03/08/2026  COMMISSION VIREMENT                                      57 082        73 043
+28/10/2026  VIREMENT RECU REF6852                       9 022                     140 007
+17/09/2026  COTISATION ASSURANCE                                                  121 667
+27/07/2026  VIR SEPA FOURNISSEUR REF4613               10 060                      88 262
+07/09/2026  INTERETS CREDITEURS                                      31 246        86 667
+05/06/2026  VIREMENT RECU REF8912                      16 286                      34 200
+19/03/2026  VIR SEPA FOURNISSEUR REF5051                4 993                      87 850",TRAIN_BANK_T4
+TRN-OTH-00063,OTHER,"NOTE INTERNE
+De: Direction Logistique
+À: Service Comptabilité
+Objet: Validation paiement fournisseur PRIMA DISTRIBUTION
+Date: 05/07/2026
+Référence dossier: REF27933
+Montant à approuver: 644 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-BAN-00056,BANK_STATEMENT,"Relevé bancaire — BANQUE POPULAIRE RÉGION CENTRE
+Compte MA40 0017 0034 0000 1234 5678 — SOCIÉTÉ ALAOUI IMPORT
+Du 01/01/2024 au 28/01/2024
+Solde initial: 150 439 MAD | Solde final: 38 596 MAD
+19/08/2026  FRAIS BANCAIRES                            15 696                     158 802
+10/01/2026  REMISE CHEQUE REF4438                                     2 897        47 820
+24/11/2026  COMMISSION VIREMENT                                      68 773       113 858
+09/12/2026  DEPOT ESPECES                               4 492                      52 653
+27/02/2026  FRAIS TENUE COMPTE                         11 220                     147 910
+15/11/2026  CHEQUE N°911966                             2 492                     102 989
+22/04/2026  FRAIS BANCAIRES                             6 744                      54 122
+24/12/2026  INTERETS CREDITEURS                         1 305                      87 834
+10/04/2026  VIREMENT ENTRANT REF4413                   11 487                     112 819
+14/09/2026  VIREMENT RECU REF9346                      16 993                     148 693",TRAIN_BANK_T2
+TRN-BAN-00069,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BANQUE POPULAIRE RÉGION CENTRE
+Account Holder: GROUPE BENKIRANE SA
+Account Number: MA40 0018 0036 0000 1234 5678
+Statement Period: 01/04/2025 to 28/04/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 25 560 MAD
+
+TRANSACTIONS:
+16/09/2026  COMMISSION VIREMENT                        10 690                      59 615
+21/05/2026  CHEQUE N°285492                            19 482                     162 605
+17/02/2026  FRAIS BANCAIRES                            10 609                     196 931
+08/10/2026  VIREMENT RECU REF3855                       6 063                      85 300
+21/06/2026  VIREMENT RECU REF6822                      13 387                      34 296
+21/10/2026  DEPOT ESPECES                                                          52 146
+23/12/2026  CHEQUE N°565912                             8 077                      94 704
+08/11/2026  REMISE CHEQUE REF6365                                                 195 056
+18/11/2026  VERSEMENT CLIENT REF3050                                 24 916       117 206
+14/10/2026  VERSEMENT CLIENT REF7737                                 75 087        58 868
+
+Closing Balance: 56 669 MAD",TRAIN_BANK_T5
+TRN-INV-00000,INVOICE,"FACTURE
+N° MAG-579-1115
+Date : 09/06/2026
+Fournisseur : MAGHREB CONSULTING GROUP
+Client : GROUPE BENKIRANE SA
+Description : Fournitures de bureau et papeterie
+Quantité : 7 | Prix unitaire HT : 1068 MAD
+Total HT : 7151 MAD
+TVA 10% : 715.1 MAD
+TOTAL TTC : 7866.1 MAD
+Mode de règlement : Espèces
+Référence : REF53907
+Échéance : 25/04/2026",TRAIN_INVOICE_T1
+TRN-INV-00034,INVOICE,"SOCIÉTÉ BETA COMMERCE SARL
+Registered Company No: RC-650658-CASABLANCA
+Address: 167 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: BET-424-4961
+Invoice Date: 04/08/2026
+Payment Due: 10/11/2026
+
+Billed To:
+GROUPE ALAMI HOLDING
+
+Services Rendered / Prestations:
+Transport et logistique
+Quantity: 2 units at 2260 MAD per unit
+
+SUBTOTAL (HT): 6142 MAD
+VAT (10%): 614.2 MAD
+TOTAL PAYABLE (TTC): 6756.2 MAD
+
+Payment Method: Chèque
+Payment Reference: REF28728",TRAIN_INVOICE_T5
+TRN-BAN-00073,BANK_STATEMENT,"BANQUE CIH BANK | Cpte MA40 0008 0016 0000 1234 5678
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Période: 01/12/2026 - 28/12/2026
+Solde ouv.: 133 207 | Clôture: 296 158 MAD
+15/03/2026  REMISE CHEQUE REF9385                                                 197 227
+23/10/2026  FRAIS BANCAIRES                                          60 300        16 174
+09/04/2026  REMISE CHEQUE REF1902                       2 557                      37 308
+01/11/2026  VIREMENT ENTRANT REF2371                                 53 967       194 751
+04/03/2026  VIREMENT ENTRANT REF9459                                              156 092
+26/03/2026  COMMISSION VIREMENT                                      27 853        99 632
+07/12/2026  VERSEMENT CLIENT REF7700                                 61 754       132 494
+10/05/2026  REMISE CHEQUE REF8232                                                  29 262",TRAIN_BANK_T4
+TRN-INV-00003,INVOICE,"FACTURE N° OLY-142-2603 — 15/02/2026
+OLYMPUS EQUIPEMENTS → SOCIÉTÉ ALAOUI IMPORT
+Prestation: Transport et logistique
+HT 26468 | TVA 7% 1852.76 | TTC 28320.76 MAD
+Réf. REF24117 | Échéance 19/03/2026",TRAIN_INVOICE_T4
+TRN-BAN-00082,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: BANQUE POPULAIRE RÉGION CENTRE
+Numéro de compte: MA40 0026 0052 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ BENSOUDA COMMERCE
+Mois: 01/01/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/01/2025: 223 987 MAD
+Transactions du mois:
+21/08/2026  FRAIS BANCAIRES                            13 173                      77 836
+14/03/2026  COMMISSION VIREMENT                                      37 802       198 695
+27/08/2026  INTERETS CREDITEURS                                      47 692       171 517
+09/03/2026  CHEQUE N°908902                                          33 809       124 027
+22/01/2026  REGLEMENT FACTURE REF5555                   6 388                     154 755
+Solde au 28/01/2025: 68 561 MAD",TRAIN_BANK_T3
+TRN-OTH-00097,OTHER,"BON DE LIVRAISON N° DOC-237-4563
+Fournisseur: RIAD SERVICES SARL
+Client: COOPÉRATIVE AMAZIGH
+Date livraison: 20/03/2026
+Bon de commande référence: REF32240
+Articles livrés:
+Abonnement logiciel ERP — Quantité: 7
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-BAN-00092,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: CRÉDIT DU MAROC
+Numéro de compte: MA40 0004 0008 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ BENSOUDA COMMERCE
+Mois: 01/09/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/09/2026: 264 295 MAD
+Transactions du mois:
+18/08/2026  FRAIS BANCAIRES                                          15 335        64 110
+18/01/2026  FRAIS TENUE COMPTE                         16 966                     111 036
+06/01/2026  COTISATION ASSURANCE                        4 084                     156 692
+04/12/2026  VERSEMENT CLIENT REF4625                   14 133                     180 037
+07/07/2026  COTISATION ASSURANCE                       15 308                      54 803
+13/01/2026  CHEQUE N°778606                                          70 978       112 102
+25/07/2026  FRAIS TENUE COMPTE                          2 732                      91 748
+02/03/2026  VIREMENT RECU REF2785                      16 123                     171 047
+Solde au 28/09/2026: 75 542 MAD",TRAIN_BANK_T3
+TRN-BAN-00012,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0003 0006 0000 1234 5678
+Titulaire du compte: ENTREPRISE NADORI
+Mois: 01/03/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/03/2026: 286 492 MAD
+Transactions du mois:
+06/12/2026  REGLEMENT FACTURE REF3739                                 5 878        52 093
+21/05/2026  COMMISSION VIREMENT                         1 052                      68 376
+19/05/2026  PRLV FOURNISSEUR REF5729                    2 237                      37 783
+11/06/2026  VERSEMENT CLIENT REF1314                                 39 780       198 077
+28/10/2026  DEPOT ESPECES                               7 334                     154 562
+25/02/2026  REGLEMENT FACTURE REF7661                   5 133                      50 481
+05/11/2026  FRAIS BANCAIRES                               985                      19 215
+Solde au 28/03/2026: 151 670 MAD",TRAIN_BANK_T3
+TRN-INV-00044,INVOICE,"SOCIÉTÉ NEPTUNE FOURNITURES
+Registered Company No: RC-720134-CASABLANCA
+Address: 137 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: NEP-871-7831
+Invoice Date: 01/11/2026
+Payment Due: 18/07/2026
+
+Billed To:
+ENTREPRISE NADORI
+
+Services Rendered / Prestations:
+Fournitures médicales
+Quantity: 5 units at 642 MAD per unit
+
+SUBTOTAL (HT): 4810 MAD
+VAT (10%): 481.0 MAD
+TOTAL PAYABLE (TTC): 5291.0 MAD
+
+Payment Method: Espèces
+Payment Reference: REF46740",TRAIN_INVOICE_T5
+TRN-INV-00002,INVOICE,"== FACTURE ==
+Numéro facture: OLY-514-5304
+Fournisseur: OLYMPUS EQUIPEMENTS
+Adresse: 8 Rue Anfa, Casablanca
+RC: RC-752389-CASABLANCA
+Client: SOCIÉTÉ ALAOUI IMPORT
+Date émission: 11/09/2026 | Date échéance: 07/09/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Formation certifiant     7     1918    14279
+-----------------------------------------
+Total HT: 14279 MAD
+TVA 10%: 1427.9 MAD
+TOTAL TTC: 15706.9 MAD
+Mode règlement: Chèque",TRAIN_INVOICE_T3
+TRN-INV-00084,INVOICE,"SOCIÉTÉ FLANDRE ELECTRONIQUE MA
+Registered Company No: RC-649210-CASABLANCA
+Address: 106 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: FLA-299-7497
+Invoice Date: 15/03/2026
+Payment Due: 11/11/2026
+
+Billed To:
+SOCIÉTÉ ALAOUI IMPORT
+
+Services Rendered / Prestations:
+Expertise technique
+Quantity: 17 units at 365 MAD per unit
+
+SUBTOTAL (HT): 9630 MAD
+VAT (10%): 963.0 MAD
+TOTAL PAYABLE (TTC): 10593.0 MAD
+
+Payment Method: Chèque
+Payment Reference: REF23173",TRAIN_INVOICE_T5
+TRN-INV-00056,INVOICE,"Facture fournisseur ZEP-766-6152 du 11/01/2026
+Émetteur: ZEPHYR INFORMATIQUE | Destinataire: SOCIÉTÉ ALAOUI IMPORT
+Travaux de peinture x20 à 3322 MAD
+Sous-total HT: 30205 MAD — TVA 7%: 2114.35 MAD — NET TTC: 32319.35 MAD
+Paiement: Virement bancaire | Réf: REF69875 | Échéance: 15/06/2026
+RC Fournisseur: RC-421523-CASABLANCA",TRAIN_INVOICE_T2
+TRN-INV-00045,INVOICE,"FACTURE
+N° SAH-897-7364
+Date : 20/06/2026
+Fournisseur : SAHARA IMPORT EXPORT
+Client : ENTREPRISE NADORI
+Description : Fournitures médicales
+Quantité : 20 | Prix unitaire HT : 2841 MAD
+Total HT : 7912 MAD
+TVA 20% : 1582.4 MAD
+TOTAL TTC : 9494.4 MAD
+Mode de règlement : Espèces
+Référence : REF14504
+Échéance : 12/08/2026",TRAIN_INVOICE_T1
+TRN-INV-00066,INVOICE,"Facture fournisseur ORI-954-4551 du 22/07/2026
+Émetteur: ORIENT EXPRESS COMMERCE | Destinataire: SOCIÉTÉ ALAOUI IMPORT
+Maintenance préventive équipements x10 à 4234 MAD
+Sous-total HT: 35847 MAD — TVA 14%: 5018.58 MAD — NET TTC: 40865.58 MAD
+Paiement: Virement bancaire | Réf: REF96078 | Échéance: 11/03/2026
+RC Fournisseur: RC-909366-CASABLANCA",TRAIN_INVOICE_T2
+TRN-BAN-00061,BANK_STATEMENT,"Relevé bancaire — BMCE BANK OF AFRICA
+Compte MA40 0016 0032 0000 1234 5678 — GROUPE ALAMI HOLDING
+Du 01/12/2024 au 28/12/2024
+Solde initial: 257 127 MAD | Solde final: 106 977 MAD
+08/12/2026  REGLEMENT FACTURE REF6167                                77 781       147 220
+08/11/2026  FRAIS BANCAIRES                                          16 139        31 793
+22/03/2026  FRAIS TENUE COMPTE                                                     51 980
+03/08/2026  REMISE CHEQUE REF2549                                                  67 050",TRAIN_BANK_T2
+TRN-OTH-00076,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: FLANDRE ELECTRONIQUE MA (Prestataire) et GROUPE ALAMI HOLDING (Client)
+Date de signature: 02/02/2026
+Durée du contrat: 6 mois
+Objet: Équipements de protection
+Montant mensuel: 4622 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-BAN-00044,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: ATTIJARIWAFA BANK
+Account Holder: COMPAGNIE TAZI & ASSOCIÉS
+Account Number: MA40 0039 0078 0000 1234 5678
+Statement Period: 01/01/2026 to 28/01/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 281 584 MAD
+
+TRANSACTIONS:
+09/09/2026  PRLV FOURNISSEUR REF7259                    1 384                      95 269
+17/05/2026  VIREMENT RECU REF9773                      14 332                      56 342
+10/12/2026  VIREMENT RECU REF9435                       6 897                      19 487
+21/09/2026  COMMISSION VIREMENT                        11 601                      94 599
+05/07/2026  VIREMENT RECU REF6497                                    40 649       170 893
+27/03/2026  COMMISSION VIREMENT                        18 814                     193 676
+23/10/2026  FRAIS TENUE COMPTE                         19 050                     198 495
+06/07/2026  COMMISSION VIREMENT                         3 979                     121 424
+10/01/2026  REMISE CHEQUE REF4953                                    11 943       127 026
+23/07/2026  VERSEMENT CLIENT REF9625                   15 795                     140 799
+02/03/2026  FRAIS TENUE COMPTE                                       42 388       194 017
+
+Closing Balance: 53 364 MAD",TRAIN_BANK_T5
+TRN-INV-00054,INVOICE,"SOCIÉTÉ RIAD SERVICES SARL
+Registered Company No: RC-923316-CASABLANCA
+Address: 132 Rue Zerktouni, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: RIA-807-8941
+Invoice Date: 03/06/2026
+Payment Due: 15/01/2026
+
+Billed To:
+ÉTABLISSEMENTS FILALI
+
+Services Rendered / Prestations:
+Équipements de protection
+Quantity: 9 units at 2548 MAD per unit
+
+SUBTOTAL (HT): 36734 MAD
+VAT (14%): 5142.76 MAD
+TOTAL PAYABLE (TTC): 41876.76 MAD
+
+Payment Method: Espèces
+Payment Reference: REF61334",TRAIN_INVOICE_T5
+TRN-INV-00047,INVOICE,"== FACTURE ==
+Numéro facture: VER-980-4959
+Fournisseur: VERTEX SOLUTIONS
+Adresse: 188 Rue Zerktouni, Casablanca
+RC: RC-527606-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 24/09/2026 | Date échéance: 11/02/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Services de traducti    14     3974    22206
+-----------------------------------------
+Total HT: 22206 MAD
+TVA 7%: 1554.42 MAD
+TOTAL TTC: 23760.42 MAD
+Mode règlement: Espèces",TRAIN_INVOICE_T3
+TRN-BAN-00046,BANK_STATEMENT,"Relevé bancaire — BANQUE POPULAIRE RÉGION CENTRE
+Compte MA40 0010 0020 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/06/2025 au 28/06/2025
+Solde initial: 297 568 MAD | Solde final: 97 786 MAD
+25/03/2026  FRAIS TENUE COMPTE                                                    132 359
+03/08/2026  REMISE CHEQUE REF6713                                    71 861        19 958
+06/11/2026  VIR SEPA FOURNISSEUR REF2306                             16 176       153 565
+16/05/2026  FRAIS TENUE COMPTE                                       67 128       117 441
+25/11/2026  FRAIS TENUE COMPTE                                       40 907       156 780
+01/07/2026  INTERETS CREDITEURS                         1 756                      99 687
+25/01/2026  INTERETS CREDITEURS                                      53 645       115 351
+12/08/2026  VIREMENT RECU REF9782                       6 162                     153 890",TRAIN_BANK_T2
+TRN-OTH-00059,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: GAMMA TECH INDUSTRIES
+Pour: GROUPE BENKIRANE SA
+Article / Service: Équipements de protection
+Quantité contrôlée: 43
+Date de contrôle: 09/12/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-BAN-00066,BANK_STATEMENT,"Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0016 0032 0000 1234 5678 — SOCIÉTÉ ALAOUI IMPORT
+Du 01/12/2026 au 28/12/2026
+Solde initial: 215 554 MAD | Solde final: 15 610 MAD
+04/12/2026  FRAIS BANCAIRES                                                        48 889
+05/02/2026  PRLV FOURNISSEUR REF9271                                 50 385        73 274
+10/09/2026  FRAIS BANCAIRES                                          42 945        36 920
+07/05/2026  DEPOT ESPECES                                            75 059        66 904
+15/02/2026  VIREMENT ENTRANT REF6761                                 15 939        61 313
+25/06/2026  VERSEMENT CLIENT REF4219                   10 617                      53 671
+17/09/2026  COTISATION ASSURANCE                       17 406                      60 015
+05/10/2026  CHEQUE N°950650                                          59 968        16 912
+09/02/2026  VIR SEPA FOURNISSEUR REF2453                1 340                      28 517
+26/03/2026  REGLEMENT FACTURE REF2227                  18 316                     106 517",TRAIN_BANK_T2
+TRN-BAN-00096,BANK_STATEMENT,"Relevé bancaire — CFG BANK
+Compte MA40 0028 0056 0000 1234 5678 — ENTREPRISE NADORI
+Du 01/11/2026 au 28/11/2026
+Solde initial: 102 184 MAD | Solde final: 145 308 MAD
+25/11/2026  COMMISSION VIREMENT                        19 283                     126 239
+14/03/2026  REGLEMENT FACTURE REF4097                   4 951                     182 886
+01/10/2026  VIR SEPA FOURNISSEUR REF4852               11 711                     116 513
+04/09/2026  COMMISSION VIREMENT                        15 415                      88 831
+10/02/2026  VIREMENT RECU REF2159                       5 582                      99 653
+19/09/2026  CHEQUE N°213836                                          60 247        25 258
+17/10/2026  VIREMENT RECU REF1106                      15 040                      28 278
+19/02/2026  FRAIS BANCAIRES                            14 801                      89 538
+15/09/2026  VIREMENT ENTRANT REF8919                    7 722                      91 419
+01/04/2026  PRLV FOURNISSEUR REF4355                                 58 099       106 205",TRAIN_BANK_T2
+TRN-OTH-00022,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: MAGHREB CONSULTING GROUP (Prestataire) et SOCIÉTÉ BENSOUDA COMMERCE (Client)
+Date de signature: 26/06/2026
+Durée du contrat: 20 mois
+Objet: Fournitures de bureau et papeterie
+Montant mensuel: 1981 MAD HT par mois
+Conditions générales: Paiement à 60 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-BAN-00006,BANK_STATEMENT,"Relevé bancaire — BANQUE POPULAIRE RÉGION CENTRE
+Compte MA40 0020 0040 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/06/2026 au 28/06/2026
+Solde initial: 131 068 MAD | Solde final: 188 039 MAD
+02/08/2026  VERSEMENT CLIENT REF7809                    7 322                     177 768
+24/11/2026  VIREMENT ENTRANT REF7120                   13 864                      48 918
+11/12/2026  COMMISSION VIREMENT                        19 133                      89 692
+14/12/2026  CHEQUE N°844336                             5 388                      31 298
+14/08/2026  FRAIS BANCAIRES                            18 953                     174 756
+17/07/2026  COTISATION ASSURANCE                                                  194 418
+14/12/2026  REMISE CHEQUE REF5632                       5 832                     102 639
+20/10/2026  PRLV FOURNISSEUR REF2628                    3 228                     105 321
+04/06/2026  VERSEMENT CLIENT REF1519                                  3 046       129 769
+03/12/2026  FRAIS BANCAIRES                             5 126                     125 790",TRAIN_BANK_T2
+TRN-OTH-00020,OTHER,"BON DE COMMANDE N° DOC-712-2965
+Acheteur: SOCIÉTÉ BENSOUDA COMMERCE
+Fournisseur: ALPEX INTERNATIONAL
+Date commande: 21/05/2026
+Désignation: Conseil en gestion
+Quantité commandée: 8
+Prix unitaire indicatif: 4258 MAD
+Montant estimé: 7641 MAD HT
+Délai de livraison souhaité: 30 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-OTH-00009,OTHER,"NOTE INTERNE
+De: Direction Logistique
+À: Service Comptabilité
+Objet: Validation paiement fournisseur ISTIQLAL INDUSTRIES
+Date: 05/01/2026
+Référence dossier: REF48044
+Montant à approuver: 37795 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-BAN-00040,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: CIH BANK
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Compte: MA40 0047 0094 0000 1234 5678
+Période: 01/01/2025 au 28/01/2025
+Devise: MAD
+Solde d'ouverture: 149 684 MAD
+-----------------------------------------
+27/01/2026  COTISATION ASSURANCE                                     19 127        72 031
+27/02/2026  CHEQUE N°855807                             3 487                      10 344
+06/06/2026  FRAIS TENUE COMPTE                         13 575                      65 791
+27/05/2026  CHEQUE N°546656                             4 972                      99 888
+07/07/2026  VIREMENT RECU REF4158                      10 353                      87 911
+13/01/2026  VIREMENT RECU REF3167                                    65 439       184 468
+03/07/2026  VIR SEPA FOURNISSEUR REF3173                  831                     147 500
+21/01/2026  FRAIS BANCAIRES                                          57 977       173 416
+27/07/2026  VIREMENT RECU REF7911                      10 748                     194 190
+13/06/2026  CHEQUE N°458110                                                        87 409
+20/12/2026  COTISATION ASSURANCE                        9 120                      90 141
+13/03/2026  VERSEMENT CLIENT REF5435                   11 789                      54 319
+-----------------------------------------
+Solde de clôture: 254 066 MAD",TRAIN_BANK_T1
+TRN-BAN-00050,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: CRÉDIT DU MAROC
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Compte: MA40 0028 0056 0000 1234 5678
+Période: 01/06/2024 au 28/06/2024
+Devise: MAD
+Solde d'ouverture: 150 033 MAD
+-----------------------------------------
+07/07/2026  VIREMENT RECU REF5782                      12 481                      59 675
+07/12/2026  REGLEMENT FACTURE REF9985                   6 194                     183 553
+12/11/2026  COMMISSION VIREMENT                                      70 604        58 684
+18/05/2026  VIREMENT RECU REF2955                                                  77 263
+25/11/2026  PRLV FOURNISSEUR REF2108                   19 008                     181 819
+-----------------------------------------
+Solde de clôture: 40 936 MAD",TRAIN_BANK_T1
+TRN-INV-00062,INVOICE,"== FACTURE ==
+Numéro facture: IST-372-6906
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 25 Rue Hassan II, Casablanca
+RC: RC-402086-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 20/02/2026 | Date échéance: 11/07/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Transport et logisti    19     3551     3646
+-----------------------------------------
+Total HT: 3646 MAD
+TVA 7%: 255.22 MAD
+TOTAL TTC: 3901.22 MAD
+Mode règlement: Espèces",TRAIN_INVOICE_T3
+TRN-OTH-00078,OTHER,"DEVIS N° DOC-604-7477
+Établi par: ZEPHYR INFORMATIQUE
+Pour: SOCIÉTÉ BENSOUDA COMMERCE
+Date: 24/12/2026 | Valable jusqu'au: 01/11/2026
+Désignation: Audit qualité
+Quantité estimée: 24
+Estimation HT: 31581 MAD | TVA 10%: 3158.1 MAD | TTC estimé: 34739.1 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-INV-00060,INVOICE,"FACTURE
+N° ATL-680-8419
+Date : 18/01/2026
+Fournisseur : ATLAS DISTRIBUTION
+Client : SOCIÉTÉ BENSOUDA COMMERCE
+Description : Fournitures médicales
+Quantité : 18 | Prix unitaire HT : 1399 MAD
+Total HT : 21374 MAD
+TVA 7% : 1496.18 MAD
+TOTAL TTC : 22870.18 MAD
+Mode de règlement : Chèque
+Référence : REF21653
+Échéance : 07/12/2026",TRAIN_INVOICE_T1
+TRN-INV-00046,INVOICE,"Facture fournisseur ALP-414-7362 du 24/10/2026
+Émetteur: ALPEX INTERNATIONAL | Destinataire: SOCIÉTÉ LALAMI FRÈRES
+Travaux de peinture x6 à 2282 MAD
+Sous-total HT: 3143 MAD — TVA 14%: 440.02 MAD — NET TTC: 3583.02 MAD
+Paiement: Espèces | Réf: REF95396 | Échéance: 03/10/2026
+RC Fournisseur: RC-681017-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00033,OTHER,"NOTE INTERNE
+De: Direction Logistique
+À: Service Comptabilité
+Objet: Validation paiement fournisseur SAHARA IMPORT EXPORT
+Date: 21/01/2026
+Référence dossier: REF84981
+Montant à approuver: 18600 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-OTH-00012,OTHER,"DEVIS N° DOC-415-2848
+Établi par: SAHARA IMPORT EXPORT
+Pour: COOPÉRATIVE AMAZIGH
+Date: 19/08/2026 | Valable jusqu'au: 26/05/2026
+Désignation: Services de traduction
+Quantité estimée: 28
+Estimation HT: 24736 MAD | TVA 20%: 4947.2 MAD | TTC estimé: 29683.2 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-INV-00098,INVOICE,"FACTURE N° ZEP-229-4008 — 27/05/2026
+ZEPHYR INFORMATIQUE → GROUPE BENKIRANE SA
+Prestation: Expertise technique
+HT 9753 | TVA 20% 1950.6 | TTC 11703.6 MAD
+Réf. REF15617 | Échéance 07/03/2026",TRAIN_INVOICE_T4
+TRN-BAN-00016,BANK_STATEMENT,"Relevé bancaire — CIH BANK
+Compte MA40 0004 0008 0000 1234 5678 — GROUPE ALAMI HOLDING
+Du 01/01/2025 au 28/01/2025
+Solde initial: 163 566 MAD | Solde final: 259 594 MAD
+07/08/2026  PRLV FOURNISSEUR REF6910                   16 258                      64 719
+26/02/2026  COMMISSION VIREMENT                                      55 692       107 205
+09/11/2026  REGLEMENT FACTURE REF6116                  11 877                      11 651
+19/07/2026  VIREMENT ENTRANT REF5839                    8 316                      12 283
+20/06/2026  VIREMENT RECU REF1340                                                 151 676
+04/05/2026  FRAIS TENUE COMPTE                                                     38 908
+27/05/2026  REGLEMENT FACTURE REF2056                                 4 850        58 590",TRAIN_BANK_T2
+TRN-OTH-00068,OTHER,"BON DE COMMANDE N° DOC-638-5002
+Acheteur: COMPAGNIE TAZI & ASSOCIÉS
+Fournisseur: ORIENT EXPRESS COMMERCE
+Date commande: 18/06/2026
+Désignation: Réparation matériel
+Quantité commandée: 20
+Prix unitaire indicatif: 4113 MAD
+Montant estimé: 20899 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00036,BANK_STATEMENT,"Relevé bancaire — ATTIJARIWAFA BANK
+Compte MA40 0049 0098 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/09/2026 au 28/09/2026
+Solde initial: 137 922 MAD | Solde final: 141 218 MAD
+15/03/2026  FRAIS BANCAIRES                                          61 023       137 053
+13/05/2026  VIR SEPA FOURNISSEUR REF1590                                          142 429
+08/03/2026  VERSEMENT CLIENT REF4411                   18 942                     102 871
+27/01/2026  COTISATION ASSURANCE                        6 809                      82 177",TRAIN_BANK_T2
+TRN-OTH-00051,OTHER,"NOTE INTERNE
+De: Direction Direction Générale
+À: Service Comptabilité
+Objet: Validation paiement fournisseur GAMMA TECH INDUSTRIES
+Date: 28/05/2026
+Référence dossier: REF12809
+Montant à approuver: 14385 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-INV-00048,INVOICE,"FACTURE N° ALP-572-2367 — 09/10/2026
+ALPEX INTERNATIONAL → ÉTABLISSEMENTS FILALI
+Prestation: Développement informatique
+HT 9236 | TVA 7% 646.52 | TTC 9882.52 MAD
+Réf. REF24772 | Échéance 15/08/2026",TRAIN_INVOICE_T4
+TRN-BAN-00015,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: CRÉDIT DU MAROC
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Compte: MA40 0011 0022 0000 1234 5678
+Période: 01/12/2024 au 28/12/2024
+Devise: MAD
+Solde d'ouverture: 180 956 MAD
+-----------------------------------------
+08/09/2026  VIREMENT ENTRANT REF1229                                  5 746       126 580
+11/07/2026  VIREMENT ENTRANT REF3500                                 53 867       186 843
+26/11/2026  VIREMENT RECU REF2441                       7 485                      48 052
+25/07/2026  VIREMENT ENTRANT REF2541                   19 350                     183 364
+16/07/2026  FRAIS BANCAIRES                             8 022                     104 184
+04/02/2026  COMMISSION VIREMENT                        19 603                      85 922
+28/07/2026  CHEQUE N°303809                                          37 441        52 453
+14/04/2026  COMMISSION VIREMENT                         5 474                     147 195
+21/11/2026  COTISATION ASSURANCE                        1 098                      44 948
+24/01/2026  COTISATION ASSURANCE                        7 869                      66 863
+-----------------------------------------
+Solde de clôture: 70 783 MAD",TRAIN_BANK_T1
+TRN-BAN-00097,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: BMCE BANK OF AFRICA
+Numéro de compte: MA40 0004 0008 0000 1234 5678
+Titulaire du compte: COMPAGNIE TAZI & ASSOCIÉS
+Mois: 01/12/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/12/2026: 73 993 MAD
+Transactions du mois:
+25/10/2026  VIREMENT RECU REF5120                                    21 534        61 462
+13/09/2026  REMISE CHEQUE REF8214                                    64 780       186 947
+19/01/2026  INTERETS CREDITEURS                        10 907                      79 468
+24/06/2026  REMISE CHEQUE REF4194                                    24 853       175 155
+25/05/2026  REMISE CHEQUE REF9569                      18 675                     187 102
+11/09/2026  COTISATION ASSURANCE                                                   76 850
+Solde au 28/12/2026: 283 073 MAD",TRAIN_BANK_T3
+TRN-BAN-00005,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: GROUPE ALAMI HOLDING
+Compte: MA40 0003 0006 0000 1234 5678
+Période: 01/01/2024 au 28/01/2024
+Devise: MAD
+Solde d'ouverture: 161 396 MAD
+-----------------------------------------
+22/08/2026  PRLV FOURNISSEUR REF5673                    9 382                     108 552
+02/03/2026  PRLV FOURNISSEUR REF2278                   13 578                     132 394
+13/06/2026  CHEQUE N°967397                            15 777                     145 339
+19/05/2026  PRLV FOURNISSEUR REF3849                   18 821                     102 535
+19/02/2026  VIR SEPA FOURNISSEUR REF2577                             20 988       122 293
+11/11/2026  VIREMENT RECU REF1495                      18 033                      77 719
+22/01/2026  VIR SEPA FOURNISSEUR REF8774               14 976                     173 027
+27/12/2026  FRAIS TENUE COMPTE                                                     36 228
+20/10/2026  VIREMENT RECU REF8764                       3 841                     132 167
+14/05/2026  VIREMENT RECU REF3711                                    16 540       185 226
+13/03/2026  COTISATION ASSURANCE                        7 819                      76 551
+-----------------------------------------
+Solde de clôture: 269 139 MAD",TRAIN_BANK_T1
+TRN-INV-00016,INVOICE,"Facture fournisseur SAH-391-4791 du 20/12/2026
+Émetteur: SAHARA IMPORT EXPORT | Destinataire: SOCIÉTÉ ALAOUI IMPORT
+Nettoyage industriel x19 à 1023 MAD
+Sous-total HT: 17728 MAD — TVA 14%: 2481.92 MAD — NET TTC: 20209.92 MAD
+Paiement: Virement bancaire | Réf: REF37087 | Échéance: 16/06/2026
+RC Fournisseur: RC-169991-CASABLANCA",TRAIN_INVOICE_T2
+TRN-BAN-00078,BANK_STATEMENT,"BANQUE BANQUE CENTRALE DU MAROC | Cpte MA40 0028 0056 0000 1234 5678
+Titulaire: GROUPE ALAMI HOLDING
+Période: 01/05/2025 - 28/05/2025
+Solde ouv.: 179 450 | Clôture: 231 287 MAD
+25/12/2026  VERSEMENT CLIENT REF1712                                 62 478       103 264
+05/05/2026  VERSEMENT CLIENT REF5781                   16 818                     124 818
+20/05/2026  REMISE CHEQUE REF9343                                    67 393       182 911
+09/03/2026  REGLEMENT FACTURE REF6169                                53 424       164 281
+12/10/2026  COTISATION ASSURANCE                        3 789                      56 546
+22/11/2026  VIREMENT RECU REF9538                      18 011                     144 231
+22/09/2026  DEPOT ESPECES                              16 083                     171 651
+20/06/2026  CHEQUE N°470833                               560                      83 922
+12/11/2026  REMISE CHEQUE REF5882                                    66 416       144 376
+05/02/2026  VIREMENT RECU REF2508                      12 034                      18 649
+04/03/2026  FRAIS TENUE COMPTE                                                     30 364
+28/10/2026  REMISE CHEQUE REF2773                       7 113                     125 509",TRAIN_BANK_T4
+TRN-INV-00085,INVOICE,"FACTURE
+N° ZEP-469-4085
+Date : 20/02/2026
+Fournisseur : ZEPHYR INFORMATIQUE
+Client : SOCIÉTÉ LALAMI FRÈRES
+Description : Audit qualité
+Quantité : 5 | Prix unitaire HT : 2898 MAD
+Total HT : 11550 MAD
+TVA 14% : 1617.0 MAD
+TOTAL TTC : 13167.0 MAD
+Mode de règlement : Chèque
+Référence : REF35981
+Échéance : 20/11/2026",TRAIN_INVOICE_T1
+TRN-BAN-00081,BANK_STATEMENT,"Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0046 0092 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/11/2025 au 28/11/2025
+Solde initial: 263 152 MAD | Solde final: 39 377 MAD
+28/05/2026  INTERETS CREDITEURS                                                   145 291
+01/05/2026  FRAIS BANCAIRES                                          10 853        76 899
+20/05/2026  VERSEMENT CLIENT REF1325                   16 409                     179 382
+22/06/2026  CHEQUE N°638433                                                        32 405
+11/09/2026  VIR SEPA FOURNISSEUR REF8321               18 378                      37 901
+10/02/2026  COMMISSION VIREMENT                        19 974                     140 367
+15/01/2026  FRAIS BANCAIRES                                          37 875       150 758",TRAIN_BANK_T2
+TRN-BAN-00031,BANK_STATEMENT,"Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0031 0062 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/08/2024 au 28/08/2024
+Solde initial: 65 363 MAD | Solde final: 296 149 MAD
+13/05/2026  CHEQUE N°238015                                          22 421        90 470
+11/12/2026  COTISATION ASSURANCE                        4 793                      17 089
+04/12/2026  COTISATION ASSURANCE                       11 723                     138 298
+22/06/2026  VERSEMENT CLIENT REF9054                    7 617                     130 245
+28/11/2026  INTERETS CREDITEURS                         1 848                     153 483
+23/04/2026  COMMISSION VIREMENT                                      18 412        94 036
+03/04/2026  VIREMENT ENTRANT REF5208                                 13 608       197 269",TRAIN_BANK_T2
+TRN-BAN-00098,BANK_STATEMENT,"BANQUE BMCE BANK OF AFRICA | Cpte MA40 0046 0092 0000 1234 5678
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Période: 01/10/2024 - 28/10/2024
+Solde ouv.: 51 251 | Clôture: 230 967 MAD
+03/10/2026  CHEQUE N°508070                               192                      79 067
+05/10/2026  VIREMENT RECU REF7394                       9 242                      31 367
+01/12/2026  FRAIS BANCAIRES                             5 634                     106 384
+18/04/2026  COTISATION ASSURANCE                                     68 904        56 475
+21/09/2026  VERSEMENT CLIENT REF2653                    3 015                      30 069
+06/11/2026  DEPOT ESPECES                               8 756                     174 778
+23/01/2026  VIR SEPA FOURNISSEUR REF8386                3 388                      68 429
+21/03/2026  COMMISSION VIREMENT                         1 499                     101 551
+19/09/2026  INTERETS CREDITEURS                                                   115 615",TRAIN_BANK_T4
+TRN-OTH-00087,OTHER,"NOTE INTERNE
+De: Direction Direction Générale
+À: Service Comptabilité
+Objet: Validation paiement fournisseur ALPEX INTERNATIONAL
+Date: 12/10/2026
+Référence dossier: REF54539
+Montant à approuver: 1114 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-BAN-00070,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BANQUE CENTRALE DU MAROC
+Titulaire: GROUPE BENKIRANE SA
+Compte: MA40 0036 0072 0000 1234 5678
+Période: 01/12/2025 au 28/12/2025
+Devise: MAD
+Solde d'ouverture: 16 082 MAD
+-----------------------------------------
+01/03/2026  DEPOT ESPECES                                            25 037       182 402
+02/12/2026  DEPOT ESPECES                               2 249                      66 639
+22/10/2026  REGLEMENT FACTURE REF4630                   7 964                      94 882
+14/11/2026  DEPOT ESPECES                               3 423                     150 920
+13/02/2026  REGLEMENT FACTURE REF5589                                              18 077
+25/07/2026  REGLEMENT FACTURE REF8256                   1 010                      36 994
+26/02/2026  VIR SEPA FOURNISSEUR REF6670                             44 036        55 692
+04/09/2026  FRAIS TENUE COMPTE                                       74 794        84 066
+-----------------------------------------
+Solde de clôture: 268 239 MAD",TRAIN_BANK_T1
+TRN-INV-00005,INVOICE,"FACTURE
+N° ZEP-389-9036
+Date : 17/06/2026
+Fournisseur : ZEPHYR INFORMATIQUE
+Client : ÉTABLISSEMENTS FILALI
+Description : Impression et édition
+Quantité : 2 | Prix unitaire HT : 2535 MAD
+Total HT : 29177 MAD
+TVA 20% : 5835.4 MAD
+TOTAL TTC : 35012.4 MAD
+Mode de règlement : Virement bancaire
+Référence : REF37936
+Échéance : 22/02/2026",TRAIN_INVOICE_T1
+TRN-OTH-00004,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: OLYMPUS EQUIPEMENTS (Prestataire) et ÉTABLISSEMENTS FILALI (Client)
+Date de signature: 05/07/2026
+Durée du contrat: 21 mois
+Objet: Services juridiques
+Montant mensuel: 2464 MAD HT par mois
+Conditions générales: Paiement à 30 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00012,INVOICE,"== FACTURE ==
+Numéro facture: GAM-272-3552
+Fournisseur: GAMMA TECH INDUSTRIES
+Adresse: 10 Rue Zerktouni, Casablanca
+RC: RC-230834-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 22/10/2026 | Date échéance: 11/05/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Développement inform    18     1494     3247
+-----------------------------------------
+Total HT: 3247 MAD
+TVA 20%: 649.4 MAD
+TOTAL TTC: 3896.4 MAD
+Mode règlement: Espèces",TRAIN_INVOICE_T3
+TRN-OTH-00030,OTHER,"DEVIS N° DOC-737-4747
+Établi par: ISTIQLAL INDUSTRIES
+Pour: ÉTABLISSEMENTS FILALI
+Date: 20/10/2026 | Valable jusqu'au: 04/02/2026
+Désignation: Audit qualité
+Quantité estimée: 5
+Estimation HT: 37927 MAD | TVA 20%: 7585.4 MAD | TTC estimé: 45512.4 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-OTH-00082,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: ATLAS DISTRIBUTION (Prestataire) et SOCIÉTÉ ALAOUI IMPORT (Client)
+Date de signature: 05/02/2026
+Durée du contrat: 7 mois
+Objet: Restauration d'entreprise
+Montant mensuel: 1761 MAD HT par mois
+Conditions générales: Paiement à 30 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-BAN-00068,BANK_STATEMENT,"BANQUE CIH BANK | Cpte MA40 0018 0036 0000 1234 5678
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Période: 01/11/2026 - 28/11/2026
+Solde ouv.: 173 411 | Clôture: 51 164 MAD
+27/03/2026  VERSEMENT CLIENT REF7005                    9 304                     176 756
+20/08/2026  PRLV FOURNISSEUR REF8476                    2 793                      30 772
+03/02/2026  FRAIS BANCAIRES                             7 111                     106 122
+07/04/2026  REMISE CHEQUE REF3130                         508                      36 402",TRAIN_BANK_T4
+TRN-INV-00096,INVOICE,"Facture fournisseur ZEP-288-8525 du 06/11/2026
+Émetteur: ZEPHYR INFORMATIQUE | Destinataire: SOCIÉTÉ LALAMI FRÈRES
+Développement informatique x11 à 1367 MAD
+Sous-total HT: 32436 MAD — TVA 14%: 4541.04 MAD — NET TTC: 36977.04 MAD
+Paiement: Chèque | Réf: REF98434 | Échéance: 16/04/2026
+RC Fournisseur: RC-209455-CASABLANCA",TRAIN_INVOICE_T2
+TRN-INV-00073,INVOICE,"FACTURE N° RIA-744-4269 — 04/04/2026
+RIAD SERVICES SARL → GROUPE ALAMI HOLDING
+Prestation: Équipements de protection
+HT 17327 | TVA 10% 1732.7 | TTC 19059.7 MAD
+Réf. REF49117 | Échéance 19/08/2026",TRAIN_INVOICE_T4
+TRN-OTH-00043,OTHER,"BON DE LIVRAISON N° DOC-888-6972
+Fournisseur: CASABLANCA LOGISTICS
+Client: COOPÉRATIVE AMAZIGH
+Date livraison: 25/11/2026
+Bon de commande référence: REF63297
+Articles livrés:
+Impression et édition — Quantité: 34
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-INV-00011,INVOICE,"Facture fournisseur CAS-719-6659 du 10/12/2026
+Émetteur: CASABLANCA LOGISTICS | Destinataire: ENTREPRISE NADORI
+Conseil en gestion x20 à 4808 MAD
+Sous-total HT: 13454 MAD — TVA 14%: 1883.56 MAD — NET TTC: 15337.56 MAD
+Paiement: Chèque | Réf: REF98066 | Échéance: 25/12/2026
+RC Fournisseur: RC-344988-CASABLANCA",TRAIN_INVOICE_T2
+TRN-BAN-00025,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Compte: MA40 0032 0064 0000 1234 5678
+Période: 01/12/2026 au 28/12/2026
+Devise: MAD
+Solde d'ouverture: 177 920 MAD
+-----------------------------------------
+20/12/2026  REGLEMENT FACTURE REF4832                   9 347                      83 085
+27/09/2026  INTERETS CREDITEURS                         6 824                      70 068
+26/12/2026  REMISE CHEQUE REF2790                                    65 283       155 745
+17/09/2026  VIR SEPA FOURNISSEUR REF9367                3 054                     120 866
+-----------------------------------------
+Solde de clôture: 10 063 MAD",TRAIN_BANK_T1
+TRN-OTH-00014,OTHER,"BON DE COMMANDE N° DOC-577-3757
+Acheteur: COMPAGNIE TAZI & ASSOCIÉS
+Fournisseur: PRIMA DISTRIBUTION
+Date commande: 27/12/2026
+Désignation: Maintenance préventive équipements
+Quantité commandée: 40
+Prix unitaire indicatif: 1299 MAD
+Montant estimé: 9885 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-INV-00001,INVOICE,"Facture fournisseur FLA-824-8163 du 06/12/2026
+Émetteur: FLANDRE ELECTRONIQUE MA | Destinataire: COMPAGNIE TAZI & ASSOCIÉS
+Restauration d'entreprise x12 à 2693 MAD
+Sous-total HT: 2467 MAD — TVA 10%: 246.7 MAD — NET TTC: 2713.7 MAD
+Paiement: Chèque | Réf: REF47064 | Échéance: 19/03/2026
+RC Fournisseur: RC-655929-CASABLANCA",TRAIN_INVOICE_T2
+TRN-INV-00038,INVOICE,"FACTURE N° MAG-541-6414 — 23/04/2026
+MAGHREB CONSULTING GROUP → COOPÉRATIVE AMAZIGH
+Prestation: Travaux de peinture
+HT 2588 | TVA 7% 181.16 | TTC 2769.16 MAD
+Réf. REF70501 | Échéance 07/05/2026",TRAIN_INVOICE_T4
+TRN-OTH-00026,OTHER,"BON DE COMMANDE N° DOC-201-9886
+Acheteur: ENTREPRISE NADORI
+Fournisseur: PRIMA DISTRIBUTION
+Date commande: 13/03/2026
+Désignation: Nettoyage industriel
+Quantité commandée: 13
+Prix unitaire indicatif: 981 MAD
+Montant estimé: 27642 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00035,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: ATTIJARIWAFA BANK
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Compte: MA40 0048 0096 0000 1234 5678
+Période: 01/08/2025 au 28/08/2025
+Devise: MAD
+Solde d'ouverture: 251 316 MAD
+-----------------------------------------
+27/03/2026  VIREMENT ENTRANT REF5439                                 64 018        73 938
+18/07/2026  FRAIS TENUE COMPTE                          7 836                      79 373
+03/04/2026  COMMISSION VIREMENT                                      60 238       148 025
+05/07/2026  REMISE CHEQUE REF4317                       3 546                      20 903
+20/08/2026  FRAIS BANCAIRES                             6 553                     127 297
+04/04/2026  CHEQUE N°347821                            16 761                     172 972
+06/12/2026  COTISATION ASSURANCE                       11 831                      26 729
+-----------------------------------------
+Solde de clôture: 43 169 MAD",TRAIN_BANK_T1
+TRN-BAN-00014,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CFG BANK
+Account Holder: COOPÉRATIVE AMAZIGH
+Account Number: MA40 0016 0032 0000 1234 5678
+Statement Period: 01/08/2024 to 28/08/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 94 196 MAD
+
+TRANSACTIONS:
+27/02/2026  VIR SEPA FOURNISSEUR REF6991               10 748                      77 273
+12/08/2026  REGLEMENT FACTURE REF2321                  16 945                      11 143
+04/09/2026  COTISATION ASSURANCE                       16 807                      14 901
+27/11/2026  COMMISSION VIREMENT                                                   130 689
+18/07/2026  INTERETS CREDITEURS                         2 282                     118 421
+07/01/2026  PRLV FOURNISSEUR REF5650                   13 536                      34 136
+11/11/2026  REGLEMENT FACTURE REF6598                   8 342                     180 571
+13/08/2026  COMMISSION VIREMENT                        12 357                      70 173
+11/06/2026  CHEQUE N°262559                               672                     116 812
+
+Closing Balance: 33 852 MAD",TRAIN_BANK_T5
+TRN-INV-00070,INVOICE,"FACTURE
+N° RIA-435-2708
+Date : 13/10/2026
+Fournisseur : RIAD SERVICES SARL
+Client : SOCIÉTÉ LALAMI FRÈRES
+Description : Publicité et marketing
+Quantité : 5 | Prix unitaire HT : 4452 MAD
+Total HT : 24683 MAD
+TVA 10% : 2468.3 MAD
+TOTAL TTC : 27151.3 MAD
+Mode de règlement : Chèque
+Référence : REF33340
+Échéance : 15/02/2026",TRAIN_INVOICE_T1
+TRN-OTH-00062,OTHER,"BON DE COMMANDE N° DOC-899-3860
+Acheteur: COMPAGNIE TAZI & ASSOCIÉS
+Fournisseur: RIAD SERVICES SARL
+Date commande: 11/07/2026
+Désignation: Gardiennage et sécurité
+Quantité commandée: 12
+Prix unitaire indicatif: 4485 MAD
+Montant estimé: 8786 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-INV-00072,INVOICE,"== FACTURE ==
+Numéro facture: GAM-156-7138
+Fournisseur: GAMMA TECH INDUSTRIES
+Adresse: 159 Rue Hassan II, Casablanca
+RC: RC-565319-CASABLANCA
+Client: GROUPE ALAMI HOLDING
+Date émission: 16/12/2026 | Date échéance: 04/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Travaux de peinture     13      569    34730
+-----------------------------------------
+Total HT: 34730 MAD
+TVA 7%: 2431.1 MAD
+TOTAL TTC: 37161.1 MAD
+Mode règlement: Espèces",TRAIN_INVOICE_T3
+TRN-INV-00040,INVOICE,"FACTURE
+N° VER-471-2333
+Date : 01/03/2026
+Fournisseur : VERTEX SOLUTIONS
+Client : COOPÉRATIVE AMAZIGH
+Description : Restauration d'entreprise
+Quantité : 4 | Prix unitaire HT : 1613 MAD
+Total HT : 24259 MAD
+TVA 20% : 4851.8 MAD
+TOTAL TTC : 29110.8 MAD
+Mode de règlement : Virement bancaire
+Référence : REF98588
+Échéance : 13/05/2026",TRAIN_INVOICE_T1
+TRN-BAN-00023,BANK_STATEMENT,"BANQUE BANQUE POPULAIRE RÉGION CENTRE | Cpte MA40 0019 0038 0000 1234 5678
+Titulaire: GROUPE BENKIRANE SA
+Période: 01/06/2026 - 28/06/2026
+Solde ouv.: 14 209 | Clôture: 18 904 MAD
+21/08/2026  VIREMENT ENTRANT REF5129                    5 791                      68 834
+03/12/2026  REGLEMENT FACTURE REF7265                   6 952                     158 087
+04/01/2026  VIREMENT ENTRANT REF2758                   12 440                     133 560
+28/03/2026  FRAIS BANCAIRES                             2 714                     155 382
+27/04/2026  VIR SEPA FOURNISSEUR REF4630                                          187 274
+23/03/2026  COTISATION ASSURANCE                                      8 768       184 330
+17/12/2026  VIR SEPA FOURNISSEUR REF9663                             36 725       195 165
+11/04/2026  COMMISSION VIREMENT                                                    67 433",TRAIN_BANK_T4
+TRN-BAN-00043,BANK_STATEMENT,"BANQUE CRÉDIT DU MAROC | Cpte MA40 0024 0048 0000 1234 5678
+Titulaire: COOPÉRATIVE AMAZIGH
+Période: 01/10/2025 - 28/10/2025
+Solde ouv.: 234 580 | Clôture: 139 716 MAD
+03/04/2026  REGLEMENT FACTURE REF2210                  15 553                      35 850
+03/03/2026  VIREMENT ENTRANT REF8981                                 24 901        86 589
+16/04/2026  VIREMENT ENTRANT REF5426                   17 781                     196 822
+13/01/2026  COTISATION ASSURANCE                                     19 337       197 404
+12/03/2026  VIREMENT RECU REF5823                         897                      88 926
+16/07/2026  FRAIS BANCAIRES                                          14 035        66 774",TRAIN_BANK_T4
+TRN-OTH-00002,OTHER,"BON DE COMMANDE N° DOC-848-7319
+Acheteur: COOPÉRATIVE AMAZIGH
+Fournisseur: NEPTUNE FOURNITURES
+Date commande: 10/07/2026
+Désignation: Maintenance préventive équipements
+Quantité commandée: 10
+Prix unitaire indicatif: 3879 MAD
+Montant estimé: 18046 MAD HT
+Délai de livraison souhaité: 14 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-OTH-00056,OTHER,"BON DE COMMANDE N° DOC-665-7909
+Acheteur: GROUPE ALAMI HOLDING
+Fournisseur: SAHARA IMPORT EXPORT
+Date commande: 12/01/2026
+Désignation: Équipements de protection
+Quantité commandée: 45
+Prix unitaire indicatif: 368 MAD
+Montant estimé: 2135 MAD HT
+Délai de livraison souhaité: 30 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-OTH-00079,OTHER,"BON DE LIVRAISON N° DOC-784-5146
+Fournisseur: PRIMA DISTRIBUTION
+Client: SOCIÉTÉ LALAMI FRÈRES
+Date livraison: 21/07/2026
+Bon de commande référence: REF33565
+Articles livrés:
+Maintenance préventive équipements — Quantité: 12
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-BAN-00029,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BANQUE POPULAIRE RÉGION CENTRE
+Account Holder: SOCIÉTÉ LALAMI FRÈRES
+Account Number: MA40 0023 0046 0000 1234 5678
+Statement Period: 01/01/2024 to 28/01/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 234 888 MAD
+
+TRANSACTIONS:
+02/03/2026  REMISE CHEQUE REF1204                       6 543                     121 984
+19/11/2026  VIREMENT ENTRANT REF8517                                 78 208        34 690
+04/12/2026  PRLV FOURNISSEUR REF2800                    3 538                     109 856
+12/06/2026  COMMISSION VIREMENT                                      61 642       115 503
+
+Closing Balance: 206 963 MAD",TRAIN_BANK_T5
+TRN-INV-00053,INVOICE,"FACTURE N° SAH-233-8971 — 05/04/2026
+SAHARA IMPORT EXPORT → SOCIÉTÉ ALAOUI IMPORT
+Prestation: Transport et logistique
+HT 30722 | TVA 14% 4301.08 | TTC 35023.08 MAD
+Réf. REF51122 | Échéance 08/10/2026",TRAIN_INVOICE_T4
+TRN-BAN-00079,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BANQUE POPULAIRE RÉGION CENTRE
+Account Holder: COMPAGNIE TAZI & ASSOCIÉS
+Account Number: MA40 0021 0042 0000 1234 5678
+Statement Period: 01/04/2026 to 28/04/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 105 090 MAD
+
+TRANSACTIONS:
+10/03/2026  VIREMENT RECU REF8472                                    45 560       145 442
+23/12/2026  CHEQUE N°823857                            10 706                     176 243
+04/01/2026  VIREMENT RECU REF1038                      12 747                      68 231
+24/01/2026  COTISATION ASSURANCE                                     40 968        47 964
+21/06/2026  COMMISSION VIREMENT                                                    74 650
+26/01/2026  VERSEMENT CLIENT REF2152                   19 012                     189 867
+27/06/2026  INTERETS CREDITEURS                                      19 878        23 334
+02/07/2026  CHEQUE N°475437                            10 684                      89 023
+20/12/2026  COMMISSION VIREMENT                                      41 974        51 663
+14/10/2026  CHEQUE N°486203                                                       126 252
+10/05/2026  COTISATION ASSURANCE                                      2 836        14 701
+
+Closing Balance: 288 710 MAD",TRAIN_BANK_T5
+TRN-INV-00081,INVOICE,"Facture fournisseur VER-885-5343 du 22/03/2026
+Émetteur: VERTEX SOLUTIONS | Destinataire: ENTREPRISE NADORI
+Gardiennage et sécurité x12 à 4469 MAD
+Sous-total HT: 33648 MAD — TVA 14%: 4710.72 MAD — NET TTC: 38358.72 MAD
+Paiement: Espèces | Réf: REF69131 | Échéance: 24/03/2026
+RC Fournisseur: RC-886459-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00071,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: ALPEX INTERNATIONAL
+Pour: COMPAGNIE TAZI & ASSOCIÉS
+Article / Service: Services juridiques
+Quantité contrôlée: 25
+Date de contrôle: 24/09/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-OTH-00023,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: MAGHREB CONSULTING GROUP
+Pour: GROUPE ALAMI HOLDING
+Article / Service: Abonnement logiciel ERP
+Quantité contrôlée: 50
+Date de contrôle: 27/10/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-INV-00024,INVOICE,"SOCIÉTÉ FLANDRE ELECTRONIQUE MA
+Registered Company No: RC-956626-CASABLANCA
+Address: 111 Rue Mohammed V, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: FLA-378-1142
+Invoice Date: 03/12/2026
+Payment Due: 27/02/2026
+
+Billed To:
+SOCIÉTÉ LALAMI FRÈRES
+
+Services Rendered / Prestations:
+Publicité et marketing
+Quantity: 14 units at 4629 MAD per unit
+
+SUBTOTAL (HT): 17266 MAD
+VAT (10%): 1726.6 MAD
+TOTAL PAYABLE (TTC): 18992.6 MAD
+
+Payment Method: Espèces
+Payment Reference: REF78722",TRAIN_INVOICE_T5
+TRN-INV-00029,INVOICE,"SOCIÉTÉ DELTA SERVICES PRO
+Registered Company No: RC-707779-CASABLANCA
+Address: 148 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: DEL-350-9400
+Invoice Date: 07/09/2026
+Payment Due: 19/06/2026
+
+Billed To:
+SOCIÉTÉ BENSOUDA COMMERCE
+
+Services Rendered / Prestations:
+Conseil en gestion
+Quantity: 20 units at 2656 MAD per unit
+
+SUBTOTAL (HT): 25051 MAD
+VAT (14%): 3507.14 MAD
+TOTAL PAYABLE (TTC): 28558.14 MAD
+
+Payment Method: Espèces
+Payment Reference: REF84495",TRAIN_INVOICE_T5
+TRN-INV-00025,INVOICE,"FACTURE
+N° MAG-597-8639
+Date : 13/06/2026
+Fournisseur : MAGHREB CONSULTING GROUP
+Client : ENTREPRISE NADORI
+Description : Impression et édition
+Quantité : 19 | Prix unitaire HT : 3397 MAD
+Total HT : 39465 MAD
+TVA 14% : 5525.1 MAD
+TOTAL TTC : 44990.1 MAD
+Mode de règlement : Virement bancaire
+Référence : REF45273
+Échéance : 23/03/2026",TRAIN_INVOICE_T1
+TRN-OTH-00036,OTHER,"DEVIS N° DOC-260-9674
+Établi par: ATLAS DISTRIBUTION
+Pour: SOCIÉTÉ LALAMI FRÈRES
+Date: 02/05/2026 | Valable jusqu'au: 13/11/2026
+Désignation: Services juridiques
+Quantité estimée: 2
+Estimation HT: 36405 MAD | TVA 14%: 5096.7 MAD | TTC estimé: 41501.7 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00057,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: ATTIJARIWAFA BANK
+Numéro de compte: MA40 0029 0058 0000 1234 5678
+Titulaire du compte: COMPAGNIE TAZI & ASSOCIÉS
+Mois: 01/12/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/12/2026: 117 824 MAD
+Transactions du mois:
+03/07/2026  CHEQUE N°894224                             1 687                     140 396
+25/09/2026  INTERETS CREDITEURS                                                   162 615
+24/07/2026  CHEQUE N°558725                             4 144                     141 382
+17/10/2026  VIR SEPA FOURNISSEUR REF6255                  730                      27 587
+13/08/2026  VERSEMENT CLIENT REF1036                                 68 283        31 186
+10/02/2026  VIREMENT ENTRANT REF2174                    3 059                     157 191
+05/03/2026  CHEQUE N°111801                                          51 560       108 711
+16/04/2026  FRAIS BANCAIRES                                          47 087       131 517
+Solde au 28/12/2026: 240 886 MAD",TRAIN_BANK_T3
+TRN-OTH-00083,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: PRIMA DISTRIBUTION
+Pour: COMPAGNIE TAZI & ASSOCIÉS
+Article / Service: Audit qualité
+Quantité contrôlée: 16
+Date de contrôle: 23/01/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-BAN-00053,BANK_STATEMENT,"BANQUE BANQUE POPULAIRE RÉGION CENTRE | Cpte MA40 0040 0080 0000 1234 5678
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Période: 01/02/2025 - 28/02/2025
+Solde ouv.: 258 392 | Clôture: 192 405 MAD
+27/09/2026  INTERETS CREDITEURS                        12 624                     121 206
+06/09/2026  DEPOT ESPECES                                            44 400        51 208
+21/04/2026  REGLEMENT FACTURE REF2619                                47 769       118 475
+28/01/2026  FRAIS TENUE COMPTE                         11 917                      73 013
+19/03/2026  FRAIS TENUE COMPTE                         13 770                      52 722
+04/12/2026  FRAIS TENUE COMPTE                         15 099                      15 296
+25/12/2026  VIREMENT RECU REF8612                                    69 487       100 344
+05/12/2026  FRAIS TENUE COMPTE                                       15 471       129 911
+11/08/2026  FRAIS TENUE COMPTE                                                    187 901
+06/03/2026  FRAIS TENUE COMPTE                         11 521                     172 634
+16/08/2026  VIREMENT RECU REF8217                      19 970                     134 565",TRAIN_BANK_T4
+TRN-OTH-00054,OTHER,"DEVIS N° DOC-806-8966
+Établi par: BETA COMMERCE SARL
+Pour: ENTREPRISE NADORI
+Date: 14/03/2026 | Valable jusqu'au: 26/05/2026
+Désignation: Réparation matériel
+Quantité estimée: 33
+Estimation HT: 26899 MAD | TVA 14%: 3765.86 MAD | TTC estimé: 30664.86 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00077,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: ATTIJARIWAFA BANK
+Numéro de compte: MA40 0026 0052 0000 1234 5678
+Titulaire du compte: GROUPE BENKIRANE SA
+Mois: 01/05/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/05/2025: 231 931 MAD
+Transactions du mois:
+24/02/2026  REGLEMENT FACTURE REF7663                   1 156                     138 811
+20/01/2026  INTERETS CREDITEURS                                      22 142        64 559
+24/09/2026  FRAIS TENUE COMPTE                         14 348                      37 809
+09/01/2026  FRAIS BANCAIRES                                          43 524       143 818
+10/06/2026  VIREMENT ENTRANT REF5967                                 12 186        77 107
+07/11/2026  DEPOT ESPECES                              18 817                     156 509
+07/03/2026  PRLV FOURNISSEUR REF2484                                               95 056
+02/11/2026  PRLV FOURNISSEUR REF7466                                              195 827
+25/10/2026  CHEQUE N°524480                            16 518                     160 587
+Solde au 28/05/2025: 182 521 MAD",TRAIN_BANK_T3
+TRN-BAN-00001,BANK_STATEMENT,"Relevé bancaire — ATTIJARIWAFA BANK
+Compte MA40 0003 0006 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/08/2024 au 28/08/2024
+Solde initial: 266 686 MAD | Solde final: 135 978 MAD
+06/06/2026  VERSEMENT CLIENT REF5084                    6 481                     169 316
+11/12/2026  DEPOT ESPECES                                             3 577        76 102
+23/12/2026  INTERETS CREDITEURS                         3 073                      84 446
+01/05/2026  INTERETS CREDITEURS                                      15 610       132 118
+22/11/2026  CHEQUE N°477928                             7 869                     161 512
+02/11/2026  VERSEMENT CLIENT REF5481                   17 920                     149 007
+10/09/2026  FRAIS BANCAIRES                            16 037                     111 070",TRAIN_BANK_T2
+TRN-BAN-00027,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0001 0002 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ LALAMI FRÈRES
+Mois: 01/03/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/03/2025: 293 442 MAD
+Transactions du mois:
+15/03/2026  PRLV FOURNISSEUR REF7871                    9 229                     199 657
+15/04/2026  FRAIS BANCAIRES                                                       177 123
+17/08/2026  INTERETS CREDITEURS                        14 454                     112 687
+23/05/2026  VERSEMENT CLIENT REF3672                    8 714                     193 349
+26/09/2026  PRLV FOURNISSEUR REF8884                   19 444                     129 730
+15/10/2026  COMMISSION VIREMENT                         1 191                      69 681
+16/02/2026  FRAIS TENUE COMPTE                                                     74 469
+25/03/2026  DEPOT ESPECES                               4 163                      13 801
+12/06/2026  COMMISSION VIREMENT                                      12 389        39 372
+Solde au 28/03/2025: 198 942 MAD",TRAIN_BANK_T3
+TRN-INV-00049,INVOICE,"SOCIÉTÉ PRIMA DISTRIBUTION
+Registered Company No: RC-244325-CASABLANCA
+Address: 32 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: PRI-729-6538
+Invoice Date: 09/11/2026
+Payment Due: 28/07/2026
+
+Billed To:
+ENTREPRISE NADORI
+
+Services Rendered / Prestations:
+Services juridiques
+Quantity: 13 units at 3951 MAD per unit
+
+SUBTOTAL (HT): 28273 MAD
+VAT (20%): 5654.6 MAD
+TOTAL PAYABLE (TTC): 33927.6 MAD
+
+Payment Method: Espèces
+Payment Reference: REF63434",TRAIN_INVOICE_T5
+TRN-INV-00082,INVOICE,"== FACTURE ==
+Numéro facture: SAH-261-2238
+Fournisseur: SAHARA IMPORT EXPORT
+Adresse: 118 Rue Zerktouni, Casablanca
+RC: RC-404485-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 04/07/2026 | Date échéance: 22/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Services de traducti     4     1688     1752
+-----------------------------------------
+Total HT: 1752 MAD
+TVA 14%: 245.28 MAD
+TOTAL TTC: 1997.28 MAD
+Mode règlement: Chèque",TRAIN_INVOICE_T3
+TRN-INV-00042,INVOICE,"== FACTURE ==
+Numéro facture: ATL-699-9302
+Fournisseur: ATLAS DISTRIBUTION
+Adresse: 103 Rue Mohammed V, Casablanca
+RC: RC-894555-CASABLANCA
+Client: ÉTABLISSEMENTS FILALI
+Date émission: 07/01/2026 | Date échéance: 21/11/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Transport et logisti     7     1768    30677
+-----------------------------------------
+Total HT: 30677 MAD
+TVA 10%: 3067.7 MAD
+TOTAL TTC: 33744.7 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-OTH-00019,OTHER,"BON DE LIVRAISON N° DOC-917-6093
+Fournisseur: ATLAS DISTRIBUTION
+Client: COMPAGNIE TAZI & ASSOCIÉS
+Date livraison: 18/12/2026
+Bon de commande référence: REF47506
+Articles livrés:
+Services juridiques — Quantité: 14
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-INV-00075,INVOICE,"FACTURE
+N° IST-202-7719
+Date : 26/01/2026
+Fournisseur : ISTIQLAL INDUSTRIES
+Client : COMPAGNIE TAZI & ASSOCIÉS
+Description : Abonnement logiciel ERP
+Quantité : 11 | Prix unitaire HT : 768 MAD
+Total HT : 848 MAD
+TVA 10% : 84.8 MAD
+TOTAL TTC : 932.8 MAD
+Mode de règlement : Chèque
+Référence : REF33263
+Échéance : 26/10/2026",TRAIN_INVOICE_T1
+TRN-BAN-00085,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: ÉTABLISSEMENTS FILALI
+Compte: MA40 0002 0004 0000 1234 5678
+Période: 01/11/2024 au 28/11/2024
+Devise: MAD
+Solde d'ouverture: 216 623 MAD
+-----------------------------------------
+22/10/2026  COMMISSION VIREMENT                        16 537                      68 558
+19/09/2026  FRAIS BANCAIRES                               244                     176 084
+10/01/2026  REGLEMENT FACTURE REF3945                                37 946       142 815
+17/12/2026  VERSEMENT CLIENT REF7803                                              127 563
+25/03/2026  PRLV FOURNISSEUR REF9752                                              131 246
+-----------------------------------------
+Solde de clôture: 115 554 MAD",TRAIN_BANK_T1
+TRN-INV-00055,INVOICE,"FACTURE
+N° IST-759-2687
+Date : 12/05/2026
+Fournisseur : ISTIQLAL INDUSTRIES
+Client : ENTREPRISE NADORI
+Description : Audit qualité
+Quantité : 3 | Prix unitaire HT : 709 MAD
+Total HT : 15039 MAD
+TVA 14% : 2105.46 MAD
+TOTAL TTC : 17144.46 MAD
+Mode de règlement : Virement bancaire
+Référence : REF75717
+Échéance : 16/04/2026",TRAIN_INVOICE_T1
+TRN-BAN-00045,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: CFG BANK
+Titulaire: COOPÉRATIVE AMAZIGH
+Compte: MA40 0041 0082 0000 1234 5678
+Période: 01/08/2026 au 28/08/2026
+Devise: MAD
+Solde d'ouverture: 288 514 MAD
+-----------------------------------------
+03/06/2026  REMISE CHEQUE REF2941                                    25 644       195 646
+26/12/2026  VERSEMENT CLIENT REF8046                                 55 842        97 929
+24/08/2026  PRLV FOURNISSEUR REF9956                    5 847                     181 122
+08/09/2026  VIREMENT ENTRANT REF1720                      439                     198 593
+17/10/2026  VIREMENT RECU REF5045                                    58 062       147 979
+16/08/2026  CHEQUE N°222757                            15 137                      84 132
+27/08/2026  VERSEMENT CLIENT REF3710                   15 086                     143 598
+13/05/2026  REGLEMENT FACTURE REF3531                                             143 107
+28/03/2026  PRLV FOURNISSEUR REF6894                                 29 399       166 317
+01/08/2026  PRLV FOURNISSEUR REF8476                                 77 367       172 463
+-----------------------------------------
+Solde de clôture: 80 119 MAD",TRAIN_BANK_T1
+TRN-BAN-00010,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BANQUE POPULAIRE RÉGION CENTRE
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Compte: MA40 0041 0082 0000 1234 5678
+Période: 01/05/2024 au 28/05/2024
+Devise: MAD
+Solde d'ouverture: 285 244 MAD
+-----------------------------------------
+19/03/2026  VIREMENT ENTRANT REF8430                    2 756                      64 884
+10/07/2026  VIREMENT ENTRANT REF3111                                               63 355
+17/09/2026  VIREMENT RECU REF1342                                    71 377       162 463
+13/08/2026  FRAIS BANCAIRES                            15 812                      22 677
+01/06/2026  FRAIS BANCAIRES                                          60 414       126 416
+23/11/2026  VERSEMENT CLIENT REF3440                                               86 824
+09/03/2026  PRLV FOURNISSEUR REF1017                                               80 760
+-----------------------------------------
+Solde de clôture: 83 668 MAD",TRAIN_BANK_T1
+TRN-INV-00021,INVOICE,"Facture fournisseur MAR-190-4198 du 02/12/2026
+Émetteur: MAROC TECH SOLUTIONS | Destinataire: COOPÉRATIVE AMAZIGH
+Maintenance préventive équipements x20 à 4998 MAD
+Sous-total HT: 30900 MAD — TVA 10%: 3090.0 MAD — NET TTC: 33990.0 MAD
+Paiement: Chèque | Réf: REF28596 | Échéance: 23/05/2026
+RC Fournisseur: RC-355218-CASABLANCA",TRAIN_INVOICE_T2
+TRN-BAN-00060,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: SOCIÉTÉ GÉNÉRALE MAROC
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Compte: MA40 0046 0092 0000 1234 5678
+Période: 01/09/2026 au 28/09/2026
+Devise: MAD
+Solde d'ouverture: 276 914 MAD
+-----------------------------------------
+24/08/2026  REGLEMENT FACTURE REF1436                   1 366                     129 018
+17/05/2026  FRAIS TENUE COMPTE                          7 100                     137 944
+04/08/2026  VIREMENT RECU REF5796                                    49 753        80 647
+12/02/2026  FRAIS BANCAIRES                                          16 277       176 583
+03/06/2026  PRLV FOURNISSEUR REF6938                    4 923                      79 967
+03/09/2026  DEPOT ESPECES                                            23 879        46 624
+26/04/2026  REMISE CHEQUE REF6895                      11 873                     104 793
+08/10/2026  COTISATION ASSURANCE                                                  159 259
+27/11/2026  REMISE CHEQUE REF1316                      17 804                      85 800
+27/03/2026  COTISATION ASSURANCE                       16 146                     161 386
+-----------------------------------------
+Solde de clôture: 170 975 MAD",TRAIN_BANK_T1
+TRN-BAN-00022,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: CIH BANK
+Numéro de compte: MA40 0036 0072 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ LALAMI FRÈRES
+Mois: 01/02/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/02/2026: 163 099 MAD
+Transactions du mois:
+13/07/2026  VIREMENT RECU REF2731                                    55 781       187 360
+08/06/2026  VERSEMENT CLIENT REF6421                                 31 892        41 430
+18/05/2026  DEPOT ESPECES                              17 156                      79 335
+23/08/2026  REMISE CHEQUE REF4209                       9 051                     143 512
+18/07/2026  VERSEMENT CLIENT REF1640                    2 541                     111 088
+26/10/2026  PRLV FOURNISSEUR REF8098                   12 830                     163 960
+26/05/2026  DEPOT ESPECES                               5 543                      40 631
+02/02/2026  INTERETS CREDITEURS                         2 895                      63 123
+28/02/2026  COTISATION ASSURANCE                                      2 309       130 960
+07/06/2026  VIREMENT ENTRANT REF3322                   14 683                      64 325
+04/05/2026  REMISE CHEQUE REF4896                      14 039                      26 643
+26/01/2026  CHEQUE N°288010                             1 552                      31 037
+Solde au 28/02/2026: 81 922 MAD",TRAIN_BANK_T3
+TRN-OTH-00065,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: MAGHREB CONSULTING GROUP
+Pour: GROUPE ALAMI HOLDING
+Article / Service: Services de traduction
+Quantité contrôlée: 12
+Date de contrôle: 12/07/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-INV-00015,INVOICE,"FACTURE
+N° RIA-724-7572
+Date : 12/07/2026
+Fournisseur : RIAD SERVICES SARL
+Client : COOPÉRATIVE AMAZIGH
+Description : Maintenance préventive équipements
+Quantité : 7 | Prix unitaire HT : 4207 MAD
+Total HT : 30978 MAD
+TVA 10% : 3097.8 MAD
+TOTAL TTC : 34075.8 MAD
+Mode de règlement : Virement bancaire
+Référence : REF71251
+Échéance : 14/07/2026",TRAIN_INVOICE_T1
+TRN-INV-00009,INVOICE,"SOCIÉTÉ VERTEX SOLUTIONS
+Registered Company No: RC-630657-CASABLANCA
+Address: 36 Rue Zerktouni, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: VER-361-7138
+Invoice Date: 26/09/2026
+Payment Due: 17/08/2026
+
+Billed To:
+SOCIÉTÉ ALAOUI IMPORT
+
+Services Rendered / Prestations:
+Services de traduction
+Quantity: 20 units at 1105 MAD per unit
+
+SUBTOTAL (HT): 25838 MAD
+VAT (10%): 2583.8 MAD
+TOTAL PAYABLE (TTC): 28421.8 MAD
+
+Payment Method: Espèces
+Payment Reference: REF57039",TRAIN_INVOICE_T5
+TRN-BAN-00024,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: SOCIÉTÉ BENSOUDA COMMERCE
+Account Number: MA40 0003 0006 0000 1234 5678
+Statement Period: 01/09/2025 to 28/09/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 33 973 MAD
+
+TRANSACTIONS:
+21/02/2026  REGLEMENT FACTURE REF1753                   2 176                     104 368
+26/09/2026  CHEQUE N°144473                                          75 796       189 587
+21/11/2026  VIREMENT ENTRANT REF9522                                  5 761        79 769
+28/02/2026  INTERETS CREDITEURS                        16 323                     142 525
+
+Closing Balance: 91 328 MAD",TRAIN_BANK_T5
+TRN-BAN-00093,BANK_STATEMENT,"BANQUE CRÉDIT DU MAROC | Cpte MA40 0045 0090 0000 1234 5678
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Période: 01/09/2026 - 28/09/2026
+Solde ouv.: 247 521 | Clôture: 243 074 MAD
+17/05/2026  REMISE CHEQUE REF5840                                    74 498       128 386
+18/05/2026  INTERETS CREDITEURS                        11 608                     172 475
+20/01/2026  FRAIS BANCAIRES                                           1 979       186 791
+06/09/2026  FRAIS BANCAIRES                             9 265                      85 266
+14/10/2026  FRAIS TENUE COMPTE                         13 462                     189 236
+11/09/2026  PRLV FOURNISSEUR REF1750                                 66 180       193 795
+06/08/2026  INTERETS CREDITEURS                        11 515                     159 360
+02/12/2026  FRAIS TENUE COMPTE                                                    123 809
+04/04/2026  VIREMENT RECU REF3016                      12 188                     140 170
+19/11/2026  INTERETS CREDITEURS                                      52 470        58 744",TRAIN_BANK_T4
+TRN-OTH-00005,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: BETA COMMERCE SARL
+Pour: SOCIÉTÉ ALAOUI IMPORT
+Article / Service: Équipements de protection
+Quantité contrôlée: 16
+Date de contrôle: 14/04/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-BAN-00072,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: BANQUE CENTRALE DU MAROC
+Numéro de compte: MA40 0013 0026 0000 1234 5678
+Titulaire du compte: GROUPE ALAMI HOLDING
+Mois: 01/08/2024
+Devise: Dirham Marocain (MAD)
+Solde au 01/08/2024: 161 524 MAD
+Transactions du mois:
+14/07/2026  VERSEMENT CLIENT REF4560                    5 755                     150 726
+25/05/2026  COTISATION ASSURANCE                        7 181                     100 080
+05/05/2026  VERSEMENT CLIENT REF8374                                               93 730
+09/09/2026  INTERETS CREDITEURS                         4 379                      52 935
+17/01/2026  VERSEMENT CLIENT REF8419                    5 226                     187 621
+13/09/2026  VIREMENT RECU REF8512                       8 058                      84 021
+19/04/2026  VERSEMENT CLIENT REF1476                   19 484                      55 690
+13/10/2026  VIR SEPA FOURNISSEUR REF9153                3 588                      16 631
+20/03/2026  REMISE CHEQUE REF1523                                    66 038       186 216
+Solde au 28/08/2024: 118 020 MAD",TRAIN_BANK_T3
+TRN-OTH-00047,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: ORIENT EXPRESS COMMERCE
+Pour: SOCIÉTÉ BENSOUDA COMMERCE
+Article / Service: Services juridiques
+Quantité contrôlée: 37
+Date de contrôle: 16/03/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-OTH-00072,OTHER,"DEVIS N° DOC-659-5765
+Établi par: ALPEX INTERNATIONAL
+Pour: GROUPE BENKIRANE SA
+Date: 04/06/2026 | Valable jusqu'au: 09/03/2026
+Désignation: Équipements de protection
+Quantité estimée: 10
+Estimation HT: 20455 MAD | TVA 10%: 2045.5 MAD | TTC estimé: 22500.5 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-OTH-00032,OTHER,"BON DE COMMANDE N° DOC-777-1038
+Acheteur: GROUPE ALAMI HOLDING
+Fournisseur: SAHARA IMPORT EXPORT
+Date commande: 13/02/2026
+Désignation: Publicité et marketing
+Quantité commandée: 7
+Prix unitaire indicatif: 4271 MAD
+Montant estimé: 17740 MAD HT
+Délai de livraison souhaité: 30 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-OTH-00015,OTHER,"NOTE INTERNE
+De: Direction Finance
+À: Service Comptabilité
+Objet: Validation paiement fournisseur NEPTUNE FOURNITURES
+Date: 06/12/2026
+Référence dossier: REF69586
+Montant à approuver: 1809 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-INV-00010,INVOICE,"FACTURE
+N° FLA-773-9003
+Date : 02/01/2026
+Fournisseur : FLANDRE ELECTRONIQUE MA
+Client : SOCIÉTÉ ALAOUI IMPORT
+Description : Services juridiques
+Quantité : 18 | Prix unitaire HT : 2105 MAD
+Total HT : 19954 MAD
+TVA 10% : 1995.4 MAD
+TOTAL TTC : 21949.4 MAD
+Mode de règlement : Virement bancaire
+Référence : REF53242
+Échéance : 26/04/2026",TRAIN_INVOICE_T1
+TRN-INV-00064,INVOICE,"SOCIÉTÉ ISTIQLAL INDUSTRIES
+Registered Company No: RC-934974-CASABLANCA
+Address: 48 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: IST-732-3249
+Invoice Date: 26/07/2026
+Payment Due: 18/03/2026
+
+Billed To:
+COOPÉRATIVE AMAZIGH
+
+Services Rendered / Prestations:
+Services juridiques
+Quantity: 1 units at 2750 MAD per unit
+
+SUBTOTAL (HT): 37927 MAD
+VAT (7%): 2654.89 MAD
+TOTAL PAYABLE (TTC): 40581.89 MAD
+
+Payment Method: Espèces
+Payment Reference: REF52772",TRAIN_INVOICE_T5
+TRN-INV-00058,INVOICE,"FACTURE N° CAS-519-9720 — 12/08/2026
+CASABLANCA LOGISTICS → ENTREPRISE NADORI
+Prestation: Gardiennage et sécurité
+HT 8559 | TVA 10% 855.9 | TTC 9414.9 MAD
+Réf. REF77783 | Échéance 18/02/2026",TRAIN_INVOICE_T4
+TRN-INV-00035,INVOICE,"FACTURE
+N° RIA-429-9165
+Date : 27/02/2026
+Fournisseur : RIAD SERVICES SARL
+Client : COOPÉRATIVE AMAZIGH
+Description : Restauration d'entreprise
+Quantité : 2 | Prix unitaire HT : 4807 MAD
+Total HT : 4321 MAD
+TVA 10% : 432.1 MAD
+TOTAL TTC : 4753.1 MAD
+Mode de règlement : Chèque
+Référence : REF37251
+Échéance : 16/08/2026",TRAIN_INVOICE_T1
+TRN-BAN-00059,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CIH BANK
+Account Holder: SOCIÉTÉ ALAOUI IMPORT
+Account Number: MA40 0017 0034 0000 1234 5678
+Statement Period: 01/07/2026 to 28/07/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 111 958 MAD
+
+TRANSACTIONS:
+04/03/2026  INTERETS CREDITEURS                        12 326                     110 518
+25/01/2026  COMMISSION VIREMENT                         1 635                     167 627
+27/08/2026  CHEQUE N°435543                            12 836                      76 860
+20/02/2026  VIREMENT RECU REF2866                       6 247                      74 589
+27/09/2026  REMISE CHEQUE REF2319                         435                     196 077
+21/05/2026  CHEQUE N°496538                                                        64 277
+14/01/2026  VIREMENT RECU REF3815                      11 935                      24 539
+14/08/2026  INTERETS CREDITEURS                        16 388                     181 213
+04/04/2026  PRLV FOURNISSEUR REF6565                      141                      84 112
+08/03/2026  PRLV FOURNISSEUR REF3563                                 51 224        67 217
+24/02/2026  VIREMENT RECU REF4060                                    45 081       197 331
+
+Closing Balance: 257 896 MAD",TRAIN_BANK_T5
+TRN-INV-00043,INVOICE,"FACTURE N° NEP-411-3089 — 25/04/2026
+NEPTUNE FOURNITURES → ENTREPRISE NADORI
+Prestation: Travaux de peinture
+HT 22465 | TVA 20% 4493.0 | TTC 26958.0 MAD
+Réf. REF45400 | Échéance 19/11/2026",TRAIN_INVOICE_T4
+TRN-BAN-00041,BANK_STATEMENT,"Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0017 0034 0000 1234 5678 — GROUPE BENKIRANE SA
+Du 01/07/2025 au 28/07/2025
+Solde initial: 149 604 MAD | Solde final: 206 978 MAD
+11/03/2026  FRAIS BANCAIRES                               838                      15 707
+11/05/2026  VERSEMENT CLIENT REF4452                   13 227                     144 821
+10/01/2026  VIREMENT RECU REF4863                                                 108 137
+24/02/2026  DEPOT ESPECES                                            60 333       167 741
+08/06/2026  REGLEMENT FACTURE REF2708                                59 998       167 928
+02/05/2026  REMISE CHEQUE REF4043                      18 039                      66 233",TRAIN_BANK_T2
+TRN-INV-00014,INVOICE,"SOCIÉTÉ CASABLANCA LOGISTICS
+Registered Company No: RC-138060-CASABLANCA
+Address: 104 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: CAS-930-3394
+Invoice Date: 28/05/2026
+Payment Due: 23/01/2026
+
+Billed To:
+GROUPE BENKIRANE SA
+
+Services Rendered / Prestations:
+Fournitures de bureau et papeterie
+Quantity: 6 units at 2942 MAD per unit
+
+SUBTOTAL (HT): 7433 MAD
+VAT (20%): 1486.6 MAD
+TOTAL PAYABLE (TTC): 8919.6 MAD
+
+Payment Method: Chèque
+Payment Reference: REF98899",TRAIN_INVOICE_T5
+TRN-INV-00080,INVOICE,"FACTURE
+N° PRI-636-3653
+Date : 10/07/2026
+Fournisseur : PRIMA DISTRIBUTION
+Client : COMPAGNIE TAZI & ASSOCIÉS
+Description : Travaux de peinture
+Quantité : 20 | Prix unitaire HT : 2890 MAD
+Total HT : 27979 MAD
+TVA 7% : 1958.53 MAD
+TOTAL TTC : 29937.53 MAD
+Mode de règlement : Chèque
+Référence : REF59132
+Échéance : 18/06/2026",TRAIN_INVOICE_T1
+TRN-BAN-00055,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BANQUE POPULAIRE RÉGION CENTRE
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Compte: MA40 0006 0012 0000 1234 5678
+Période: 01/02/2025 au 28/02/2025
+Devise: MAD
+Solde d'ouverture: 17 936 MAD
+-----------------------------------------
+16/05/2026  CHEQUE N°578409                                           9 865        85 986
+15/09/2026  CHEQUE N°130899                             6 335                     115 422
+09/11/2026  REGLEMENT FACTURE REF7550                                 2 342       162 060
+21/09/2026  INTERETS CREDITEURS                         9 749                      88 935
+-----------------------------------------
+Solde de clôture: 263 613 MAD",TRAIN_BANK_T1
+TRN-INV-00089,INVOICE,"SOCIÉTÉ SAHARA IMPORT EXPORT
+Registered Company No: RC-122566-CASABLANCA
+Address: 38 Rue Zerktouni, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: SAH-844-7118
+Invoice Date: 10/01/2026
+Payment Due: 07/01/2026
+
+Billed To:
+GROUPE ALAMI HOLDING
+
+Services Rendered / Prestations:
+Réparation matériel
+Quantity: 5 units at 2339 MAD per unit
+
+SUBTOTAL (HT): 15232 MAD
+VAT (7%): 1066.24 MAD
+TOTAL PAYABLE (TTC): 16298.24 MAD
+
+Payment Method: Chèque
+Payment Reference: REF90033",TRAIN_INVOICE_T5
+TRN-BAN-00095,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BANQUE POPULAIRE RÉGION CENTRE
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Compte: MA40 0029 0058 0000 1234 5678
+Période: 01/10/2026 au 28/10/2026
+Devise: MAD
+Solde d'ouverture: 196 253 MAD
+-----------------------------------------
+01/11/2026  VERSEMENT CLIENT REF1699                    2 116                     182 240
+16/04/2026  FRAIS BANCAIRES                                                        45 685
+22/10/2026  REMISE CHEQUE REF5599                                                 162 815
+03/06/2026  VIREMENT RECU REF5970                      18 945                     173 714
+-----------------------------------------
+Solde de clôture: 125 316 MAD",TRAIN_BANK_T1
+TRN-OTH-00006,OTHER,"DEVIS N° DOC-805-5274
+Établi par: ZEPHYR INFORMATIQUE
+Pour: ÉTABLISSEMENTS FILALI
+Date: 12/03/2026 | Valable jusqu'au: 14/08/2026
+Désignation: Audit qualité
+Quantité estimée: 1
+Estimation HT: 31156 MAD | TVA 14%: 4361.84 MAD | TTC estimé: 35517.84 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-OTH-00077,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: OLYMPUS EQUIPEMENTS
+Pour: ÉTABLISSEMENTS FILALI
+Article / Service: Services juridiques
+Quantité contrôlée: 2
+Date de contrôle: 07/11/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-INV-00031,INVOICE,"Facture fournisseur OLY-622-8961 du 02/04/2026
+Émetteur: OLYMPUS EQUIPEMENTS | Destinataire: SOCIÉTÉ BENSOUDA COMMERCE
+Publicité et marketing x7 à 2696 MAD
+Sous-total HT: 37300 MAD — TVA 7%: 2611.0 MAD — NET TTC: 39911.0 MAD
+Paiement: Espèces | Réf: REF63019 | Échéance: 20/09/2026
+RC Fournisseur: RC-852619-CASABLANCA",TRAIN_INVOICE_T2
+TRN-INV-00088,INVOICE,"FACTURE N° PRI-939-4412 — 26/09/2026
+PRIMA DISTRIBUTION → ENTREPRISE NADORI
+Prestation: Équipements de protection
+HT 22285 | TVA 14% 3119.9 | TTC 25404.9 MAD
+Réf. REF71044 | Échéance 26/11/2026",TRAIN_INVOICE_T4
+TRN-OTH-00052,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: ORIENT EXPRESS COMMERCE (Prestataire) et ENTREPRISE NADORI (Client)
+Date de signature: 19/09/2026
+Durée du contrat: 6 mois
+Objet: Équipements de protection
+Montant mensuel: 1677 MAD HT par mois
+Conditions générales: Paiement à 60 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00071,INVOICE,"Facture fournisseur SAH-376-9868 du 15/03/2026
+Émetteur: SAHARA IMPORT EXPORT | Destinataire: ENTREPRISE NADORI
+Réparation matériel x4 à 1909 MAD
+Sous-total HT: 31780 MAD — TVA 14%: 4449.2 MAD — NET TTC: 36229.2 MAD
+Paiement: Virement bancaire | Réf: REF35558 | Échéance: 26/02/2026
+RC Fournisseur: RC-519999-CASABLANCA",TRAIN_INVOICE_T2
+TRN-INV-00039,INVOICE,"SOCIÉTÉ DELTA SERVICES PRO
+Registered Company No: RC-541039-CASABLANCA
+Address: 148 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: DEL-281-8222
+Invoice Date: 18/10/2026
+Payment Due: 01/09/2026
+
+Billed To:
+COMPAGNIE TAZI & ASSOCIÉS
+
+Services Rendered / Prestations:
+Conseil en gestion
+Quantity: 11 units at 3114 MAD per unit
+
+SUBTOTAL (HT): 24278 MAD
+VAT (7%): 1699.46 MAD
+TOTAL PAYABLE (TTC): 25977.46 MAD
+
+Payment Method: Virement bancaire
+Payment Reference: REF98268",TRAIN_INVOICE_T5
+TRN-OTH-00074,OTHER,"BON DE COMMANDE N° DOC-396-6959
+Acheteur: SOCIÉTÉ LALAMI FRÈRES
+Fournisseur: CASABLANCA LOGISTICS
+Date commande: 06/06/2026
+Désignation: Transport et logistique
+Quantité commandée: 25
+Prix unitaire indicatif: 4168 MAD
+Montant estimé: 33427 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00033,BANK_STATEMENT,"BANQUE CRÉDIT DU MAROC | Cpte MA40 0034 0068 0000 1234 5678
+Titulaire: GROUPE ALAMI HOLDING
+Période: 01/02/2024 - 28/02/2024
+Solde ouv.: 170 539 | Clôture: 289 322 MAD
+20/01/2026  COTISATION ASSURANCE                       16 771                      63 659
+15/09/2026  DEPOT ESPECES                                                         157 538
+05/06/2026  VIREMENT ENTRANT REF1374                    9 079                     189 635
+12/05/2026  VIR SEPA FOURNISSEUR REF2097                  900                     138 289",TRAIN_BANK_T4
+TRN-OTH-00058,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: PRIMA DISTRIBUTION (Prestataire) et ENTREPRISE NADORI (Client)
+Date de signature: 06/10/2026
+Durée du contrat: 13 mois
+Objet: Audit qualité
+Montant mensuel: 323 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00019,INVOICE,"SOCIÉTÉ SAHARA IMPORT EXPORT
+Registered Company No: RC-345550-CASABLANCA
+Address: 85 Rue Anfa, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: SAH-498-8741
+Invoice Date: 16/10/2026
+Payment Due: 01/05/2026
+
+Billed To:
+ÉTABLISSEMENTS FILALI
+
+Services Rendered / Prestations:
+Abonnement logiciel ERP
+Quantity: 19 units at 4110 MAD per unit
+
+SUBTOTAL (HT): 8273 MAD
+VAT (14%): 1158.22 MAD
+TOTAL PAYABLE (TTC): 9431.22 MAD
+
+Payment Method: Espèces
+Payment Reference: REF30039",TRAIN_INVOICE_T5
+TRN-OTH-00017,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: DELTA SERVICES PRO
+Pour: COMPAGNIE TAZI & ASSOCIÉS
+Article / Service: Services de traduction
+Quantité contrôlée: 3
+Date de contrôle: 16/02/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-BAN-00088,BANK_STATEMENT,"BANQUE CIH BANK | Cpte MA40 0045 0090 0000 1234 5678
+Titulaire: ÉTABLISSEMENTS FILALI
+Période: 01/05/2024 - 28/05/2024
+Solde ouv.: 294 837 | Clôture: 107 852 MAD
+02/03/2026  CHEQUE N°779883                            14 409                     119 318
+09/05/2026  CHEQUE N°122852                             7 104                     186 828
+15/01/2026  INTERETS CREDITEURS                         3 837                     138 558
+03/03/2026  INTERETS CREDITEURS                         1 883                      76 605
+21/10/2026  VIREMENT ENTRANT REF5481                    2 205                     153 115
+26/05/2026  FRAIS BANCAIRES                                          42 051       184 579
+26/04/2026  COTISATION ASSURANCE                        5 813                     126 600
+15/08/2026  VIR SEPA FOURNISSEUR REF8018                5 576                     157 390
+09/02/2026  VIR SEPA FOURNISSEUR REF1544                                          109 788
+18/03/2026  COTISATION ASSURANCE                       12 407                      17 888",TRAIN_BANK_T4
+TRN-INV-00069,INVOICE,"SOCIÉTÉ GAMMA TECH INDUSTRIES
+Registered Company No: RC-134451-CASABLANCA
+Address: 30 Rue Mohammed V, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: GAM-585-4467
+Invoice Date: 28/04/2026
+Payment Due: 18/12/2026
+
+Billed To:
+ENTREPRISE NADORI
+
+Services Rendered / Prestations:
+Services de traduction
+Quantity: 17 units at 1648 MAD per unit
+
+SUBTOTAL (HT): 10801 MAD
+VAT (14%): 1512.14 MAD
+TOTAL PAYABLE (TTC): 12313.14 MAD
+
+Payment Method: Virement bancaire
+Payment Reference: REF82598",TRAIN_INVOICE_T5
+TRN-OTH-00090,OTHER,"DEVIS N° DOC-588-7124
+Établi par: ZEPHYR INFORMATIQUE
+Pour: COOPÉRATIVE AMAZIGH
+Date: 05/11/2026 | Valable jusqu'au: 07/07/2026
+Désignation: Nettoyage industriel
+Quantité estimée: 7
+Estimation HT: 8477 MAD | TVA 20%: 1695.4 MAD | TTC estimé: 10172.4 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00065,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BMCE BANK OF AFRICA
+Titulaire: GROUPE BENKIRANE SA
+Compte: MA40 0007 0014 0000 1234 5678
+Période: 01/08/2025 au 28/08/2025
+Devise: MAD
+Solde d'ouverture: 239 188 MAD
+-----------------------------------------
+19/12/2026  FRAIS BANCAIRES                                          59 364       107 491
+18/11/2026  VIREMENT ENTRANT REF6265                    5 120                      97 213
+17/12/2026  INTERETS CREDITEURS                        11 599                      85 519
+06/06/2026  PRLV FOURNISSEUR REF7305                                               77 132
+20/11/2026  FRAIS TENUE COMPTE                         10 478                     148 045
+23/08/2026  COTISATION ASSURANCE                       10 708                      80 911
+06/08/2026  CHEQUE N°807332                             1 345                     153 692
+15/01/2026  INTERETS CREDITEURS                                       9 049        38 526
+23/10/2026  VERSEMENT CLIENT REF1777                                 51 279       158 916
+05/12/2026  INTERETS CREDITEURS                        15 847                      45 277
+11/02/2026  VIREMENT ENTRANT REF6120                   18 580                     149 413
+-----------------------------------------
+Solde de clôture: 20 636 MAD",TRAIN_BANK_T1
+TRN-BAN-00091,BANK_STATEMENT,"Relevé bancaire — CFG BANK
+Compte MA40 0028 0056 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/07/2026 au 28/07/2026
+Solde initial: 206 121 MAD | Solde final: 53 115 MAD
+04/10/2026  VIREMENT ENTRANT REF7020                   11 021                      51 671
+04/10/2026  COMMISSION VIREMENT                                      62 186        65 124
+18/02/2026  FRAIS TENUE COMPTE                                       56 015       101 800
+23/08/2026  VERSEMENT CLIENT REF6301                   12 985                      39 709
+03/08/2026  DEPOT ESPECES                                             2 599        42 372
+04/07/2026  COTISATION ASSURANCE                                     53 811        87 598
+02/02/2026  COMMISSION VIREMENT                         3 985                     157 937
+17/10/2026  REGLEMENT FACTURE REF2360                                33 419       105 669",TRAIN_BANK_T2
+TRN-INV-00004,INVOICE,"SOCIÉTÉ ISTIQLAL INDUSTRIES
+Registered Company No: RC-739224-CASABLANCA
+Address: 10 Rue Zerktouni, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: IST-280-4105
+Invoice Date: 06/08/2026
+Payment Due: 28/11/2026
+
+Billed To:
+COOPÉRATIVE AMAZIGH
+
+Services Rendered / Prestations:
+Nettoyage industriel
+Quantity: 13 units at 4007 MAD per unit
+
+SUBTOTAL (HT): 39824 MAD
+VAT (14%): 5575.36 MAD
+TOTAL PAYABLE (TTC): 45399.36 MAD
+
+Payment Method: Virement bancaire
+Payment Reference: REF15577",TRAIN_INVOICE_T5
+TRN-OTH-00041,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: VERTEX SOLUTIONS
+Pour: SOCIÉTÉ BENSOUDA COMMERCE
+Article / Service: Services juridiques
+Quantité contrôlée: 49
+Date de contrôle: 09/09/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-INV-00090,INVOICE,"FACTURE
+N° CAS-814-8828
+Date : 02/10/2026
+Fournisseur : CASABLANCA LOGISTICS
+Client : SOCIÉTÉ BENSOUDA COMMERCE
+Description : Restauration d'entreprise
+Quantité : 1 | Prix unitaire HT : 2812 MAD
+Total HT : 10307 MAD
+TVA 7% : 721.49 MAD
+TOTAL TTC : 11028.49 MAD
+Mode de règlement : Espèces
+Référence : REF38821
+Échéance : 12/02/2026",TRAIN_INVOICE_T1
+TRN-BAN-00030,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BANQUE CENTRALE DU MAROC
+Titulaire: ÉTABLISSEMENTS FILALI
+Compte: MA40 0049 0098 0000 1234 5678
+Période: 01/02/2024 au 28/02/2024
+Devise: MAD
+Solde d'ouverture: 19 458 MAD
+-----------------------------------------
+16/02/2026  VIR SEPA FOURNISSEUR REF3510                                          113 655
+02/07/2026  PRLV FOURNISSEUR REF1399                   16 967                     117 424
+26/12/2026  REMISE CHEQUE REF8123                                    38 838        38 561
+07/11/2026  DEPOT ESPECES                               6 167                      92 511
+23/12/2026  VIR SEPA FOURNISSEUR REF8036               12 785                     190 898
+17/01/2026  VIREMENT RECU REF7766                       2 909                     142 423
+08/05/2026  PRLV FOURNISSEUR REF3647                   16 823                     104 264
+16/03/2026  VIR SEPA FOURNISSEUR REF3147                             50 106        59 133
+-----------------------------------------
+Solde de clôture: 207 587 MAD",TRAIN_BANK_T1
+TRN-OTH-00081,OTHER,"NOTE INTERNE
+De: Direction Logistique
+À: Service Comptabilité
+Objet: Validation paiement fournisseur MAROC TECH SOLUTIONS
+Date: 21/03/2026
+Référence dossier: REF63304
+Montant à approuver: 37383 MAD HT
+Remarques: Vérification préalable requise
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-OTH-00095,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: FLANDRE ELECTRONIQUE MA
+Pour: COMPAGNIE TAZI & ASSOCIÉS
+Article / Service: Équipements de protection
+Quantité contrôlée: 1
+Date de contrôle: 28/08/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-BAN-00018,BANK_STATEMENT,"BANQUE CFG BANK | Cpte MA40 0045 0090 0000 1234 5678
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Période: 01/10/2025 - 28/10/2025
+Solde ouv.: 194 440 | Clôture: 108 335 MAD
+03/06/2026  DEPOT ESPECES                                            42 189        72 346
+16/04/2026  VIREMENT RECU REF3899                      17 526                      47 900
+12/03/2026  VERSEMENT CLIENT REF5290                                  6 019        79 107
+24/08/2026  VIREMENT RECU REF8719                      17 613                     178 344
+23/04/2026  VIREMENT ENTRANT REF9154                                 32 716        66 624
+11/09/2026  COMMISSION VIREMENT                        19 931                     104 892
+14/08/2026  FRAIS BANCAIRES                                                       198 478
+05/12/2026  DEPOT ESPECES                                                         194 651
+22/10/2026  REMISE CHEQUE REF1396                       6 051                      30 073
+18/10/2026  FRAIS TENUE COMPTE                                       32 933       103 611
+16/04/2026  VIR SEPA FOURNISSEUR REF6968               20 000                      87 457",TRAIN_BANK_T4
+TRN-INV-00013,INVOICE,"FACTURE N° ZEP-611-8798 — 09/06/2026
+ZEPHYR INFORMATIQUE → COMPAGNIE TAZI & ASSOCIÉS
+Prestation: Maintenance préventive équipements
+HT 7194 | TVA 14% 1007.16 | TTC 8201.16 MAD
+Réf. REF73569 | Échéance 02/04/2026",TRAIN_INVOICE_T4
+TRN-BAN-00087,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: ATTIJARIWAFA BANK
+Numéro de compte: MA40 0045 0090 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ BENSOUDA COMMERCE
+Mois: 01/03/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/03/2025: 14 597 MAD
+Transactions du mois:
+06/02/2026  INTERETS CREDITEURS                        19 986                      68 939
+26/12/2026  VIREMENT RECU REF6290                      18 983                     179 618
+28/10/2026  FRAIS BANCAIRES                                          78 645        98 608
+24/08/2026  COTISATION ASSURANCE                                                   24 781
+28/05/2026  VIR SEPA FOURNISSEUR REF6716                             28 687       177 960
+06/08/2026  VIR SEPA FOURNISSEUR REF8559               12 777                     188 618
+08/05/2026  CHEQUE N°730347                             2 440                      14 392
+Solde au 28/03/2025: 271 366 MAD",TRAIN_BANK_T3
+TRN-BAN-00020,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BMCE BANK OF AFRICA
+Titulaire: ÉTABLISSEMENTS FILALI
+Compte: MA40 0017 0034 0000 1234 5678
+Période: 01/04/2025 au 28/04/2025
+Devise: MAD
+Solde d'ouverture: 127 279 MAD
+-----------------------------------------
+15/06/2026  REGLEMENT FACTURE REF5744                   3 507                      32 867
+01/05/2026  COMMISSION VIREMENT                        15 337                     108 795
+13/08/2026  CHEQUE N°414956                            10 405                      46 938
+08/09/2026  REMISE CHEQUE REF1723                       8 816                      88 388
+21/06/2026  PRLV FOURNISSEUR REF9470                   15 472                     142 579
+12/08/2026  CHEQUE N°295254                             3 281                      10 370
+25/08/2026  COTISATION ASSURANCE                       12 497                      87 434
+13/11/2026  FRAIS TENUE COMPTE                          4 772                      87 553
+-----------------------------------------
+Solde de clôture: 290 497 MAD",TRAIN_BANK_T1
+TRN-OTH-00099,OTHER,"NOTE INTERNE
+De: Direction Logistique
+À: Service Comptabilité
+Objet: Validation paiement fournisseur ALPEX INTERNATIONAL
+Date: 23/09/2026
+Référence dossier: REF57711
+Montant à approuver: 12915 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-OTH-00008,OTHER,"BON DE COMMANDE N° DOC-446-3022
+Acheteur: SOCIÉTÉ BENSOUDA COMMERCE
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Date commande: 17/11/2026
+Désignation: Développement informatique
+Quantité commandée: 15
+Prix unitaire indicatif: 1095 MAD
+Montant estimé: 34165 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00083,BANK_STATEMENT,"BANQUE BANQUE CENTRALE DU MAROC | Cpte MA40 0044 0088 0000 1234 5678
+Titulaire: SOCIÉTÉ LALAMI FRÈRES
+Période: 01/08/2025 - 28/08/2025
+Solde ouv.: 263 375 | Clôture: 83 350 MAD
+26/05/2026  CHEQUE N°866791                                          11 283       142 127
+21/11/2026  FRAIS TENUE COMPTE                         16 624                      11 298
+14/03/2026  FRAIS TENUE COMPTE                                                     52 898
+20/09/2026  COMMISSION VIREMENT                        14 065                     163 160
+15/03/2026  VIREMENT ENTRANT REF1253                                 55 544       195 444
+06/11/2026  VIREMENT RECU REF8498                                    48 818       143 131
+13/01/2026  VIREMENT RECU REF5985                       2 256                     154 396
+20/04/2026  FRAIS BANCAIRES                            12 849                      51 428
+19/12/2026  INTERETS CREDITEURS                        15 942                     137 349
+09/05/2026  VERSEMENT CLIENT REF6683                    1 562                      81 730
+12/08/2026  INTERETS CREDITEURS                                                    39 609",TRAIN_BANK_T4
+TRN-INV-00026,INVOICE,"Facture fournisseur VER-115-8778 du 22/11/2026
+Émetteur: VERTEX SOLUTIONS | Destinataire: ÉTABLISSEMENTS FILALI
+Fournitures médicales x7 à 1912 MAD
+Sous-total HT: 13685 MAD — TVA 14%: 1915.9 MAD — NET TTC: 15600.9 MAD
+Paiement: Chèque | Réf: REF87471 | Échéance: 01/11/2026
+RC Fournisseur: RC-988056-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00025,OTHER,"BON DE LIVRAISON N° DOC-522-9057
+Fournisseur: MAGHREB CONSULTING GROUP
+Client: GROUPE BENKIRANE SA
+Date livraison: 16/03/2026
+Bon de commande référence: REF78262
+Articles livrés:
+Fournitures de bureau et papeterie — Quantité: 44
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-OTH-00016,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: VERTEX SOLUTIONS (Prestataire) et GROUPE ALAMI HOLDING (Client)
+Date de signature: 04/12/2026
+Durée du contrat: 6 mois
+Objet: Gardiennage et sécurité
+Montant mensuel: 759 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00091,INVOICE,"Facture fournisseur RIA-616-2255 du 12/06/2026
+Émetteur: RIAD SERVICES SARL | Destinataire: COOPÉRATIVE AMAZIGH
+Fournitures de bureau et papeterie x6 à 3658 MAD
+Sous-total HT: 3473 MAD — TVA 10%: 347.3 MAD — NET TTC: 3820.3 MAD
+Paiement: Espèces | Réf: REF59037 | Échéance: 14/10/2026
+RC Fournisseur: RC-175145-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00010,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: CASABLANCA LOGISTICS (Prestataire) et SOCIÉTÉ BENSOUDA COMMERCE (Client)
+Date de signature: 09/02/2026
+Durée du contrat: 12 mois
+Objet: Fournitures de bureau et papeterie
+Montant mensuel: 4965 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-OTH-00040,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: ISTIQLAL INDUSTRIES (Prestataire) et GROUPE ALAMI HOLDING (Client)
+Date de signature: 10/09/2026
+Durée du contrat: 6 mois
+Objet: Fournitures de bureau et papeterie
+Montant mensuel: 1089 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00032,INVOICE,"== FACTURE ==
+Numéro facture: PRI-758-5939
+Fournisseur: PRIMA DISTRIBUTION
+Adresse: 112 Rue Anfa, Casablanca
+RC: RC-696746-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 21/03/2026 | Date échéance: 01/10/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Nettoyage industriel     3     3038    12300
+-----------------------------------------
+Total HT: 12300 MAD
+TVA 10%: 1230.0 MAD
+TOTAL TTC: 13530.0 MAD
+Mode règlement: Espèces",TRAIN_INVOICE_T3
+TRN-INV-00094,INVOICE,"SOCIÉTÉ DELTA SERVICES PRO
+Registered Company No: RC-240982-CASABLANCA
+Address: 99 Rue Hassan II, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: DEL-590-4166
+Invoice Date: 28/01/2026
+Payment Due: 15/06/2026
+
+Billed To:
+SOCIÉTÉ BENSOUDA COMMERCE
+
+Services Rendered / Prestations:
+Gardiennage et sécurité
+Quantity: 20 units at 341 MAD per unit
+
+SUBTOTAL (HT): 37480 MAD
+VAT (7%): 2623.6 MAD
+TOTAL PAYABLE (TTC): 40103.6 MAD
+
+Payment Method: Chèque
+Payment Reference: REF78486",TRAIN_INVOICE_T5
+TRN-OTH-00091,OTHER,"BON DE LIVRAISON N° DOC-437-9636
+Fournisseur: NEPTUNE FOURNITURES
+Client: ÉTABLISSEMENTS FILALI
+Date livraison: 10/06/2026
+Bon de commande référence: REF47924
+Articles livrés:
+Transport et logistique — Quantité: 27
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-BAN-00076,BANK_STATEMENT,"Relevé bancaire — CRÉDIT DU MAROC
+Compte MA40 0027 0054 0000 1234 5678 — SOCIÉTÉ LALAMI FRÈRES
+Du 01/07/2024 au 28/07/2024
+Solde initial: 54 320 MAD | Solde final: 134 544 MAD
+06/08/2026  PRLV FOURNISSEUR REF6245                                              123 339
+08/06/2026  COMMISSION VIREMENT                                      43 758        30 972
+04/09/2026  REGLEMENT FACTURE REF4443                                48 457       134 694
+15/05/2026  REMISE CHEQUE REF8499                                                 169 219
+28/08/2026  COMMISSION VIREMENT                                                    46 561
+22/03/2026  INTERETS CREDITEURS                                      55 668       160 387
+11/07/2026  REMISE CHEQUE REF4666                      19 364                      77 958
+03/06/2026  INTERETS CREDITEURS                        17 019                     153 534
+28/05/2026  VIREMENT RECU REF6945                                    63 494       177 811
+09/10/2026  VIR SEPA FOURNISSEUR REF5722                4 411                      76 434",TRAIN_BANK_T2
+TRN-BAN-00089,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CIH BANK
+Account Holder: GROUPE BENKIRANE SA
+Account Number: MA40 0021 0042 0000 1234 5678
+Statement Period: 01/07/2026 to 28/07/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 222 567 MAD
+
+TRANSACTIONS:
+02/12/2026  COTISATION ASSURANCE                       10 267                     170 683
+21/03/2026  REGLEMENT FACTURE REF8075                   1 888                      93 137
+06/07/2026  VIREMENT RECU REF5936                      11 026                     138 927
+24/10/2026  INTERETS CREDITEURS                        15 140                      24 574
+24/06/2026  VIREMENT ENTRANT REF2052                    4 882                     193 776
+05/01/2026  VERSEMENT CLIENT REF1640                                 25 147       126 968
+03/01/2026  REMISE CHEQUE REF3120                                    20 300       192 500
+21/08/2026  VIREMENT ENTRANT REF8409                      840                     158 961
+03/09/2026  FRAIS BANCAIRES                               444                     137 741
+
+Closing Balance: 200 524 MAD",TRAIN_BANK_T5
+TRN-BAN-00000,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BANQUE CENTRALE DU MAROC
+Titulaire: GROUPE BENKIRANE SA
+Compte: MA40 0027 0054 0000 1234 5678
+Période: 01/09/2025 au 28/09/2025
+Devise: MAD
+Solde d'ouverture: 93 759 MAD
+-----------------------------------------
+02/02/2026  VIR SEPA FOURNISSEUR REF1272                             40 617        85 926
+25/08/2026  DEPOT ESPECES                              17 898                     132 022
+11/01/2026  VIREMENT ENTRANT REF8755                   15 995                      33 278
+13/03/2026  CHEQUE N°643010                            11 471                     112 228
+22/01/2026  COTISATION ASSURANCE                       14 959                     161 653
+23/03/2026  VIREMENT RECU REF3143                      10 106                      29 871
+28/02/2026  FRAIS TENUE COMPTE                                       43 762        44 150
+05/08/2026  FRAIS TENUE COMPTE                                        2 751       195 162
+-----------------------------------------
+Solde de clôture: 35 772 MAD",TRAIN_BANK_T1
+TRN-OTH-00094,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: BETA COMMERCE SARL (Prestataire) et ENTREPRISE NADORI (Client)
+Date de signature: 15/04/2026
+Durée du contrat: 23 mois
+Objet: Équipements de protection
+Montant mensuel: 2050 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-OTH-00007,OTHER,"BON DE LIVRAISON N° DOC-164-2660
+Fournisseur: NEPTUNE FOURNITURES
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date livraison: 09/06/2026
+Bon de commande référence: REF33877
+Articles livrés:
+Restauration d'entreprise — Quantité: 44
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-OTH-00038,OTHER,"BON DE COMMANDE N° DOC-205-2319
+Acheteur: ÉTABLISSEMENTS FILALI
+Fournisseur: OLYMPUS EQUIPEMENTS
+Date commande: 10/05/2026
+Désignation: Gardiennage et sécurité
+Quantité commandée: 23
+Prix unitaire indicatif: 3621 MAD
+Montant estimé: 21369 MAD HT
+Délai de livraison souhaité: 21 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00080,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: CFG BANK
+Titulaire: ENTREPRISE NADORI
+Compte: MA40 0037 0074 0000 1234 5678
+Période: 01/10/2024 au 28/10/2024
+Devise: MAD
+Solde d'ouverture: 170 415 MAD
+-----------------------------------------
+19/09/2026  PRLV FOURNISSEUR REF4651                   14 938                     106 513
+19/12/2026  VERSEMENT CLIENT REF3959                      353                     115 617
+07/12/2026  COMMISSION VIREMENT                                      46 551       189 795
+14/10/2026  REMISE CHEQUE REF6813                                    30 128       168 503
+12/04/2026  INTERETS CREDITEURS                        18 745                      55 874
+13/10/2026  VIREMENT RECU REF8897                                    49 252       195 942
+16/04/2026  FRAIS BANCAIRES                                                       108 354
+05/08/2026  FRAIS TENUE COMPTE                         13 564                     175 025
+26/04/2026  VIR SEPA FOURNISSEUR REF4787               19 321                     183 281
+-----------------------------------------
+Solde de clôture: 186 117 MAD",TRAIN_BANK_T1
+TRN-INV-00077,INVOICE,"== FACTURE ==
+Numéro facture: MAG-910-9578
+Fournisseur: MAGHREB CONSULTING GROUP
+Adresse: 41 Rue Anfa, Casablanca
+RC: RC-850673-CASABLANCA
+Client: COOPÉRATIVE AMAZIGH
+Date émission: 16/08/2026 | Date échéance: 03/08/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Restauration d'entre     3     4038    10934
+-----------------------------------------
+Total HT: 10934 MAD
+TVA 7%: 765.38 MAD
+TOTAL TTC: 11699.38 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-BAN-00075,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: CRÉDIT DU MAROC
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Compte: MA40 0044 0088 0000 1234 5678
+Période: 01/10/2026 au 28/10/2026
+Devise: MAD
+Solde d'ouverture: 95 379 MAD
+-----------------------------------------
+09/12/2026  FRAIS BANCAIRES                             3 939                     151 797
+06/05/2026  REGLEMENT FACTURE REF2947                                12 925       186 253
+21/08/2026  FRAIS TENUE COMPTE                                                     24 494
+15/11/2026  PRLV FOURNISSEUR REF5114                    4 995                      65 005
+04/02/2026  REMISE CHEQUE REF3416                                    26 939        85 372
+13/05/2026  COTISATION ASSURANCE                          203                     119 850
+08/07/2026  REMISE CHEQUE REF2236                      18 289                      38 138
+09/01/2026  VIR SEPA FOURNISSEUR REF7228                             58 903       148 701
+12/02/2026  FRAIS BANCAIRES                                          64 463       112 042
+06/10/2026  INTERETS CREDITEURS                        14 695                      76 878
+11/03/2026  PRLV FOURNISSEUR REF6921                    5 365                     136 048
+02/08/2026  VIREMENT RECU REF5832                                                 127 751
+-----------------------------------------
+Solde de clôture: 113 773 MAD",TRAIN_BANK_T1
+TRN-INV-00068,INVOICE,"FACTURE N° CAS-757-8288 — 21/07/2026
+CASABLANCA LOGISTICS → ÉTABLISSEMENTS FILALI
+Prestation: Gardiennage et sécurité
+HT 36102 | TVA 10% 3610.2 | TTC 39712.2 MAD
+Réf. REF47358 | Échéance 04/12/2026",TRAIN_INVOICE_T4
+TRN-OTH-00053,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: OLYMPUS EQUIPEMENTS
+Pour: SOCIÉTÉ BENSOUDA COMMERCE
+Article / Service: Développement informatique
+Quantité contrôlée: 37
+Date de contrôle: 04/09/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-BAN-00002,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0037 0074 0000 1234 5678
+Titulaire du compte: GROUPE ALAMI HOLDING
+Mois: 01/04/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/04/2025: 11 439 MAD
+Transactions du mois:
+24/01/2026  COTISATION ASSURANCE                       10 427                     119 637
+15/01/2026  COTISATION ASSURANCE                       11 920                      34 323
+25/02/2026  FRAIS TENUE COMPTE                                       64 088       161 998
+09/02/2026  REGLEMENT FACTURE REF3327                                              68 119
+09/11/2026  VIR SEPA FOURNISSEUR REF7837                             38 318       193 279
+24/09/2026  INTERETS CREDITEURS                         6 873                      65 046
+14/01/2026  PRLV FOURNISSEUR REF3048                                              181 264
+12/10/2026  VIREMENT ENTRANT REF5378                   19 625                     163 845
+Solde au 28/04/2025: 120 173 MAD",TRAIN_BANK_T3
+TRN-INV-00079,INVOICE,"SOCIÉTÉ VERTEX SOLUTIONS
+Registered Company No: RC-479875-CASABLANCA
+Address: 75 Rue Anfa, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: VER-699-6546
+Invoice Date: 07/12/2026
+Payment Due: 03/08/2026
+
+Billed To:
+ENTREPRISE NADORI
+
+Services Rendered / Prestations:
+Impression et édition
+Quantity: 17 units at 4296 MAD per unit
+
+SUBTOTAL (HT): 11021 MAD
+VAT (14%): 1542.94 MAD
+TOTAL PAYABLE (TTC): 12563.94 MAD
+
+Payment Method: Virement bancaire
+Payment Reference: REF10994",TRAIN_INVOICE_T5
+TRN-OTH-00055,OTHER,"BON DE LIVRAISON N° DOC-876-2119
+Fournisseur: ATLAS DISTRIBUTION
+Client: SOCIÉTÉ ALAOUI IMPORT
+Date livraison: 07/03/2026
+Bon de commande référence: REF53485
+Articles livrés:
+Audit qualité — Quantité: 8
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-BAN-00094,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: ATTIJARIWAFA BANK
+Account Holder: ENTREPRISE NADORI
+Account Number: MA40 0036 0072 0000 1234 5678
+Statement Period: 01/06/2026 to 28/06/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 260 379 MAD
+
+TRANSACTIONS:
+12/04/2026  COMMISSION VIREMENT                                      19 365       135 965
+13/12/2026  VERSEMENT CLIENT REF8452                                 38 959       108 932
+05/01/2026  FRAIS TENUE COMPTE                                                     38 816
+08/12/2026  REMISE CHEQUE REF9446                                    54 405        97 074
+
+Closing Balance: 138 800 MAD",TRAIN_BANK_T5
+TRN-BAN-00071,BANK_STATEMENT,"Relevé bancaire — BANQUE POPULAIRE RÉGION CENTRE
+Compte MA40 0015 0030 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/10/2024 au 28/10/2024
+Solde initial: 177 231 MAD | Solde final: 62 938 MAD
+22/04/2026  VERSEMENT CLIENT REF7163                    6 655                     124 256
+24/02/2026  REGLEMENT FACTURE REF4662                   1 659                      16 121
+06/01/2026  FRAIS BANCAIRES                            18 487                      21 485
+25/10/2026  INTERETS CREDITEURS                                      20 715        90 990
+24/08/2026  DEPOT ESPECES                                 723                     173 087
+22/11/2026  COMMISSION VIREMENT                                      55 439       142 024",TRAIN_BANK_T2
+TRN-OTH-00048,OTHER,"DEVIS N° DOC-740-4209
+Établi par: ORIENT EXPRESS COMMERCE
+Pour: SOCIÉTÉ BENSOUDA COMMERCE
+Date: 02/06/2026 | Valable jusqu'au: 01/02/2026
+Désignation: Restauration d'entreprise
+Quantité estimée: 42
+Estimation HT: 18738 MAD | TVA 20%: 3747.6 MAD | TTC estimé: 22485.6 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00063,BANK_STATEMENT,"BANQUE CRÉDIT DU MAROC | Cpte MA40 0021 0042 0000 1234 5678
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Période: 01/10/2024 - 28/10/2024
+Solde ouv.: 99 950 | Clôture: 17 315 MAD
+10/04/2026  CHEQUE N°570636                                          41 273       134 428
+03/10/2026  REMISE CHEQUE REF8940                      14 294                     174 214
+20/01/2026  FRAIS TENUE COMPTE                                       79 744        88 870
+13/11/2026  VERSEMENT CLIENT REF6003                                              140 579
+26/08/2026  INTERETS CREDITEURS                                      30 046        19 106
+09/05/2026  DEPOT ESPECES                               4 078                     123 983
+02/01/2026  VERSEMENT CLIENT REF4055                                 26 430        97 193
+17/02/2026  VIREMENT RECU REF2357                                                  50 066
+15/07/2026  VIREMENT RECU REF1046                      10 359                      94 719",TRAIN_BANK_T4
+TRN-BAN-00037,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: CFG BANK
+Numéro de compte: MA40 0022 0044 0000 1234 5678
+Titulaire du compte: GROUPE ALAMI HOLDING
+Mois: 01/05/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/05/2026: 244 219 MAD
+Transactions du mois:
+01/01/2026  REGLEMENT FACTURE REF5447                  11 227                     128 772
+11/12/2026  COTISATION ASSURANCE                                     70 753       123 843
+26/11/2026  VERSEMENT CLIENT REF4470                   16 611                     186 841
+22/02/2026  VERSEMENT CLIENT REF5707                    2 806                     195 059
+14/01/2026  DEPOT ESPECES                               5 506                     178 242
+10/12/2026  COMMISSION VIREMENT                         9 563                      55 014
+13/04/2026  COTISATION ASSURANCE                          807                      71 885
+06/05/2026  FRAIS BANCAIRES                            16 734                      40 941
+21/05/2026  CHEQUE N°772026                            15 851                     168 312
+Solde au 28/05/2026: 167 841 MAD",TRAIN_BANK_T3
+TRN-INV-00057,INVOICE,"== FACTURE ==
+Numéro facture: FLA-418-1773
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Adresse: 97 Rue Anfa, Casablanca
+RC: RC-425566-CASABLANCA
+Client: ENTREPRISE NADORI
+Date émission: 15/10/2026 | Date échéance: 28/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Impression et éditio    14     3951    35806
+-----------------------------------------
+Total HT: 35806 MAD
+TVA 10%: 3580.6 MAD
+TOTAL TTC: 39386.6 MAD
+Mode règlement: Espèces",TRAIN_INVOICE_T3
+TRN-BAN-00009,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: ÉTABLISSEMENTS FILALI
+Account Number: MA40 0040 0080 0000 1234 5678
+Statement Period: 01/10/2026 to 28/10/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 44 272 MAD
+
+TRANSACTIONS:
+23/03/2026  VIREMENT ENTRANT REF6934                                 35 673       185 680
+23/05/2026  PRLV FOURNISSEUR REF1239                   12 304                      67 256
+01/09/2026  COMMISSION VIREMENT                                      43 039       162 465
+08/07/2026  REMISE CHEQUE REF2800                      12 991                      23 409
+27/07/2026  REMISE CHEQUE REF5616                       3 012                      89 220
+02/10/2026  VIREMENT ENTRANT REF7508                   13 029                      18 024
+
+Closing Balance: 163 561 MAD",TRAIN_BANK_T5
+TRN-OTH-00028,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: CASABLANCA LOGISTICS (Prestataire) et SOCIÉTÉ ALAOUI IMPORT (Client)
+Date de signature: 09/03/2026
+Durée du contrat: 11 mois
+Objet: Services juridiques
+Montant mensuel: 1355 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-BAN-00062,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: CFG BANK
+Numéro de compte: MA40 0044 0088 0000 1234 5678
+Titulaire du compte: ÉTABLISSEMENTS FILALI
+Mois: 01/05/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/05/2026: 85 997 MAD
+Transactions du mois:
+18/02/2026  FRAIS BANCAIRES                            18 788                     127 712
+07/09/2026  FRAIS BANCAIRES                             1 626                     113 936
+08/10/2026  CHEQUE N°170373                                          34 626        87 560
+08/06/2026  COMMISSION VIREMENT                                                   104 992
+20/08/2026  VERSEMENT CLIENT REF8056                    1 240                      77 892
+06/11/2026  VIR SEPA FOURNISSEUR REF4989                4 374                      10 834
+07/10/2026  FRAIS BANCAIRES                                                       143 607
+04/03/2026  VERSEMENT CLIENT REF1005                    1 128                     121 126
+11/07/2026  DEPOT ESPECES                                            77 381        49 271
+Solde au 28/05/2026: 22 810 MAD",TRAIN_BANK_T3
+TRN-OTH-00067,OTHER,"BON DE LIVRAISON N° DOC-683-6206
+Fournisseur: DELTA SERVICES PRO
+Client: GROUPE BENKIRANE SA
+Date livraison: 17/06/2026
+Bon de commande référence: REF81907
+Articles livrés:
+Formation certifiante ISO — Quantité: 20
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-BAN-00013,BANK_STATEMENT,"BANQUE BANQUE CENTRALE DU MAROC | Cpte MA40 0026 0052 0000 1234 5678
+Titulaire: COMPAGNIE TAZI & ASSOCIÉS
+Période: 01/12/2025 - 28/12/2025
+Solde ouv.: 33 015 | Clôture: 190 928 MAD
+22/01/2026  FRAIS BANCAIRES                                                       130 255
+13/01/2026  REGLEMENT FACTURE REF4770                                28 880        42 180
+23/11/2026  DEPOT ESPECES                              14 074                     191 426
+04/06/2026  INTERETS CREDITEURS                         7 389                      69 791
+07/08/2026  REGLEMENT FACTURE REF5260                  13 224                      72 746",TRAIN_BANK_T4
+TRN-OTH-00064,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: VERTEX SOLUTIONS (Prestataire) et ÉTABLISSEMENTS FILALI (Client)
+Date de signature: 21/06/2026
+Durée du contrat: 24 mois
+Objet: Équipements de protection
+Montant mensuel: 4479 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-BAN-00007,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0005 0010 0000 1234 5678
+Titulaire du compte: COOPÉRATIVE AMAZIGH
+Mois: 01/03/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/03/2025: 71 008 MAD
+Transactions du mois:
+15/04/2026  PRLV FOURNISSEUR REF2045                   13 175                     174 944
+13/09/2026  REMISE CHEQUE REF3615                                    60 283        71 359
+11/05/2026  COMMISSION VIREMENT                        17 378                     107 154
+04/08/2026  VIREMENT RECU REF2794                                    77 160       164 715
+20/03/2026  CHEQUE N°548042                             2 538                     193 925
+28/12/2026  CHEQUE N°350872                            12 552                      22 953
+06/04/2026  DEPOT ESPECES                               6 469                      36 196
+17/12/2026  DEPOT ESPECES                               7 327                     139 333
+10/10/2026  VIREMENT RECU REF8942                       3 682                     175 506
+12/01/2026  VIR SEPA FOURNISSEUR REF1505                8 952                      49 240
+16/02/2026  CHEQUE N°319417                                                        89 975
+08/06/2026  DEPOT ESPECES                              12 948                      93 328
+Solde au 28/03/2025: 219 991 MAD",TRAIN_BANK_T3
+TRN-OTH-00073,OTHER,"BON DE LIVRAISON N° DOC-479-8373
+Fournisseur: ISTIQLAL INDUSTRIES
+Client: ÉTABLISSEMENTS FILALI
+Date livraison: 04/10/2026
+Bon de commande référence: REF63233
+Articles livrés:
+Équipements de protection — Quantité: 45
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-OTH-00018,OTHER,"DEVIS N° DOC-717-4737
+Établi par: ATLAS DISTRIBUTION
+Pour: GROUPE BENKIRANE SA
+Date: 21/06/2026 | Valable jusqu'au: 02/08/2026
+Désignation: Fournitures médicales
+Quantité estimée: 30
+Estimation HT: 27134 MAD | TVA 7%: 1899.38 MAD | TTC estimé: 29033.38 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00003,BANK_STATEMENT,"BANQUE ATTIJARIWAFA BANK | Cpte MA40 0024 0048 0000 1234 5678
+Titulaire: GROUPE ALAMI HOLDING
+Période: 01/10/2025 - 28/10/2025
+Solde ouv.: 220 455 | Clôture: 139 388 MAD
+16/01/2026  PRLV FOURNISSEUR REF3198                    6 686                      69 836
+20/06/2026  COTISATION ASSURANCE                        8 855                      22 417
+17/07/2026  CHEQUE N°201473                                          75 955        55 438
+16/09/2026  REGLEMENT FACTURE REF1330                                62 606       148 736
+14/04/2026  VIR SEPA FOURNISSEUR REF5206               15 385                      95 180
+16/09/2026  VERSEMENT CLIENT REF9773                   18 186                     154 860
+19/06/2026  VERSEMENT CLIENT REF2902                                  4 720       145 191
+15/09/2026  VERSEMENT CLIENT REF4069                                              106 401",TRAIN_BANK_T4
+TRN-INV-00033,INVOICE,"FACTURE N° ZEP-676-5817 — 19/08/2026
+ZEPHYR INFORMATIQUE → ENTREPRISE NADORI
+Prestation: Publicité et marketing
+HT 7724 | TVA 14% 1081.36 | TTC 8805.36 MAD
+Réf. REF55964 | Échéance 02/06/2026",TRAIN_INVOICE_T4
+TRN-BAN-00021,BANK_STATEMENT,"Relevé bancaire — SOCIÉTÉ GÉNÉRALE MAROC
+Compte MA40 0023 0046 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/08/2025 au 28/08/2025
+Solde initial: 288 350 MAD | Solde final: 269 116 MAD
+18/03/2026  FRAIS TENUE COMPTE                          9 177                      42 175
+23/08/2026  VIREMENT ENTRANT REF3397                    2 982                      43 211
+16/01/2026  INTERETS CREDITEURS                                      27 903        65 049
+19/02/2026  CHEQUE N°295949                                          45 680       169 965
+12/09/2026  VERSEMENT CLIENT REF8324                                 69 459        33 173
+14/02/2026  FRAIS BANCAIRES                                           2 462        12 166
+02/12/2026  FRAIS BANCAIRES                                                       106 001
+11/06/2026  COMMISSION VIREMENT                        12 688                      96 474
+04/07/2026  REGLEMENT FACTURE REF2972                   9 182                      26 090",TRAIN_BANK_T2
+TRN-OTH-00096,OTHER,"DEVIS N° DOC-177-8644
+Établi par: FLANDRE ELECTRONIQUE MA
+Pour: SOCIÉTÉ BENSOUDA COMMERCE
+Date: 01/12/2026 | Valable jusqu'au: 07/01/2026
+Désignation: Restauration d'entreprise
+Quantité estimée: 40
+Estimation HT: 35657 MAD | TVA 7%: 2495.99 MAD | TTC estimé: 38152.99 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00051,BANK_STATEMENT,"Relevé bancaire — CFG BANK
+Compte MA40 0002 0004 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/09/2025 au 28/09/2025
+Solde initial: 114 120 MAD | Solde final: 10 889 MAD
+13/05/2026  VIREMENT ENTRANT REF8988                    2 441                      60 741
+23/12/2026  VIR SEPA FOURNISSEUR REF1405               19 300                      55 927
+24/03/2026  VIREMENT RECU REF8022                       2 287                      62 153
+15/02/2026  DEPOT ESPECES                                            53 876       192 485",TRAIN_BANK_T2
+TRN-INV-00099,INVOICE,"SOCIÉTÉ MAGHREB CONSULTING GROUP
+Registered Company No: RC-878523-CASABLANCA
+Address: 59 Rue Mohammed V, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: MAG-507-7682
+Invoice Date: 19/06/2026
+Payment Due: 21/08/2026
+
+Billed To:
+SOCIÉTÉ LALAMI FRÈRES
+
+Services Rendered / Prestations:
+Équipements de protection
+Quantity: 1 units at 3143 MAD per unit
+
+SUBTOTAL (HT): 7094 MAD
+VAT (10%): 709.4 MAD
+TOTAL PAYABLE (TTC): 7803.4 MAD
+
+Payment Method: Espèces
+Payment Reference: REF97467",TRAIN_INVOICE_T5
+TRN-OTH-00066,OTHER,"DEVIS N° DOC-961-4675
+Établi par: SAHARA IMPORT EXPORT
+Pour: SOCIÉTÉ ALAOUI IMPORT
+Date: 10/07/2026 | Valable jusqu'au: 19/11/2026
+Désignation: Services de traduction
+Quantité estimée: 21
+Estimation HT: 33143 MAD | TVA 10%: 3314.3 MAD | TTC estimé: 36457.3 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00038,BANK_STATEMENT,"BANQUE SOCIÉTÉ GÉNÉRALE MAROC | Cpte MA40 0041 0082 0000 1234 5678
+Titulaire: SOCIÉTÉ ALAOUI IMPORT
+Période: 01/10/2026 - 28/10/2026
+Solde ouv.: 204 708 | Clôture: 195 475 MAD
+21/08/2026  CHEQUE N°998163                            16 780                      51 434
+28/12/2026  VIR SEPA FOURNISSEUR REF1914                9 978                     150 643
+17/09/2026  INTERETS CREDITEURS                                      50 323        98 531
+12/10/2026  REMISE CHEQUE REF5650                                    77 546        81 508
+15/11/2026  DEPOT ESPECES                              11 521                      91 599
+06/12/2026  VIR SEPA FOURNISSEUR REF3802                             49 788        12 996
+12/01/2026  REGLEMENT FACTURE REF4554                   2 602                      15 893",TRAIN_BANK_T4
+TRN-BAN-00039,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: GROUPE ALAMI HOLDING
+Account Number: MA40 0023 0046 0000 1234 5678
+Statement Period: 01/09/2024 to 28/09/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 25 044 MAD
+
+TRANSACTIONS:
+08/02/2026  VIREMENT RECU REF9512                                     7 229        81 268
+21/02/2026  FRAIS TENUE COMPTE                         18 955                     154 521
+20/01/2026  CHEQUE N°944798                             1 084                     198 843
+19/11/2026  REMISE CHEQUE REF7457                       1 191                      60 126
+23/11/2026  FRAIS BANCAIRES                             4 833                      37 027
+10/08/2026  VIREMENT ENTRANT REF7234                                  2 525       118 496
+25/03/2026  COMMISSION VIREMENT                         2 422                     155 368
+05/12/2026  VIREMENT RECU REF9662                                    18 471       158 765
+08/07/2026  DEPOT ESPECES                                            49 280        27 058
+
+Closing Balance: 54 389 MAD",TRAIN_BANK_T5
+TRN-OTH-00039,OTHER,"NOTE INTERNE
+De: Direction Finance
+À: Service Comptabilité
+Objet: Validation paiement fournisseur SAHARA IMPORT EXPORT
+Date: 24/12/2026
+Référence dossier: REF82717
+Montant à approuver: 6688 MAD HT
+Remarques: Vérification préalable requise
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-OTH-00000,OTHER,"DEVIS N° DOC-145-7597
+Établi par: ORIENT EXPRESS COMMERCE
+Pour: GROUPE ALAMI HOLDING
+Date: 05/10/2026 | Valable jusqu'au: 10/02/2026
+Désignation: Audit qualité
+Quantité estimée: 3
+Estimation HT: 21261 MAD | TVA 10%: 2126.1 MAD | TTC estimé: 23387.1 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-INV-00097,INVOICE,"== FACTURE ==
+Numéro facture: IST-218-9986
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 180 Rue Anfa, Casablanca
+RC: RC-616520-CASABLANCA
+Client: GROUPE ALAMI HOLDING
+Date émission: 11/03/2026 | Date échéance: 28/07/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Impression et éditio     6     3204    32803
+-----------------------------------------
+Total HT: 32803 MAD
+TVA 20%: 6560.6 MAD
+TOTAL TTC: 39363.6 MAD
+Mode règlement: Chèque",TRAIN_INVOICE_T3
+TRN-INV-00028,INVOICE,"FACTURE N° ATL-517-3755 — 21/09/2026
+ATLAS DISTRIBUTION → SOCIÉTÉ ALAOUI IMPORT
+Prestation: Fournitures médicales
+HT 21728 | TVA 20% 4345.6 | TTC 26073.6 MAD
+Réf. REF71335 | Échéance 14/09/2026",TRAIN_INVOICE_T4
+TRN-BAN-00074,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: BMCE BANK OF AFRICA
+Account Holder: COOPÉRATIVE AMAZIGH
+Account Number: MA40 0006 0012 0000 1234 5678
+Statement Period: 01/12/2026 to 28/12/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 102 493 MAD
+
+TRANSACTIONS:
+06/01/2026  COMMISSION VIREMENT                         8 652                     193 916
+12/02/2026  CHEQUE N°561977                            19 593                      51 640
+09/10/2026  COTISATION ASSURANCE                                     49 783       164 665
+17/02/2026  VIR SEPA FOURNISSEUR REF3993                3 140                      82 682
+07/04/2026  VIREMENT ENTRANT REF3370                   15 834                     132 365
+
+Closing Balance: 53 919 MAD",TRAIN_BANK_T5
+TRN-BAN-00004,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CFG BANK
+Account Holder: SOCIÉTÉ ALAOUI IMPORT
+Account Number: MA40 0049 0098 0000 1234 5678
+Statement Period: 01/02/2026 to 28/02/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 287 326 MAD
+
+TRANSACTIONS:
+05/03/2026  FRAIS TENUE COMPTE                         19 627                     119 910
+04/10/2026  VIREMENT ENTRANT REF7737                   14 412                     142 058
+27/02/2026  VERSEMENT CLIENT REF4534                   14 546                     192 908
+11/11/2026  FRAIS TENUE COMPTE                          5 422                      23 524
+16/03/2026  REGLEMENT FACTURE REF4153                   9 649                      94 007
+21/09/2026  PRLV FOURNISSEUR REF7458                    9 115                      45 201
+11/02/2026  CHEQUE N°670779                                          58 544        81 908
+17/09/2026  CHEQUE N°654416                                          69 636        91 542
+
+Closing Balance: 218 678 MAD",TRAIN_BANK_T5
+TRN-OTH-00050,OTHER,"BON DE COMMANDE N° DOC-509-7335
+Acheteur: COOPÉRATIVE AMAZIGH
+Fournisseur: DELTA SERVICES PRO
+Date commande: 15/09/2026
+Désignation: Impression et édition
+Quantité commandée: 11
+Prix unitaire indicatif: 1787 MAD
+Montant estimé: 31395 MAD HT
+Délai de livraison souhaité: 30 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00028,BANK_STATEMENT,"BANQUE BANQUE POPULAIRE RÉGION CENTRE | Cpte MA40 0032 0064 0000 1234 5678
+Titulaire: SOCIÉTÉ BENSOUDA COMMERCE
+Période: 01/10/2024 - 28/10/2024
+Solde ouv.: 137 211 | Clôture: 58 185 MAD
+18/11/2026  VIREMENT RECU REF2218                       7 990                     149 997
+21/04/2026  FRAIS BANCAIRES                             7 300                      27 572
+10/04/2026  PRLV FOURNISSEUR REF7070                   14 993                      25 277
+02/02/2026  VERSEMENT CLIENT REF6837                   17 533                      48 683
+04/01/2026  FRAIS BANCAIRES                                                       166 149
+12/07/2026  COMMISSION VIREMENT                        12 965                      94 611",TRAIN_BANK_T4
+TRN-BAN-00034,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: ENTREPRISE NADORI
+Account Number: MA40 0015 0030 0000 1234 5678
+Statement Period: 01/07/2026 to 28/07/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 124 765 MAD
+
+TRANSACTIONS:
+06/04/2026  VERSEMENT CLIENT REF6958                   18 514                     136 337
+18/03/2026  FRAIS BANCAIRES                            15 921                     165 994
+01/03/2026  FRAIS BANCAIRES                            14 155                     188 004
+01/02/2026  CHEQUE N°722171                                          41 592       155 870
+17/09/2026  REMISE CHEQUE REF6180                                     3 034       161 729
+23/04/2026  VERSEMENT CLIENT REF3781                   13 211                     175 913
+
+Closing Balance: 156 685 MAD",TRAIN_BANK_T5
+TRN-OTH-00092,OTHER,"BON DE COMMANDE N° DOC-523-5838
+Acheteur: ÉTABLISSEMENTS FILALI
+Fournisseur: OLYMPUS EQUIPEMENTS
+Date commande: 24/10/2026
+Désignation: Audit qualité
+Quantité commandée: 35
+Prix unitaire indicatif: 558 MAD
+Montant estimé: 22917 MAD HT
+Délai de livraison souhaité: 30 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00090,BANK_STATEMENT,"RELEVÉ DE COMPTE
+Banque: BANQUE CENTRALE DU MAROC
+Titulaire: GROUPE BENKIRANE SA
+Compte: MA40 0025 0050 0000 1234 5678
+Période: 01/01/2024 au 28/01/2024
+Devise: MAD
+Solde d'ouverture: 225 166 MAD
+-----------------------------------------
+03/01/2026  VERSEMENT CLIENT REF9721                   10 433                     116 265
+26/10/2026  FRAIS TENUE COMPTE                         15 835                     194 600
+20/01/2026  DEPOT ESPECES                               8 381                      60 180
+18/02/2026  VIREMENT ENTRANT REF9248                   11 020                     118 696
+08/03/2026  VIREMENT ENTRANT REF7974                                 11 953       113 100
+-----------------------------------------
+Solde de clôture: 186 428 MAD",TRAIN_BANK_T1
+TRN-OTH-00086,OTHER,"BON DE COMMANDE N° DOC-190-9897
+Acheteur: ÉTABLISSEMENTS FILALI
+Fournisseur: ORIENT EXPRESS COMMERCE
+Date commande: 17/07/2026
+Désignation: Nettoyage industriel
+Quantité commandée: 37
+Prix unitaire indicatif: 732 MAD
+Montant estimé: 31295 MAD HT
+Délai de livraison souhaité: 7 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-OTH-00069,OTHER,"NOTE INTERNE
+De: Direction Commercial
+À: Service Comptabilité
+Objet: Validation paiement fournisseur MAROC TECH SOLUTIONS
+Date: 16/06/2026
+Référence dossier: REF37138
+Montant à approuver: 22957 MAD HT
+Remarques: Vérification préalable requise
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-INV-00074,INVOICE,"SOCIÉTÉ DELTA SERVICES PRO
+Registered Company No: RC-865804-CASABLANCA
+Address: 178 Rue Mohammed V, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: DEL-808-5324
+Invoice Date: 05/04/2026
+Payment Due: 25/11/2026
+
+Billed To:
+COMPAGNIE TAZI & ASSOCIÉS
+
+Services Rendered / Prestations:
+Services de traduction
+Quantity: 9 units at 2803 MAD per unit
+
+SUBTOTAL (HT): 25332 MAD
+VAT (14%): 3546.48 MAD
+TOTAL PAYABLE (TTC): 28878.48 MAD
+
+Payment Method: Chèque
+Payment Reference: REF47249",TRAIN_INVOICE_T5
+TRN-INV-00007,INVOICE,"== FACTURE ==
+Numéro facture: OLY-468-9977
+Fournisseur: OLYMPUS EQUIPEMENTS
+Adresse: 70 Rue Anfa, Casablanca
+RC: RC-243720-CASABLANCA
+Client: COOPÉRATIVE AMAZIGH
+Date émission: 08/10/2026 | Date échéance: 27/10/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Expertise technique     20     2215    17440
+-----------------------------------------
+Total HT: 17440 MAD
+TVA 20%: 3488.0 MAD
+TOTAL TTC: 20928.0 MAD
+Mode règlement: Chèque",TRAIN_INVOICE_T3
+TRN-INV-00092,INVOICE,"== FACTURE ==
+Numéro facture: IST-885-1222
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 186 Rue Zerktouni, Casablanca
+RC: RC-772112-CASABLANCA
+Client: GROUPE BENKIRANE SA
+Date émission: 04/12/2026 | Date échéance: 22/08/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Services juridiques      1     4199    27610
+-----------------------------------------
+Total HT: 27610 MAD
+TVA 20%: 5522.0 MAD
+TOTAL TTC: 33132.0 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-OTH-00035,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: VERTEX SOLUTIONS
+Pour: SOCIÉTÉ LALAMI FRÈRES
+Article / Service: Restauration d'entreprise
+Quantité contrôlée: 32
+Date de contrôle: 24/11/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-OTH-00057,OTHER,"NOTE INTERNE
+De: Direction Finance
+À: Service Comptabilité
+Objet: Validation paiement fournisseur NEPTUNE FOURNITURES
+Date: 27/01/2026
+Référence dossier: REF66038
+Montant à approuver: 34788 MAD HT
+Remarques: À traiter en urgence
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-OTH-00089,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: CASABLANCA LOGISTICS
+Pour: COMPAGNIE TAZI & ASSOCIÉS
+Article / Service: Restauration d'entreprise
+Quantité contrôlée: 37
+Date de contrôle: 25/09/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-BAN-00042,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: CRÉDIT DU MAROC
+Numéro de compte: MA40 0043 0086 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ BENSOUDA COMMERCE
+Mois: 01/02/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/02/2026: 161 370 MAD
+Transactions du mois:
+12/11/2026  COTISATION ASSURANCE                                                  102 590
+05/04/2026  VIREMENT RECU REF4651                                    62 638        74 834
+28/02/2026  CHEQUE N°379349                            15 302                     133 190
+19/09/2026  INTERETS CREDITEURS                                      20 013       176 235
+02/12/2026  COTISATION ASSURANCE                                     66 226       175 504
+19/06/2026  CHEQUE N°969252                               658                      99 346
+12/05/2026  CHEQUE N°891909                                                        60 806
+11/09/2026  INTERETS CREDITEURS                        16 739                     151 205
+28/09/2026  COTISATION ASSURANCE                        5 165                      21 748
+Solde au 28/02/2026: 80 674 MAD",TRAIN_BANK_T3
+TRN-BAN-00011,BANK_STATEMENT,"Relevé bancaire — BANQUE CENTRALE DU MAROC
+Compte MA40 0023 0046 0000 1234 5678 — COMPAGNIE TAZI & ASSOCIÉS
+Du 01/03/2025 au 28/03/2025
+Solde initial: 91 106 MAD | Solde final: 188 031 MAD
+27/10/2026  VERSEMENT CLIENT REF7134                    4 756                      35 758
+17/02/2026  REGLEMENT FACTURE REF7067                                              39 819
+09/01/2026  COTISATION ASSURANCE                                                  118 578
+22/03/2026  DEPOT ESPECES                               5 931                     174 198
+09/06/2026  VIR SEPA FOURNISSEUR REF5409               14 761                      73 250
+09/12/2026  DEPOT ESPECES                              14 468                     129 957
+23/12/2026  FRAIS BANCAIRES                            12 502                      10 130",TRAIN_BANK_T2
+TRN-INV-00051,INVOICE,"Facture fournisseur IST-213-2452 du 13/12/2026
+Émetteur: ISTIQLAL INDUSTRIES | Destinataire: COOPÉRATIVE AMAZIGH
+Audit qualité x8 à 2343 MAD
+Sous-total HT: 19321 MAD — TVA 10%: 1932.1 MAD — NET TTC: 21253.1 MAD
+Paiement: Espèces | Réf: REF48815 | Échéance: 07/10/2026
+RC Fournisseur: RC-337401-CASABLANCA",TRAIN_INVOICE_T2
+TRN-BAN-00019,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: ATTIJARIWAFA BANK
+Account Holder: ENTREPRISE NADORI
+Account Number: MA40 0017 0034 0000 1234 5678
+Statement Period: 01/04/2026 to 28/04/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 210 774 MAD
+
+TRANSACTIONS:
+05/05/2026  VIREMENT RECU REF6637                                                 167 267
+13/05/2026  DEPOT ESPECES                               6 460                     193 449
+22/10/2026  VIREMENT ENTRANT REF7593                                 37 822        84 525
+24/12/2026  REGLEMENT FACTURE REF8887                                22 510        71 182
+24/09/2026  COMMISSION VIREMENT                        16 531                      21 409
+25/08/2026  REGLEMENT FACTURE REF3388                   3 862                     150 033
+22/03/2026  FRAIS TENUE COMPTE                          5 269                     192 517
+
+Closing Balance: 49 229 MAD",TRAIN_BANK_T5
+TRN-INV-00017,INVOICE,"== FACTURE ==
+Numéro facture: OLY-424-6411
+Fournisseur: OLYMPUS EQUIPEMENTS
+Adresse: 181 Rue Hassan II, Casablanca
+RC: RC-145223-CASABLANCA
+Client: ÉTABLISSEMENTS FILALI
+Date émission: 27/04/2026 | Date échéance: 23/03/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Formation certifiant    19     1426     9585
+-----------------------------------------
+Total HT: 9585 MAD
+TVA 14%: 1341.9 MAD
+TOTAL TTC: 10926.9 MAD
+Mode règlement: Chèque",TRAIN_INVOICE_T3
+TRN-OTH-00024,OTHER,"DEVIS N° DOC-758-2760
+Établi par: GAMMA TECH INDUSTRIES
+Pour: COOPÉRATIVE AMAZIGH
+Date: 01/09/2026 | Valable jusqu'au: 13/07/2026
+Désignation: Développement informatique
+Quantité estimée: 16
+Estimation HT: 32533 MAD | TVA 10%: 3253.3 MAD | TTC estimé: 35786.3 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-BAN-00067,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0004 0008 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ ALAOUI IMPORT
+Mois: 01/09/2026
+Devise: Dirham Marocain (MAD)
+Solde au 01/09/2026: 290 906 MAD
+Transactions du mois:
+06/05/2026  VIREMENT ENTRANT REF8061                    7 696                     128 832
+07/02/2026  DEPOT ESPECES                              16 387                      88 877
+12/07/2026  DEPOT ESPECES                                            46 933        35 401
+08/03/2026  FRAIS BANCAIRES                             9 244                      88 876
+26/08/2026  INTERETS CREDITEURS                        14 382                      52 645
+23/04/2026  COTISATION ASSURANCE                       14 524                      83 033
+21/08/2026  REMISE CHEQUE REF5978                       9 208                     101 498
+05/02/2026  VERSEMENT CLIENT REF6488                   15 854                     197 967
+16/08/2026  COMMISSION VIREMENT                                      32 487       159 477
+03/11/2026  VIREMENT RECU REF7897                                    53 821       174 147
+Solde au 28/09/2026: 222 194 MAD",TRAIN_BANK_T3
+TRN-INV-00008,INVOICE,"FACTURE N° OLY-641-7283 — 21/04/2026
+OLYMPUS EQUIPEMENTS → SOCIÉTÉ BENSOUDA COMMERCE
+Prestation: Maintenance préventive équipements
+HT 27946 | TVA 20% 5589.2 | TTC 33535.2 MAD
+Réf. REF15911 | Échéance 01/09/2026",TRAIN_INVOICE_T4
+TRN-OTH-00049,OTHER,"BON DE LIVRAISON N° DOC-723-9067
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Client: ENTREPRISE NADORI
+Date livraison: 01/09/2026
+Bon de commande référence: REF34748
+Articles livrés:
+Maintenance préventive équipements — Quantité: 48
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-OTH-00034,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: GAMMA TECH INDUSTRIES (Prestataire) et ENTREPRISE NADORI (Client)
+Date de signature: 22/06/2026
+Durée du contrat: 18 mois
+Objet: Publicité et marketing
+Montant mensuel: 1732 MAD HT par mois
+Conditions générales: Paiement à 45 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00050,INVOICE,"FACTURE
+N° ORI-341-4200
+Date : 26/11/2026
+Fournisseur : ORIENT EXPRESS COMMERCE
+Client : SOCIÉTÉ ALAOUI IMPORT
+Description : Gardiennage et sécurité
+Quantité : 4 | Prix unitaire HT : 1076 MAD
+Total HT : 4713 MAD
+TVA 14% : 659.82 MAD
+TOTAL TTC : 5372.82 MAD
+Mode de règlement : Virement bancaire
+Référence : REF25908
+Échéance : 03/10/2026",TRAIN_INVOICE_T1
+TRN-INV-00022,INVOICE,"== FACTURE ==
+Numéro facture: IST-952-4885
+Fournisseur: ISTIQLAL INDUSTRIES
+Adresse: 88 Rue Mohammed V, Casablanca
+RC: RC-821799-CASABLANCA
+Client: SOCIÉTÉ LALAMI FRÈRES
+Date émission: 23/09/2026 | Date échéance: 02/04/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Conseil en gestion      14      471    35842
+-----------------------------------------
+Total HT: 35842 MAD
+TVA 10%: 3584.2 MAD
+TOTAL TTC: 39426.2 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-BAN-00086,BANK_STATEMENT,"Relevé bancaire — CFG BANK
+Compte MA40 0029 0058 0000 1234 5678 — SOCIÉTÉ ALAOUI IMPORT
+Du 01/10/2025 au 28/10/2025
+Solde initial: 56 251 MAD | Solde final: 145 674 MAD
+02/04/2026  INTERETS CREDITEURS                         6 891                     168 187
+16/09/2026  VIREMENT ENTRANT REF4039                   10 162                     111 153
+03/05/2026  FRAIS BANCAIRES                            10 562                      26 773
+04/03/2026  DEPOT ESPECES                                                          70 816
+14/12/2026  DEPOT ESPECES                              19 965                     138 727
+01/03/2026  VIREMENT ENTRANT REF8080                    8 569                      96 490
+17/01/2026  VIREMENT RECU REF3008                      17 319                     190 708
+09/09/2026  VIREMENT RECU REF2549                      17 499                      11 000
+20/07/2026  FRAIS BANCAIRES                                          52 373       153 698",TRAIN_BANK_T2
+TRN-OTH-00098,OTHER,"BON DE COMMANDE N° DOC-987-1689
+Acheteur: GROUPE ALAMI HOLDING
+Fournisseur: MAROC TECH SOLUTIONS
+Date commande: 24/03/2026
+Désignation: Expertise technique
+Quantité commandée: 4
+Prix unitaire indicatif: 4873 MAD
+Montant estimé: 18732 MAD HT
+Délai de livraison souhaité: 14 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-BAN-00054,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: CIH BANK
+Account Holder: SOCIÉTÉ BENSOUDA COMMERCE
+Account Number: MA40 0016 0032 0000 1234 5678
+Statement Period: 01/09/2025 to 28/09/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 252 641 MAD
+
+TRANSACTIONS:
+04/03/2026  FRAIS BANCAIRES                               465                      45 122
+26/08/2026  REMISE CHEQUE REF6528                       2 092                     145 869
+25/02/2026  CHEQUE N°886229                            12 192                     129 234
+03/02/2026  VIR SEPA FOURNISSEUR REF8982                                          149 748
+01/12/2026  VIR SEPA FOURNISSEUR REF3819               17 307                      96 696
+22/05/2026  VIREMENT ENTRANT REF3287                   10 813                      10 034
+28/12/2026  REGLEMENT FACTURE REF6777                  19 749                     143 741
+27/06/2026  INTERETS CREDITEURS                                      49 587        18 911
+14/08/2026  VIREMENT ENTRANT REF9112                                               21 194
+03/08/2026  FRAIS TENUE COMPTE                          6 476                     123 014
+
+Closing Balance: 84 973 MAD",TRAIN_BANK_T5
+TRN-INV-00036,INVOICE,"Facture fournisseur GAM-470-3785 du 08/10/2026
+Émetteur: GAMMA TECH INDUSTRIES | Destinataire: COMPAGNIE TAZI & ASSOCIÉS
+Expertise technique x5 à 614 MAD
+Sous-total HT: 19608 MAD — TVA 7%: 1372.56 MAD — NET TTC: 20980.56 MAD
+Paiement: Virement bancaire | Réf: REF84263 | Échéance: 22/02/2026
+RC Fournisseur: RC-785367-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00085,OTHER,"BON DE LIVRAISON N° DOC-795-5208
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Client: COMPAGNIE TAZI & ASSOCIÉS
+Date livraison: 08/01/2026
+Bon de commande référence: REF98651
+Articles livrés:
+Fournitures médicales — Quantité: 36
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-INV-00020,INVOICE,"FACTURE
+N° ORI-513-9758
+Date : 26/12/2026
+Fournisseur : ORIENT EXPRESS COMMERCE
+Client : COMPAGNIE TAZI & ASSOCIÉS
+Description : Gardiennage et sécurité
+Quantité : 19 | Prix unitaire HT : 364 MAD
+Total HT : 9225 MAD
+TVA 10% : 922.5 MAD
+TOTAL TTC : 10147.5 MAD
+Mode de règlement : Espèces
+Référence : REF35404
+Échéance : 01/04/2026",TRAIN_INVOICE_T1
+TRN-BAN-00026,BANK_STATEMENT,"Relevé bancaire — CFG BANK
+Compte MA40 0027 0054 0000 1234 5678 — ÉTABLISSEMENTS FILALI
+Du 01/04/2024 au 28/04/2024
+Solde initial: 138 971 MAD | Solde final: 48 129 MAD
+08/07/2026  INTERETS CREDITEURS                         6 442                      72 400
+28/02/2026  VIREMENT RECU REF6760                                    75 138       129 391
+12/07/2026  VIREMENT RECU REF9953                      18 944                     149 609
+16/10/2026  REMISE CHEQUE REF2894                                    65 783        78 129
+27/10/2026  INTERETS CREDITEURS                        16 385                      46 987
+26/10/2026  FRAIS TENUE COMPTE                                       73 603       134 401
+13/07/2026  REGLEMENT FACTURE REF9616                                             107 259
+27/08/2026  CHEQUE N°361173                                          34 142       127 171
+23/03/2026  INTERETS CREDITEURS                         5 362                     138 812
+23/02/2026  REMISE CHEQUE REF8439                       9 980                     196 598",TRAIN_BANK_T2
+TRN-INV-00063,INVOICE,"FACTURE N° DEL-129-4157 — 25/07/2026
+DELTA SERVICES PRO → SOCIÉTÉ LALAMI FRÈRES
+Prestation: Équipements de protection
+HT 30958 | TVA 14% 4334.12 | TTC 35292.12 MAD
+Réf. REF23364 | Échéance 16/04/2026",TRAIN_INVOICE_T4
+TRN-INV-00027,INVOICE,"== FACTURE ==
+Numéro facture: FLA-375-1343
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Adresse: 198 Rue Anfa, Casablanca
+RC: RC-166007-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 27/04/2026 | Date échéance: 21/11/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Fournitures de burea     3     1270    12018
+-----------------------------------------
+Total HT: 12018 MAD
+TVA 20%: 2403.6 MAD
+TOTAL TTC: 14421.6 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-OTH-00046,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: BETA COMMERCE SARL (Prestataire) et COMPAGNIE TAZI & ASSOCIÉS (Client)
+Date de signature: 26/04/2026
+Durée du contrat: 23 mois
+Objet: Expertise technique
+Montant mensuel: 1954 MAD HT par mois
+Conditions générales: Paiement à 60 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-INV-00067,INVOICE,"== FACTURE ==
+Numéro facture: CAS-689-7715
+Fournisseur: CASABLANCA LOGISTICS
+Adresse: 20 Rue Zerktouni, Casablanca
+RC: RC-268421-CASABLANCA
+Client: SOCIÉTÉ LALAMI FRÈRES
+Date émission: 07/01/2026 | Date échéance: 25/03/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Réparation matériel     12     1465     3601
+-----------------------------------------
+Total HT: 3601 MAD
+TVA 20%: 720.2 MAD
+TOTAL TTC: 4321.2 MAD
+Mode règlement: Chèque",TRAIN_INVOICE_T3
+TRN-OTH-00031,OTHER,"BON DE LIVRAISON N° DOC-347-6212
+Fournisseur: GAMMA TECH INDUSTRIES
+Client: ÉTABLISSEMENTS FILALI
+Date livraison: 28/09/2026
+Bon de commande référence: REF79327
+Articles livrés:
+Travaux de peinture — Quantité: 13
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-OTH-00060,OTHER,"DEVIS N° DOC-569-9626
+Établi par: ALPEX INTERNATIONAL
+Pour: SOCIÉTÉ LALAMI FRÈRES
+Date: 03/08/2026 | Valable jusqu'au: 01/08/2026
+Désignation: Audit qualité
+Quantité estimée: 7
+Estimation HT: 19435 MAD | TVA 20%: 3887.0 MAD | TTC estimé: 23322.0 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-INV-00041,INVOICE,"Facture fournisseur OLY-341-9203 du 15/02/2026
+Émetteur: OLYMPUS EQUIPEMENTS | Destinataire: GROUPE BENKIRANE SA
+Expertise technique x16 à 4395 MAD
+Sous-total HT: 21667 MAD — TVA 14%: 3033.38 MAD — NET TTC: 24700.38 MAD
+Paiement: Espèces | Réf: REF30716 | Échéance: 17/10/2026
+RC Fournisseur: RC-334628-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00029,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: CASABLANCA LOGISTICS
+Pour: SOCIÉTÉ LALAMI FRÈRES
+Article / Service: Services de traduction
+Quantité contrôlée: 18
+Date de contrôle: 01/11/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-INV-00076,INVOICE,"Facture fournisseur CAS-924-3041 du 15/09/2026
+Émetteur: CASABLANCA LOGISTICS | Destinataire: COMPAGNIE TAZI & ASSOCIÉS
+Abonnement logiciel ERP x17 à 1585 MAD
+Sous-total HT: 1278 MAD — TVA 14%: 178.92 MAD — NET TTC: 1456.92 MAD
+Paiement: Chèque | Réf: REF83631 | Échéance: 26/04/2026
+RC Fournisseur: RC-911384-CASABLANCA",TRAIN_INVOICE_T2
+TRN-BAN-00008,BANK_STATEMENT,"BANQUE ATTIJARIWAFA BANK | Cpte MA40 0022 0044 0000 1234 5678
+Titulaire: COOPÉRATIVE AMAZIGH
+Période: 01/12/2025 - 28/12/2025
+Solde ouv.: 101 699 | Clôture: 234 345 MAD
+25/05/2026  REGLEMENT FACTURE REF9828                                15 222       174 486
+09/06/2026  PRLV FOURNISSEUR REF3434                                 61 158        35 296
+28/11/2026  VERSEMENT CLIENT REF7122                                               74 677
+15/04/2026  REMISE CHEQUE REF2864                       3 513                     138 836
+12/11/2026  VIR SEPA FOURNISSEUR REF6741               12 957                     138 087
+12/07/2026  COTISATION ASSURANCE                        9 360                      55 573",TRAIN_BANK_T4
+TRN-BAN-00048,BANK_STATEMENT,"BANQUE ATTIJARIWAFA BANK | Cpte MA40 0049 0098 0000 1234 5678
+Titulaire: ENTREPRISE NADORI
+Période: 01/05/2026 - 28/05/2026
+Solde ouv.: 32 508 | Clôture: 260 618 MAD
+05/03/2026  REMISE CHEQUE REF7174                                    41 553        25 615
+02/12/2026  VIREMENT RECU REF7868                                    41 254       179 277
+02/11/2026  INTERETS CREDITEURS                         6 804                     179 494
+12/01/2026  VIREMENT RECU REF8521                       8 028                      86 648
+14/04/2026  PRLV FOURNISSEUR REF1319                    3 757                     111 160
+10/09/2026  FRAIS TENUE COMPTE                                       24 243        30 698
+14/11/2026  VIREMENT ENTRANT REF9947                                               19 248
+20/12/2026  VERSEMENT CLIENT REF2736                    9 689                      40 722
+03/05/2026  VIREMENT ENTRANT REF5533                   12 730                     195 483
+09/10/2026  REGLEMENT FACTURE REF5526                                17 049       159 680
+21/06/2026  VERSEMENT CLIENT REF8240                    8 492                      69 996",TRAIN_BANK_T4
+TRN-BAN-00047,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: CFG BANK
+Numéro de compte: MA40 0041 0082 0000 1234 5678
+Titulaire du compte: COMPAGNIE TAZI & ASSOCIÉS
+Mois: 01/11/2024
+Devise: Dirham Marocain (MAD)
+Solde au 01/11/2024: 130 943 MAD
+Transactions du mois:
+26/03/2026  COMMISSION VIREMENT                                                    85 577
+15/07/2026  REMISE CHEQUE REF2547                      12 453                     110 915
+16/12/2026  FRAIS TENUE COMPTE                                       27 055       159 588
+01/12/2026  INTERETS CREDITEURS                         5 063                      54 525
+11/01/2026  VIREMENT ENTRANT REF2256                    7 153                      15 749
+28/02/2026  COTISATION ASSURANCE                                                  199 124
+12/04/2026  COMMISSION VIREMENT                                                   104 454
+Solde au 28/11/2024: 184 856 MAD",TRAIN_BANK_T3
+TRN-OTH-00027,OTHER,"NOTE INTERNE
+De: Direction Direction Générale
+À: Service Comptabilité
+Objet: Validation paiement fournisseur BETA COMMERCE SARL
+Date: 27/04/2026
+Référence dossier: REF97803
+Montant à approuver: 27899 MAD HT
+Remarques: Vérification préalable requise
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-INV-00037,INVOICE,"== FACTURE ==
+Numéro facture: MAG-278-5171
+Fournisseur: MAGHREB CONSULTING GROUP
+Adresse: 104 Rue Zerktouni, Casablanca
+RC: RC-723498-CASABLANCA
+Client: SOCIÉTÉ ALAOUI IMPORT
+Date émission: 21/04/2026 | Date échéance: 09/06/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Travaux de peinture      9      839    31317
+-----------------------------------------
+Total HT: 31317 MAD
+TVA 14%: 4384.38 MAD
+TOTAL TTC: 35701.38 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-INV-00018,INVOICE,"FACTURE N° MAR-301-7886 — 12/04/2026
+MAROC TECH SOLUTIONS → COOPÉRATIVE AMAZIGH
+Prestation: Impression et édition
+HT 31496 | TVA 20% 6299.2 | TTC 37795.2 MAD
+Réf. REF56927 | Échéance 08/04/2026",TRAIN_INVOICE_T4
+TRN-INV-00078,INVOICE,"FACTURE N° VER-546-4420 — 20/10/2026
+VERTEX SOLUTIONS → ENTREPRISE NADORI
+Prestation: Audit qualité
+HT 23613 | TVA 20% 4722.6 | TTC 28335.6 MAD
+Réf. REF51985 | Échéance 16/07/2026",TRAIN_INVOICE_T4
+TRN-INV-00052,INVOICE,"== FACTURE ==
+Numéro facture: DEL-811-2482
+Fournisseur: DELTA SERVICES PRO
+Adresse: 51 Rue Anfa, Casablanca
+RC: RC-835440-CASABLANCA
+Client: SOCIÉTÉ BENSOUDA COMMERCE
+Date émission: 06/04/2026 | Date échéance: 12/09/2026
+-----------------------------------------
+Désignation         Qté    PU HT    Total HT
+Conseil en gestion      19     1354    36914
+-----------------------------------------
+Total HT: 36914 MAD
+TVA 14%: 5167.96 MAD
+TOTAL TTC: 42081.96 MAD
+Mode règlement: Virement bancaire",TRAIN_INVOICE_T3
+TRN-OTH-00045,OTHER,"NOTE INTERNE
+De: Direction Logistique
+À: Service Comptabilité
+Objet: Validation paiement fournisseur CASABLANCA LOGISTICS
+Date: 26/07/2026
+Référence dossier: REF37645
+Montant à approuver: 26198 MAD HT
+Remarques: Vérification préalable requise
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-BAN-00052,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0012 0024 0000 1234 5678
+Titulaire du compte: COOPÉRATIVE AMAZIGH
+Mois: 01/11/2025
+Devise: Dirham Marocain (MAD)
+Solde au 01/11/2025: 205 594 MAD
+Transactions du mois:
+12/08/2026  FRAIS BANCAIRES                                          42 469        18 223
+23/11/2026  COMMISSION VIREMENT                                                   199 627
+20/10/2026  FRAIS TENUE COMPTE                         15 368                      92 793
+20/07/2026  CHEQUE N°708038                            14 941                      14 543
+22/06/2026  CHEQUE N°354612                                          28 138        70 709
+26/04/2026  CHEQUE N°459301                                                       124 795
+23/07/2026  DEPOT ESPECES                              10 103                      52 812
+Solde au 28/11/2025: 61 403 MAD",TRAIN_BANK_T3
+TRN-OTH-00013,OTHER,"BON DE LIVRAISON N° DOC-464-8932
+Fournisseur: NEPTUNE FOURNITURES
+Client: COMPAGNIE TAZI & ASSOCIÉS
+Date livraison: 24/02/2026
+Bon de commande référence: REF18759
+Articles livrés:
+Travaux de peinture — Quantité: 24
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-INV-00083,INVOICE,"FACTURE N° OLY-901-8279 — 05/02/2026
+OLYMPUS EQUIPEMENTS → GROUPE ALAMI HOLDING
+Prestation: Maintenance préventive équipements
+HT 21191 | TVA 10% 2119.1 | TTC 23310.1 MAD
+Réf. REF75837 | Échéance 09/08/2026",TRAIN_INVOICE_T4
+TRN-OTH-00088,OTHER,"CONTRAT DE PRESTATION DE SERVICES
+Entre: ISTIQLAL INDUSTRIES (Prestataire) et GROUPE BENKIRANE SA (Client)
+Date de signature: 12/10/2026
+Durée du contrat: 23 mois
+Objet: Abonnement logiciel ERP
+Montant mensuel: 4490 MAD HT par mois
+Conditions générales: Paiement à 60 jours date de facture.
+Ce contrat ne remplace pas les factures mensuelles correspondantes.
+Lu et approuvé: ___________",TRAIN_OTHER_T5
+TRN-OTH-00011,OTHER,"CERTIFICAT DE CONFORMITÉ
+Émis par: NEPTUNE FOURNITURES
+Pour: ÉTABLISSEMENTS FILALI
+Article / Service: Audit qualité
+Quantité contrôlée: 48
+Date de contrôle: 15/09/2026
+Résultat: CONFORME
+Ce document atteste la conformité du produit livré.
+Il ne constitue pas un justificatif de paiement ou une facture.",TRAIN_OTHER_T6
+TRN-INV-00059,INVOICE,"SOCIÉTÉ ORIENT EXPRESS COMMERCE
+Registered Company No: RC-511579-CASABLANCA
+Address: 84 Rue Zerktouni, Casablanca
+
+INVOICE / FACTURE
+Invoice Number: ORI-104-3649
+Invoice Date: 12/04/2026
+Payment Due: 13/02/2026
+
+Billed To:
+GROUPE BENKIRANE SA
+
+Services Rendered / Prestations:
+Expertise technique
+Quantity: 12 units at 4196 MAD per unit
+
+SUBTOTAL (HT): 37531 MAD
+VAT (14%): 5254.34 MAD
+TOTAL PAYABLE (TTC): 42785.34 MAD
+
+Payment Method: Virement bancaire
+Payment Reference: REF66299",TRAIN_INVOICE_T5
+TRN-BAN-00017,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: SOCIÉTÉ GÉNÉRALE MAROC
+Numéro de compte: MA40 0032 0064 0000 1234 5678
+Titulaire du compte: SOCIÉTÉ ALAOUI IMPORT
+Mois: 01/02/2024
+Devise: Dirham Marocain (MAD)
+Solde au 01/02/2024: 10 484 MAD
+Transactions du mois:
+06/05/2026  CHEQUE N°112694                            10 724                      75 478
+23/03/2026  FRAIS TENUE COMPTE                          7 210                      94 873
+24/10/2026  CHEQUE N°804160                             8 970                     141 911
+25/01/2026  VIREMENT ENTRANT REF8229                                              171 620
+10/01/2026  INTERETS CREDITEURS                                                    36 034
+24/03/2026  VERSEMENT CLIENT REF9802                    2 336                      68 947
+Solde au 28/02/2024: 277 038 MAD",TRAIN_BANK_T3
+TRN-BAN-00064,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: GROUPE BENKIRANE SA
+Account Number: MA40 0036 0072 0000 1234 5678
+Statement Period: 01/03/2026 to 28/03/2026
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 99 487 MAD
+
+TRANSACTIONS:
+14/12/2026  COMMISSION VIREMENT                        16 159                      32 186
+01/10/2026  REGLEMENT FACTURE REF4230                   3 513                      43 850
+20/04/2026  DEPOT ESPECES                              13 347                     177 609
+24/11/2026  PRLV FOURNISSEUR REF2646                      763                      72 209
+16/09/2026  VIREMENT ENTRANT REF7012                                 17 743        17 857
+
+Closing Balance: 277 992 MAD",TRAIN_BANK_T5
+TRN-OTH-00003,OTHER,"NOTE INTERNE
+De: Direction Commercial
+À: Service Comptabilité
+Objet: Validation paiement fournisseur OLYMPUS EQUIPEMENTS
+Date: 05/09/2026
+Référence dossier: REF49446
+Montant à approuver: 37017 MAD HT
+Remarques: Vérification préalable requise
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-OTH-00021,OTHER,"NOTE INTERNE
+De: Direction Direction Générale
+À: Service Comptabilité
+Objet: Validation paiement fournisseur MAROC TECH SOLUTIONS
+Date: 13/08/2026
+Référence dossier: REF93611
+Montant à approuver: 8048 MAD HT
+Remarques: Vérification préalable requise
+Validation: OUI / NON — Responsable: ___________",TRAIN_OTHER_T4
+TRN-INV-00065,INVOICE,"FACTURE
+N° ORI-889-5904
+Date : 23/11/2026
+Fournisseur : ORIENT EXPRESS COMMERCE
+Client : COOPÉRATIVE AMAZIGH
+Description : Impression et édition
+Quantité : 20 | Prix unitaire HT : 1845 MAD
+Total HT : 12086 MAD
+TVA 10% : 1208.6 MAD
+TOTAL TTC : 13294.6 MAD
+Mode de règlement : Chèque
+Référence : REF46913
+Échéance : 12/08/2026",TRAIN_INVOICE_T1
+TRN-INV-00095,INVOICE,"FACTURE
+N° SAH-142-5154
+Date : 23/10/2026
+Fournisseur : SAHARA IMPORT EXPORT
+Client : SOCIÉTÉ BENSOUDA COMMERCE
+Description : Audit qualité
+Quantité : 5 | Prix unitaire HT : 331 MAD
+Total HT : 38111 MAD
+TVA 20% : 7622.2 MAD
+TOTAL TTC : 45733.2 MAD
+Mode de règlement : Virement bancaire
+Référence : REF82601
+Échéance : 25/11/2026",TRAIN_INVOICE_T1
+TRN-BAN-00084,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: GROUPE BENKIRANE SA
+Account Number: MA40 0039 0078 0000 1234 5678
+Statement Period: 01/05/2024 to 28/05/2024
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 166 532 MAD
+
+TRANSACTIONS:
+04/10/2026  CHEQUE N°885780                             1 778                      27 974
+12/06/2026  VERSEMENT CLIENT REF5379                   14 456                     118 848
+01/07/2026  CHEQUE N°189981                            13 476                     148 009
+07/05/2026  FRAIS TENUE COMPTE                          9 430                     142 332
+
+Closing Balance: 225 873 MAD",TRAIN_BANK_T5
+TRN-INV-00061,INVOICE,"Facture fournisseur OLY-607-6011 du 19/07/2026
+Émetteur: OLYMPUS EQUIPEMENTS | Destinataire: SOCIÉTÉ LALAMI FRÈRES
+Réparation matériel x3 à 149 MAD
+Sous-total HT: 19425 MAD — TVA 10%: 1942.5 MAD — NET TTC: 21367.5 MAD
+Paiement: Chèque | Réf: REF17230 | Échéance: 13/07/2026
+RC Fournisseur: RC-712727-CASABLANCA",TRAIN_INVOICE_T2
+TRN-OTH-00080,OTHER,"BON DE COMMANDE N° DOC-878-4293
+Acheteur: GROUPE ALAMI HOLDING
+Fournisseur: DELTA SERVICES PRO
+Date commande: 02/04/2026
+Désignation: Fournitures médicales
+Quantité commandée: 12
+Prix unitaire indicatif: 2569 MAD
+Montant estimé: 28761 MAD HT
+Délai de livraison souhaité: 14 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-INV-00086,INVOICE,"Facture fournisseur GAM-794-9576 du 24/11/2026
+Émetteur: GAMMA TECH INDUSTRIES | Destinataire: SOCIÉTÉ LALAMI FRÈRES
+Restauration d'entreprise x1 à 207 MAD
+Sous-total HT: 17880 MAD — TVA 20%: 3576.0 MAD — NET TTC: 21456.0 MAD
+Paiement: Espèces | Réf: REF33578 | Échéance: 07/04/2026
+RC Fournisseur: RC-611270-CASABLANCA",TRAIN_INVOICE_T2
+TRN-INV-00023,INVOICE,"FACTURE N° MAR-576-9299 — 07/10/2026
+MAROC TECH SOLUTIONS → COMPAGNIE TAZI & ASSOCIÉS
+Prestation: Nettoyage industriel
+HT 11727 | TVA 14% 1641.78 | TTC 13368.78 MAD
+Réf. REF40941 | Échéance 04/02/2026",TRAIN_INVOICE_T4
+TRN-OTH-00044,OTHER,"BON DE COMMANDE N° DOC-780-5980
+Acheteur: COMPAGNIE TAZI & ASSOCIÉS
+Fournisseur: FLANDRE ELECTRONIQUE MA
+Date commande: 12/09/2026
+Désignation: Services de traduction
+Quantité commandée: 19
+Prix unitaire indicatif: 767 MAD
+Montant estimé: 38165 MAD HT
+Délai de livraison souhaité: 14 jours
+Bon de commande à valider avant exécution.",TRAIN_OTHER_T3
+TRN-OTH-00042,OTHER,"DEVIS N° DOC-447-7411
+Établi par: OLYMPUS EQUIPEMENTS
+Pour: COOPÉRATIVE AMAZIGH
+Date: 17/02/2026 | Valable jusqu'au: 28/02/2026
+Désignation: Impression et édition
+Quantité estimée: 22
+Estimation HT: 5853 MAD | TVA 20%: 1170.6 MAD | TTC estimé: 7023.6 MAD
+Ce devis est soumis à votre accord. Il ne constitue pas une facture.
+Signature fournisseur: ___________",TRAIN_OTHER_T1
+TRN-OTH-00037,OTHER,"BON DE LIVRAISON N° DOC-484-5313
+Fournisseur: MAROC TECH SOLUTIONS
+Client: GROUPE ALAMI HOLDING
+Date livraison: 22/03/2026
+Bon de commande référence: REF61828
+Articles livrés:
+Abonnement logiciel ERP — Quantité: 25
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-OTH-00001,OTHER,"BON DE LIVRAISON N° DOC-865-6975
+Fournisseur: OLYMPUS EQUIPEMENTS
+Client: SOCIÉTÉ LALAMI FRÈRES
+Date livraison: 21/10/2026
+Bon de commande référence: REF37139
+Articles livrés:
+Réparation matériel — Quantité: 19
+Reçu en bon état: OUI / NON
+Signature réceptionneur: ___________
+Ce document ne constitue pas une facture.",TRAIN_OTHER_T2
+TRN-BAN-00032,BANK_STATEMENT,"== RELEVÉ MENSUEL ==
+Établissement: BMCE BANK OF AFRICA
+Numéro de compte: MA40 0042 0084 0000 1234 5678
+Titulaire du compte: COMPAGNIE TAZI & ASSOCIÉS
+Mois: 01/10/2024
+Devise: Dirham Marocain (MAD)
+Solde au 01/10/2024: 191 752 MAD
+Transactions du mois:
+07/10/2026  COMMISSION VIREMENT                                                   191 526
+18/04/2026  CHEQUE N°849106                            18 866                     141 571
+10/06/2026  VIR SEPA FOURNISSEUR REF3400               12 576                     169 722
+01/08/2026  INTERETS CREDITEURS                        19 536                      51 259
+02/09/2026  CHEQUE N°738638                                          15 002       100 117
+07/04/2026  FRAIS TENUE COMPTE                          6 790                      18 713
+Solde au 28/10/2024: 90 754 MAD",TRAIN_BANK_T3
+TRN-BAN-00049,BANK_STATEMENT,"STATEMENT OF ACCOUNT / RELEVÉ DE COMPTE
+Bank: SOCIÉTÉ GÉNÉRALE MAROC
+Account Holder: GROUPE ALAMI HOLDING
+Account Number: MA40 0024 0048 0000 1234 5678
+Statement Period: 01/01/2025 to 28/01/2025
+Currency: MAD (Moroccan Dirham)
+
+Opening Balance: 125 920 MAD
+
+TRANSACTIONS:
+23/04/2026  VIREMENT RECU REF9057                      16 351                     150 136
+02/03/2026  VIREMENT ENTRANT REF6558                   14 234                     197 176
+11/10/2026  COMMISSION VIREMENT                        12 522                      36 722
+07/09/2026  FRAIS TENUE COMPTE                          6 045                     191 777
+28/01/2026  VIR SEPA FOURNISSEUR REF4610               18 146                      82 061
+24/04/2026  PRLV FOURNISSEUR REF8108                    3 665                     129 967
+16/01/2026  REGLEMENT FACTURE REF9820                  13 120                     167 904
+28/01/2026  FRAIS TENUE COMPTE                         14 095                      97 783
+09/05/2026  VIREMENT ENTRANT REF4879                                              110 782
+09/10/2026  PRLV FOURNISSEUR REF1276                                 73 789        63 844
+
+Closing Balance: 226 638 MAD",TRAIN_BANK_T5
