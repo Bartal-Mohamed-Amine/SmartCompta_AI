@@ -1,0 +1,2641 @@
+{
+  "provenance": {
+    "date": "2026-11-30T23:43:55.963850+00:00",
+    "git_commit": "0da3f8f4fbcfd9ea7e41cc6e1c8cf1ea9f856eec",
+    "model_name": "gemini-1.5-flash",
+    "strict_mode": false,
+    "real_api_calls": 0,
+    "cache_hits": 34,
+    "failed_calls": 0,
+    "last_prompt_hash": "8726cea9704d5b2205069a3e4d2038cda09318ba3cdb666e48223c446d232c51"
+  },
+  "bank_transaction_evaluation": {
+    "total_ground_truth_transactions": 34,
+    "correctly_extracted_transactions": 0,
+    "transaction_extraction_accuracy": 0.0
+  },
+  "configurations": {
+    "gemini_baseline": {
+      "config_name": "Gemini-Alone Baseline",
+      "total_cases": 24,
+      "e2e_correct_cases": 0,
+      "e2e_accuracy": 0.0,
+      "total_invalid": 6,
+      "invalid_correctly_refused": 0,
+      "invalid_refusal_rate": 0.0,
+      "total_valid": 18,
+      "classification_accuracy": 0.75,
+      "field_level_accuracy": 0.05555555555555555,
+      "payment_method_accuracy": 0.3888888888888889,
+      "reconciliation_accuracy": 0.0,
+      "case_results": [
+        {
+          "case_id": "case_01",
+          "document_id": "EVAL-INV-TECHMA-TEC-202601-1409",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "EVAL-INV-IMPRES-IMP-202602-2535",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "EVAL-INV-LOGIS-LOG-202603-4611",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "EVAL-INV-NETPRO-NET-202604-3547",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "EVAL-INV-PROFORM-PRO-202601-6635",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202602-2139",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "EVAL-INV-CONSULT-CON-202603-2654",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "EVAL-INV-MEDIAG-MED-202604-2169",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "EVAL-INV-FOURN9-FOU-202601-4752",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "EVAL-INV-VERDE-VER-202602-4483",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "EVAL-INV-TECHMA-TEC-202603-7543",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "EVAL-INV-IMPRES-IMP-202604-7916",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "EVAL-INV-LOGIS-LOG-202601-9797",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "EVAL-INV-NETPRO-NET-202602-9201",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "EVAL-INV-PROFORM-PRO-202603-3504",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202604-6947",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "EVAL-INV-CONSULT-CON-202601-3103",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "EVAL-INV-MEDIAG-MED-202602-7537",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "EVAL-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "EVAL-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "EVAL-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "EVAL-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_23",
+          "document_id": "EVAL-OTHER-DEVIS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_24",
+          "document_id": "EVAL-OTHER-BL-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        }
+      ],
+      "failed_cases": [
+        {
+          "case_id": "case_01",
+          "document_id": "EVAL-INV-TECHMA-TEC-202601-1409",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "EVAL-INV-IMPRES-IMP-202602-2535",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "EVAL-INV-LOGIS-LOG-202603-4611",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "EVAL-INV-NETPRO-NET-202604-3547",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "EVAL-INV-PROFORM-PRO-202601-6635",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202602-2139",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "EVAL-INV-CONSULT-CON-202603-2654",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "EVAL-INV-MEDIAG-MED-202604-2169",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "EVAL-INV-FOURN9-FOU-202601-4752",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "EVAL-INV-VERDE-VER-202602-4483",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "EVAL-INV-TECHMA-TEC-202603-7543",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "EVAL-INV-IMPRES-IMP-202604-7916",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "EVAL-INV-LOGIS-LOG-202601-9797",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "EVAL-INV-NETPRO-NET-202602-9201",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "EVAL-INV-PROFORM-PRO-202603-3504",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202604-6947",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "EVAL-INV-CONSULT-CON-202601-3103",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "EVAL-INV-MEDIAG-MED-202602-7537",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "EVAL-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "EVAL-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "EVAL-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "EVAL-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_23",
+          "document_id": "EVAL-OTHER-DEVIS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_24",
+          "document_id": "EVAL-OTHER-BL-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        }
+      ]
+    },
+    "full_pipeline": {
+      "config_name": "SmartCompta AI (Full Pipeline)",
+      "total_cases": 24,
+      "e2e_correct_cases": 2,
+      "e2e_accuracy": 0.08333333333333333,
+      "total_invalid": 6,
+      "invalid_correctly_refused": 2,
+      "invalid_refusal_rate": 0.3333333333333333,
+      "total_valid": 18,
+      "classification_accuracy": 0.8333333333333334,
+      "field_level_accuracy": 0.05555555555555555,
+      "payment_method_accuracy": 0.3888888888888889,
+      "reconciliation_accuracy": 0.0,
+      "case_results": [
+        {
+          "case_id": "case_01",
+          "document_id": "EVAL-INV-TECHMA-TEC-202601-1409",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "EVAL-INV-IMPRES-IMP-202602-2535",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "EVAL-INV-LOGIS-LOG-202603-4611",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "EVAL-INV-NETPRO-NET-202604-3547",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "EVAL-INV-PROFORM-PRO-202601-6635",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202602-2139",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "EVAL-INV-CONSULT-CON-202603-2654",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "EVAL-INV-MEDIAG-MED-202604-2169",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "EVAL-INV-FOURN9-FOU-202601-4752",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "EVAL-INV-VERDE-VER-202602-4483",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "EVAL-INV-TECHMA-TEC-202603-7543",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "EVAL-INV-IMPRES-IMP-202604-7916",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "EVAL-INV-LOGIS-LOG-202601-9797",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "EVAL-INV-NETPRO-NET-202602-9201",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "EVAL-INV-PROFORM-PRO-202603-3504",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202604-6947",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "EVAL-INV-CONSULT-CON-202601-3103",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "EVAL-INV-MEDIAG-MED-202602-7537",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "EVAL-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "EVAL-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "EVAL-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "EVAL-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_23",
+          "document_id": "EVAL-OTHER-DEVIS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_24",
+          "document_id": "EVAL-OTHER-BL-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        }
+      ],
+      "failed_cases": [
+        {
+          "case_id": "case_01",
+          "document_id": "EVAL-INV-TECHMA-TEC-202601-1409",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "EVAL-INV-IMPRES-IMP-202602-2535",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "EVAL-INV-LOGIS-LOG-202603-4611",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "EVAL-INV-NETPRO-NET-202604-3547",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "EVAL-INV-PROFORM-PRO-202601-6635",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202602-2139",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "EVAL-INV-CONSULT-CON-202603-2654",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "EVAL-INV-MEDIAG-MED-202604-2169",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "EVAL-INV-FOURN9-FOU-202601-4752",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "EVAL-INV-VERDE-VER-202602-4483",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "EVAL-INV-TECHMA-TEC-202603-7543",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "EVAL-INV-IMPRES-IMP-202604-7916",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "EVAL-INV-LOGIS-LOG-202601-9797",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "EVAL-INV-NETPRO-NET-202602-9201",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "EVAL-INV-PROFORM-PRO-202603-3504",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202604-6947",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "EVAL-INV-CONSULT-CON-202601-3103",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "EVAL-INV-MEDIAG-MED-202602-7537",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "EVAL-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''"
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "EVAL-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''"
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "EVAL-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''"
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "EVAL-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''"
+        }
+      ]
+    },
+    "ablation_pipeline": {
+      "config_name": "Ablation (Without Validation)",
+      "total_cases": 24,
+      "e2e_correct_cases": 2,
+      "e2e_accuracy": 0.08333333333333333,
+      "total_invalid": 6,
+      "invalid_correctly_refused": 2,
+      "invalid_refusal_rate": 0.3333333333333333,
+      "total_valid": 18,
+      "classification_accuracy": 0.8333333333333334,
+      "field_level_accuracy": 0.05555555555555555,
+      "payment_method_accuracy": 0.3888888888888889,
+      "reconciliation_accuracy": 0.0,
+      "case_results": [
+        {
+          "case_id": "case_01",
+          "document_id": "EVAL-INV-TECHMA-TEC-202601-1409",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "EVAL-INV-IMPRES-IMP-202602-2535",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "EVAL-INV-LOGIS-LOG-202603-4611",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "EVAL-INV-NETPRO-NET-202604-3547",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "EVAL-INV-PROFORM-PRO-202601-6635",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202602-2139",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "EVAL-INV-CONSULT-CON-202603-2654",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "EVAL-INV-MEDIAG-MED-202604-2169",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "EVAL-INV-FOURN9-FOU-202601-4752",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "EVAL-INV-VERDE-VER-202602-4483",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "EVAL-INV-TECHMA-TEC-202603-7543",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "EVAL-INV-IMPRES-IMP-202604-7916",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "EVAL-INV-LOGIS-LOG-202601-9797",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "EVAL-INV-NETPRO-NET-202602-9201",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "EVAL-INV-PROFORM-PRO-202603-3504",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": true
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202604-6947",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "EVAL-INV-CONSULT-CON-202601-3103",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "EVAL-INV-MEDIAG-MED-202602-7537",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": false,
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "EXTRACT",
+            "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": false,
+              "invoice_number": false,
+              "invoice_date": false,
+              "total_ht": false,
+              "vat_amount": false,
+              "total_ttc": false,
+              "payment_method": false
+            },
+            "all_fields_ok": false,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "EVAL-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "EVAL-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "EVAL-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "EVAL-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "MANUAL_REVIEW",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_23",
+          "document_id": "EVAL-OTHER-DEVIS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_24",
+          "document_id": "EVAL-OTHER-BL-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        }
+      ],
+      "failed_cases": [
+        {
+          "case_id": "case_01",
+          "document_id": "EVAL-INV-TECHMA-TEC-202601-1409",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "EVAL-INV-IMPRES-IMP-202602-2535",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "EVAL-INV-LOGIS-LOG-202603-4611",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "EVAL-INV-NETPRO-NET-202604-3547",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "EVAL-INV-PROFORM-PRO-202601-6635",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202602-2139",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "EVAL-INV-CONSULT-CON-202603-2654",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "EVAL-INV-MEDIAG-MED-202604-2169",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "EVAL-INV-FOURN9-FOU-202601-4752",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "EVAL-INV-VERDE-VER-202602-4483",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "EVAL-INV-TECHMA-TEC-202603-7543",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "EVAL-INV-IMPRES-IMP-202604-7916",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "EVAL-INV-LOGIS-LOG-202601-9797",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "EVAL-INV-NETPRO-NET-202602-9201",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "EVAL-INV-PROFORM-PRO-202603-3504",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc"
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "EVAL-INV-ELECMAR-ELE-202604-6947",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "EVAL-INV-CONSULT-CON-202601-3103",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "EVAL-INV-MEDIAG-MED-202602-7537",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "failing_step": "EXTRACT",
+          "failure_reason": "Required field mismatch on: supplier_name, invoice_number, invoice_date, total_ht, vat_amount, total_ttc, payment_method"
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "EVAL-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''"
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "EVAL-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected ARITHMETIC_ERROR, got category='' reason=''"
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "EVAL-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''"
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "EVAL-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='' reason=''"
+        }
+      ]
+    }
+  },
+  "charter_claim_evaluation": {
+    "claim_cases_handled": ">= 20 / 24",
+    "achieved_cases_handled": "2 / 24",
+    "claim_invalid_refused": ">= 5 / 6",
+    "achieved_invalid_refused": "2 / 6",
+    "claim_beats_baseline": true,
+    "achieved_beats_baseline": true
+  }
+}

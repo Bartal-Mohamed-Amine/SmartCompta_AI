@@ -1,0 +1,4 @@
+Configuration,End-to-End Correct (/24),End-to-End Accuracy,Invalid Refused (/6),Invalid Refusal Rate,Classification Accuracy,Field-Level Accuracy,Payment-Method Accuracy,Reconciliation Accuracy (/18)
+Gemini-Alone Baseline,0 / 24,0.0%,0 / 6,0.0%,75.0%,5.6%,38.9%,0.0%
+SmartCompta AI (Full Pipeline),2 / 24,8.3%,2 / 6,33.3%,83.3%,5.6%,38.9%,0.0%
+Ablation (Without Validation),2 / 24,8.3%,2 / 6,33.3%,83.3%,5.6%,38.9%,0.0%
