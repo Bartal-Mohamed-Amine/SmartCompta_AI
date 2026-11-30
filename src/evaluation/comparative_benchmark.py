@@ -10,7 +10,7 @@ Measures End-to-End Case Accuracy (/24), Invalid Refusal Rate (/6), and Componen
 import json
 from pathlib import Path
 from decimal import Decimal
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Tuple, Optional
 
 from src.utils.config import (
     EVAL_GROUND_TRUTH_DIR, EVAL_INVOICE_PDF_DIR, EVAL_BANK_PDF_DIR,
