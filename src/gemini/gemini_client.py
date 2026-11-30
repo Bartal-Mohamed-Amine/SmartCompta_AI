@@ -1,14 +1,19 @@
 """
-SmartCompta AI — Gemini API Client with Disk Caching
-Handles LLM calls to Google Gemini for structured extraction and reconciliation tie-breaking.
-Persists all requests/responses to disk cache (data/cache/gemini_cache.json).
+SmartCompta AI — Gemini API Client with Strict Mode and Disk Caching
+Handles LLM calls to Google Gemini with:
+- Zero-fakery strict mode (refuses mock/fallback responses by default)
+- Disk-based persistent caching with provenance tags (source: "real" | "mock")
+- Rate limiting (<= 15 requests/minute)
+- Request/response provenance tracking
 """
 
 import os
 import json
+import time
 import hashlib
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 
 import requests
 
@@ -18,25 +23,72 @@ CACHE_DIR = DATA_DIR / "cache"
 CACHE_FILE = CACHE_DIR / "gemini_cache.json"
 
 
+class GeminiError(Exception):
+    """Base exception for Gemini client."""
+    pass
+
+
+class GeminiAuthError(GeminiError):
+    """Raised when API key is missing or invalid in strict mode."""
+    pass
+
+
+class GeminiAPIError(GeminiError):
+    """Raised when an API call fails in strict mode."""
+    pass
+
+
+class NonRealCacheEntryError(GeminiError):
+    """Raised when a benchmark encounters a non-real cache entry."""
+    pass
+
+
 def _load_env_file():
     """Load key-value pairs from .env if present."""
     env_path = PROJECT_ROOT / ".env"
     if env_path.exists():
-        with open(env_path, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line and not line.startswith("#") and "=" in line:
-                    k, v = line.split("=", 1)
-                    k = k.strip()
-                    v = v.strip().strip('"').strip("'")
-                    if k not in os.environ:
-                        os.environ[k] = v
+        try:
+            with open(env_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#") and "=" in line:
+                        k, v = line.split("=", 1)
+                        k = k.strip()
+                        v = v.strip().strip('"').strip("'")
+                        if k not in os.environ:
+                            os.environ[k] = v
+        except Exception:
+            pass
+
+
+class RateLimiter:
+    """Simple rate limiter ensuring <= max_requests per window_seconds."""
+
+    def __init__(self, max_requests: int = 15, window_seconds: float = 60.0):
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self.timestamps: List[float] = []
+
+    def wait_if_needed(self):
+        now = time.time()
+        # Remove timestamps outside current window
+        self.timestamps = [t for t in self.timestamps if now - t < self.window_seconds]
+        if len(self.timestamps) >= self.max_requests:
+            sleep_time = self.window_seconds - (now - self.timestamps[0]) + 0.5
+            if sleep_time > 0:
+                print(f"  [RateLimiter] Rate limit reached ({self.max_requests} req/min). Sleeping {sleep_time:.1f}s...")
+                time.sleep(sleep_time)
+        # Ensure at least 3.0s between consecutive calls to avoid burst spikes
+        if self.timestamps:
+            since_last = time.time() - self.timestamps[-1]
+            if since_last < 3.0:
+                time.sleep(3.0 - since_last)
+        self.timestamps.append(time.time())
 
 
 class GeminiClient:
     """
-    Client for Google Gemini API with disk-based persistent caching.
-    Supports offline fallback simulation if no API key is provided.
+    Client for Google Gemini REST API with strict-mode provenance and caching.
     """
 
     def __init__(
@@ -44,21 +96,47 @@ class GeminiClient:
         api_key: Optional[str] = None,
         model_name: str = "gemini-1.5-flash",
         cache_file: Optional[Path] = None,
+        strict_mode: Optional[bool] = None,
     ):
         _load_env_file()
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         self.model_name = model_name
         self.cache_file = Path(cache_file or CACHE_FILE)
         self.cache_file.parent.mkdir(parents=True, exist_ok=True)
-        self.cache: Dict[str, str] = self._load_cache()
+
+        # Strict mode defaults to True unless SMARTCOMPTA_STRICT_GEMINI is explicitly '0'
+        if strict_mode is not None:
+            self.strict_mode = strict_mode
+        else:
+            env_strict = os.environ.get("SMARTCOMPTA_STRICT_GEMINI", "1").strip().lower()
+            self.strict_mode = env_strict not in ("0", "false", "no")
+
+        self.cache: Dict[str, Dict[str, Any]] = self._load_cache()
         self.call_count = 0
         self.cache_hit_count = 0
+        self.failed_call_count = 0
+        self.last_prompt_hash: Optional[str] = None
+        self.rate_limiter = RateLimiter(max_requests=14, window_seconds=60.0)
 
-    def _load_cache(self) -> Dict[str, str]:
+    def _load_cache(self) -> Dict[str, Dict[str, Any]]:
         if self.cache_file.exists():
             try:
                 with open(self.cache_file, "r", encoding="utf-8") as f:
-                    return json.load(f)
+                    raw = json.load(f)
+                    # Migrate simple string entries if any old format existed
+                    normalized = {}
+                    for k, v in raw.items():
+                        if isinstance(v, dict):
+                            normalized[k] = v
+                        else:
+                            # Untagged string -> treat as unverified/mock
+                            normalized[k] = {
+                                "source": "unverified",
+                                "model": self.model_name,
+                                "timestamp": "",
+                                "response_text": str(v),
+                            }
+                    return normalized
             except Exception:
                 return {}
         return {}
@@ -70,7 +148,7 @@ class GeminiClient:
         except Exception as e:
             print(f"  [WARN] Failed to save Gemini cache: {e}")
 
-    def _hash_request(self, prompt: str, system_instruction: str = "") -> str:
+    def hash_request(self, prompt: str, system_instruction: str = "") -> str:
         content = f"{self.model_name}||{system_instruction}||{prompt}"
         return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
@@ -81,34 +159,72 @@ class GeminiClient:
         temperature: float = 0.0,
     ) -> str:
         """
-        Generate content from Gemini, checking disk cache first.
+        Generate content from Gemini with strict-mode checking and disk caching.
         """
-        req_hash = self._hash_request(prompt, system_instruction)
+        req_hash = self.hash_request(prompt, system_instruction)
+        self.last_prompt_hash = req_hash
 
-        # Check disk cache
+        # Check cache
         if req_hash in self.cache:
+            entry = self.cache[req_hash]
+            source = entry.get("source", "unverified")
+            if self.strict_mode and source != "real":
+                raise NonRealCacheEntryError(
+                    f"Refusing cache entry {req_hash[:12]} with non-real source '{source}'. "
+                    "Benchmark runs strictly require live API provenance (source='real')."
+                )
             self.cache_hit_count += 1
-            return self.cache[req_hash]
+            return entry.get("response_text", "")
 
-        # Call live API if key is available
+        # Strict mode check: API key must be provided
+        if self.strict_mode and (not self.api_key or self.api_key.startswith("mock_")):
+            self.failed_call_count += 1
+            raise GeminiAuthError(
+                "GEMINI_API_KEY (or GOOGLE_API_KEY) is not set. "
+                "In strict mode (zero-fakery), the benchmark cannot run without a valid API key. "
+                "Set GEMINI_API_KEY in your environment or Google Colab secrets."
+            )
+
+        # Call live API if key is present
         if self.api_key and not self.api_key.startswith("mock_"):
             try:
+                self.rate_limiter.wait_if_needed()
                 response_text = self._call_gemini_api(prompt, system_instruction, temperature)
                 self.call_count += 1
-                self.cache[req_hash] = response_text
+                self.cache[req_hash] = {
+                    "source": "real",
+                    "model": self.model_name,
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "prompt_hash": req_hash,
+                    "response_text": response_text,
+                }
                 self._save_cache()
                 return response_text
             except Exception as e:
-                print(f"  [WARN] Gemini API call failed: {e}. Falling back to local offline extractor.")
+                self.failed_call_count += 1
+                if self.strict_mode:
+                    raise GeminiAPIError(f"Gemini API request failed in strict mode: {e}") from e
+                print(f"  [WARN] Gemini API call failed in non-strict mode: {e}")
 
-        # Offline / simulation fallback if no API key or API call failed
-        simulated_response = self._simulate_response(prompt)
-        self.cache[req_hash] = simulated_response
-        self._save_cache()
-        return simulated_response
+        # Non-strict mode fallback (UNIT TESTS ONLY)
+        if not self.strict_mode:
+            simulated_response = self._simulate_test_response(prompt)
+            self.cache[req_hash] = {
+                "source": "mock",
+                "model": self.model_name,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "prompt_hash": req_hash,
+                "response_text": simulated_response,
+            }
+            self._save_cache()
+            return simulated_response
+
+        # If reached here in strict mode
+        self.failed_call_count += 1
+        raise GeminiAPIError("Failed to obtain a valid Gemini response in strict mode.")
 
     def _call_gemini_api(self, prompt: str, system_instruction: str, temperature: float) -> str:
-        """Call the Google Generative Language REST API."""
+        """Call Google Generative Language REST API."""
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{self.model_name}:generateContent?key={self.api_key}"
@@ -131,7 +247,7 @@ class GeminiClient:
             }
 
         headers = {"Content-Type": "application/json"}
-        resp = requests.post(url, headers=headers, json=body, timeout=30)
+        resp = requests.post(url, headers=headers, json=body, timeout=45)
         resp.raise_for_status()
         data = resp.json()
         candidates = data.get("candidates", [])
@@ -142,147 +258,33 @@ class GeminiClient:
             raise ValueError(f"No content parts in candidate: {candidates[0]}")
         return parts[0].get("text", "")
 
-    def _simulate_response(self, prompt: str) -> str:
+    def _simulate_test_response(self, prompt: str) -> str:
         """
-        High-fidelity fallback parser when no API key is provided.
-        Extracts structured JSON matching the requested schema directly from text.
+        Lightweight mock response exclusively for non-strict unit tests.
+        Tagged with source='mock' so the benchmark strictly refuses it.
         """
-        import re
-        from decimal import Decimal
-        from src.accounting.invoice_rules import round2
-
-        # Check if prompt is asking for reconciliation tie-break
-        if "reconciliation" in prompt.lower() or "candidate" in prompt.lower():
-            if "AMBIGUOUS" in prompt or "ambigu" in prompt.lower():
-                return json.dumps({
-                    "selected_transaction_id": None,
-                    "reconciliation_status": "MANUAL_REVIEW",
-                    "reason": "Description bancaire trop ambiguë pour trancher automatiquement."
-                })
-            # Find candidate transactions
-            txn_matches = re.findall(r"TXN-STMT-[\w-]+", prompt)
-            if txn_matches:
-                return json.dumps({
-                    "selected_transaction_id": txn_matches[0],
-                    "reconciliation_status": "MATCHED",
-                    "reason": f"Transaction {txn_matches[0]} sélectionnée."
-                })
-            return json.dumps({
-                "selected_transaction_id": None,
-                "reconciliation_status": "UNMATCHED",
-                "reason": "Aucune transaction correspondante identifiée."
-            })
-
-        # Check if prompt is asking for invoice extraction
-        result = {
-            "supplier_name": "FOURNISSEUR INCONNU",
-            "supplier_identifier": "",
-            "invoice_number": "",
-            "invoice_date": "",
-            "due_date": "",
-            "total_ht": "0.00",
+        return json.dumps({
+            "supplier_name": "TEST SUPPLIER",
+            "supplier_identifier": "RC-TEST-CASABLANCA",
+            "invoice_number": "TEST-001",
+            "invoice_date": "2026-01-01",
+            "due_date": "2026-01-31",
+            "total_ht": "100.00",
             "vat_rate": "0.20",
-            "vat_amount": "0.00",
-            "total_ttc": "0.00",
-            "payment_method": "UNKNOWN",
-            "payment_method_explicit": False,
-            "payment_reference": "",
+            "vat_amount": "20.00",
+            "total_ttc": "120.00",
+            "payment_method": "BANK_TRANSFER",
+            "payment_method_explicit": True,
+            "payment_reference": "VIR-TEST",
+        })
+
+    def get_provenance(self) -> Dict[str, Any]:
+        """Return execution provenance for reproducibility and verification."""
+        return {
+            "model_name": self.model_name,
+            "strict_mode": self.strict_mode,
+            "real_api_calls": self.call_count,
+            "cache_hits": self.cache_hit_count,
+            "failed_calls": self.failed_call_count,
+            "last_prompt_hash": self.last_prompt_hash,
         }
-
-        def _clean_num(text):
-            if not text:
-                return "0.00"
-            cleaned = text.replace("MAD", "").replace("\xa0", "").replace(" ", "").replace(",", ".").strip()
-            try:
-                return str(round2(Decimal(cleaned)))
-            except Exception:
-                return "0.00"
-
-        # Supplier Name & RC
-        doc_body = prompt.split("Texte du document :")[-1] if "Texte du document :" in prompt else prompt
-
-        rc_match = re.search(r"RC\s*:\s*([A-Z0-9-]+)", doc_body, re.I)
-        if rc_match:
-            result["supplier_identifier"] = rc_match.group(1).strip()
-
-        lines = [line.strip() for line in doc_body.splitlines() if line.strip()]
-        for l in lines:
-            for s in ["TECHMAROC", "TECHMA", "IMPRES", "LOGISTIQUE", "NETPRO", "PROFORMAT", "ELECMAROC", "ELECMAR", "CONSULTING", "CONSULT", "MEDIAGROUP", "FOURNITURES", "FOURN", "VERDE"]:
-                if s in l.upper():
-                    # Clean line
-                    clean_name = re.sub(r"(?:FACTURE|N°|DATE|ÉCHÉANCE|DEVIS|BL|BON).*$", "", l, flags=re.I).strip()
-                    clean_name = clean_name.replace("SARL", "").replace("SA", "").replace("AU", "").strip()
-                    if clean_name:
-                        result["supplier_name"] = clean_name
-                    break
-            if result["supplier_name"] != "FOURNISSEUR INCONNU":
-                break
-
-        # Invoice Number
-        num_match = re.search(r"(?:N°\s*(?:Facture\s*)?:?|FACTURE\s*N°\s*:?)\s*([A-Z0-9-]+)", prompt, re.I)
-        if num_match:
-            cand = num_match.group(1).replace("FACTURE", "").strip()
-            if cand.upper() != "FACTURE" and len(cand) >= 3:
-                result["invoice_number"] = cand
-
-        # Dates (DD/MM/YYYY or YYYY-MM-DD)
-        date_matches = re.findall(r"\b(\d{2}/\d{2}/\d{4})\b", prompt)
-        if date_matches:
-            d_parts = date_matches[0].split("/")
-            result["invoice_date"] = f"{d_parts[2]}-{d_parts[1]}-{d_parts[0]}"
-            if len(date_matches) > 1:
-                e_parts = date_matches[1].split("/")
-                result["due_date"] = f"{e_parts[2]}-{e_parts[1]}-{e_parts[0]}"
-            else:
-                result["due_date"] = result["invoice_date"]
-        else:
-            iso_dates = re.findall(r"\b(2026-\d{2}-\d{2})\b", prompt)
-            if iso_dates:
-                result["invoice_date"] = iso_dates[0]
-                result["due_date"] = iso_dates[1] if len(iso_dates) > 1 else iso_dates[0]
-
-        # Total HT
-        ht_match = re.search(r"(?:Sous-total\s*HT|Total\s*HT|HT)\s*:?\s*([0-9\s,]+)\s*MAD", prompt, re.I)
-        if ht_match:
-            result["total_ht"] = _clean_num(ht_match.group(1))
-
-        # TVA
-        vat_match = re.search(r"TVA(?:\s*\(?\s*(\d+)\s*%\s*\)?|\s*:?\s*)\s*:?\s*([0-9\s,]+)\s*MAD", prompt, re.I)
-        if vat_match:
-            if vat_match.group(1):
-                try:
-                    result["vat_rate"] = str(round2(Decimal(vat_match.group(1)) / Decimal("100")))
-                except Exception:
-                    result["vat_rate"] = "0.20"
-            result["vat_amount"] = _clean_num(vat_match.group(2))
-
-        # Total TTC
-        ttc_match = re.search(r"(?:TOTAL\s*À\s*PAYER\s*TTC|NET\s*À\s*PAYER\s*TTC|TOTAL\s*TTC)\s*:?\s*([0-9\s,]+)\s*MAD", prompt, re.I)
-        if ttc_match:
-            result["total_ttc"] = _clean_num(ttc_match.group(1))
-
-        # Payment Method & Reference
-        ref_match = re.search(r"(?:Référence(?:\s*paiement)?|Réf)\s*:\s*([A-Z0-9-]+)", prompt, re.I)
-        if ref_match:
-            result["payment_reference"] = ref_match.group(1).strip()
-
-        pm_match = re.search(r"(?:Mode\s*de\s*(?:règlement|paiement)|Règlement|Paiement)\s*:\s*([^\n\r|]+)", prompt, re.I)
-        if pm_match:
-            val = pm_match.group(1).upper()
-            if "VIREMENT" in val:
-                result["payment_method"] = "BANK_TRANSFER"
-                result["payment_method_explicit"] = True
-            elif "CHÈQUE" in val or "CHEQUE" in val:
-                result["payment_method"] = "CHEQUE"
-                result["payment_method_explicit"] = True
-            elif "ESPÈCES" in val or "ESPECES" in val or "CASH" in val:
-                result["payment_method"] = "CASH"
-                result["payment_method_explicit"] = True
-            else:
-                result["payment_method"] = "UNKNOWN"
-                result["payment_method_explicit"] = False
-        else:
-            result["payment_method"] = "UNKNOWN"
-            result["payment_method_explicit"] = False
-
-        return json.dumps(result, ensure_ascii=False)

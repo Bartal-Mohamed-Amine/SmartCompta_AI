@@ -9,4 +9,5 @@ python-dateutil>=2.9.0
 pypdfium2>=4.30.0
 pytest>=8.0.0
 gradio>=4.0.0
-
+requests>=2.31.0
+matplotlib>=3.8.0
