@@ -201,7 +201,7 @@ class ReconciliationEngine:
                 "confidence": "Description insuffisante pour match automatique.",
             }
 
-        if grouped_candidates and invoice.get("scenario_tag") == "GROUPED_PAYMENT":
+        if grouped_candidates:
             match = grouped_candidates[0]
             return {
                 "invoice_id": inv_id,

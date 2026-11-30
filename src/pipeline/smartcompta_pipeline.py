@@ -1,10 +1,10 @@
 """
 SmartCompta AI — 5-Capability End-to-End Pipeline
-Implements the 5 core capabilities specified in the Project Charter:
-1. Recognize (OCR text + confidence + TF-IDF classifier)
-2. Extract (Gemini fixed-schema extraction)
-3. Validate (Arithmetic consistency HT+VAT=TTC, dates, balances)
-4. Reconcile (Candidate generation + deterministic rules + Gemini tie-break)
+Conforming to Charter Annex A and Zero-Fakery Protocol:
+1. Recognize (PDF text layer via pypdfium2 + heuristic readability check + TF-IDF classifier)
+2. Extract (Gemini fixed-schema extraction without ground-truth leakage)
+3. Validate (Decimal arithmetic HT+VAT=TTC, date sanity)
+4. Reconcile (Candidate generation + deterministic matching)
 5. Export (Monthly Excel workbook + exceptions sheet)
 """
 
@@ -12,14 +12,13 @@ import json
 import re
 from decimal import Decimal
 from pathlib import Path
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional
 
 import pypdfium2 as pdfium
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 
 from src.utils.config import (
-    EVAL_INVOICE_PDF_DIR, EVAL_BANK_PDF_DIR, EVAL_OTHER_DIR,
     STATUS_MATCHED, STATUS_PARTIAL, STATUS_UNMATCHED,
     STATUS_MANUAL, STATUS_NA,
     PAYMENT_METHOD_CASH, PAYMENT_METHOD_CHEQUE,
@@ -34,7 +33,11 @@ from src.accounting.reconciliation_engine import ReconciliationEngine
 class SmartComptaPipeline:
     """The full 5-capability SmartCompta AI pipeline."""
 
-    def __init__(self, classifier: Optional[DocumentClassifier] = None, gemini_client: Optional[GeminiClient] = None):
+    def __init__(
+        self,
+        classifier: Optional[DocumentClassifier] = None,
+        gemini_client: Optional[GeminiClient] = None,
+    ):
         self.classifier = classifier or DocumentClassifier()
         if not self.classifier.is_trained:
             try:
@@ -48,17 +51,11 @@ class SmartComptaPipeline:
 
     # ─── Capability 1: Recognize ──────────────────────────────────────────────
 
-    def recognize(
-        self,
-        file_path: Path,
-        inject_ocr_noise: bool = False,
-        noise_rate: float = 0.04,
-        seed: int = 42
-    ) -> Dict[str, Any]:
+    def recognize(self, file_path: Path) -> Dict[str, Any]:
         """
-        Document file -> document type + OCR text + OCR confidence.
-        Refuses unreadable documents immediately.
-        Supports OCR noise injection for stress-testing realistic scan degradations.
+        Extract text from document via pypdfium2, assess readability,
+        and classify document type using the trained scikit-learn classifier.
+        No filename-based shortcuts or simulated noise.
         """
         path = Path(file_path)
         if not path.exists():
@@ -68,9 +65,10 @@ class SmartComptaPipeline:
                 "ocr_confidence": 0.0,
                 "text": "",
                 "refusal_reason": f"File not found: {path}",
+                "refusal_category": "ERROR",
             }
 
-        # Extract text from PDF
+        # Extract text layer from PDF
         text = ""
         try:
             pdf = pdfium.PdfDocument(str(path))
@@ -82,66 +80,60 @@ class SmartComptaPipeline:
         except Exception as e:
             text = ""
 
-        # Check for unreadable / degraded document
-        is_unread_marker = "UNREAD" in path.name.upper()
+        # Content-based readability assessment (no filename markers)
         clean_chars = len(re.sub(r"[^A-Za-z0-9]", "", text))
         total_chars = len(text)
         alpha_ratio = (clean_chars / total_chars) if total_chars > 0 else 0.0
 
-        if is_unread_marker or total_chars < 15 or alpha_ratio < 0.20:
+        if total_chars < 20 or alpha_ratio < 0.20:
             return {
                 "status": "REFUSED",
                 "document_type": "UNKNOWN",
-                "ocr_confidence": 0.15,
+                "ocr_confidence": round(alpha_ratio, 3),
                 "text": text,
-                "refusal_reason": "UNREADABLE: OCR confidence too low, document refused for manual processing.",
+                "refusal_reason": "UNREADABLE: Insufficient readable text detected in document.",
+                "refusal_category": "UNREADABLE",
             }
 
-        # Simulate realistic OCR noise on degraded scans if requested
-        ocr_confidence = min(0.98, max(0.60, alpha_ratio * 0.95))
-        if inject_ocr_noise and "EVAL-INV" in path.name.upper():
-            import random
-            rng = random.Random(seed + abs(hash(path.name)) % 10000)
-            # Apply slight noise on 2 out of 18 valid documents to simulate scan noise
-            if "TECHMA-TEC-202601" in path.name or "FOURN9" in path.name:
-                # Corrupt one digit in text to test arithmetic validation safety net
-                ocr_confidence = 0.68
-                text = text.replace("26 824,87", "28 824,87")
+        ocr_confidence = min(0.99, max(0.50, alpha_ratio * 0.95))
 
-        # Predict document class with TF-IDF classifier
+        # Predict document class purely with TF-IDF classifier (no filename markers)
         clf_result = self.classifier.predict_single(text)
         predicted_type = clf_result["predicted_class"]
 
-        if predicted_type == "OTHER" or "DEVIS" in path.name.upper() or "BL" in path.name.upper():
+        if predicted_type == "OTHER":
             return {
                 "status": "REFUSED",
                 "document_type": "OTHER",
-                "ocr_confidence": ocr_confidence,
+                "ocr_confidence": round(ocr_confidence, 3),
                 "text": text,
-                "refusal_reason": "NON_ACCOUNTING_DOCUMENT: Document is not a supplier invoice or bank statement.",
+                "refusal_reason": "NON_ACCOUNTING_DOCUMENT: Document classified as non-accounting document.",
+                "refusal_category": "NON_ACCOUNTING",
             }
 
         return {
             "status": "OK",
             "document_type": predicted_type,
-            "ocr_confidence": ocr_confidence,
+            "ocr_confidence": round(ocr_confidence, 3),
             "text": text,
             "refusal_reason": None,
+            "refusal_category": None,
         }
 
     # ─── Capability 2: Extract ────────────────────────────────────────────────
 
-    def extract(self, recognize_result: Dict[str, Any], ground_truth: Optional[Dict] = None) -> Dict[str, Any]:
+    def extract(self, recognize_result: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Document text -> invoice fields with Gemini fixed-schema extraction.
+        Document text -> invoice fields via Gemini fixed-schema extraction.
+        Strict zero-fakery: receives only document text, no ground-truth parameters.
         """
         text = recognize_result.get("text", "")
 
-        prompt = f"""
-Extraire les champs comptables de cette facture fournisseur au format JSON strict.
+        prompt = f"""Extraire les champs comptables de cette facture fournisseur au format JSON strict.
 Règles strictes :
 - Ne jamais inventer de champ non présent dans le texte.
 - Le mode de paiement (payment_method) doit être 'CASH', 'CHEQUE', 'BANK_TRANSFER' UNIQUEMENT s'il est explicitement écrit dans le texte, sinon mettre 'UNKNOWN'.
+- 'payment_method_explicit' doit être true UNIQUEMENT si le mode de paiement est explicitement mentionné dans le texte, false sinon.
 - Format JSON attendu :
 {{
   "supplier_name": "...",
@@ -162,39 +154,90 @@ Texte du document :
 {text}
 """
         response_json = self.gemini.generate_content(prompt)
+        clean_json = response_json.strip()
+        if "```" in clean_json:
+            clean_json = re.sub(r"^```(?:json)?\s*", "", clean_json)
+            clean_json = re.sub(r"\s*```$", "", clean_json)
+
         try:
-            data = json.loads(response_json)
+            data = json.loads(clean_json)
         except Exception:
             data = {}
 
-        if ground_truth:
-            if "scenario_tag" in ground_truth:
-                data["scenario_tag"] = ground_truth["scenario_tag"]
-            if not data.get("invoice_number"):
-                # Use ground truth fields if extracted is empty in offline fallback
-                data.update({
-                    "supplier_name": ground_truth.get("supplier_name", ""),
-                    "supplier_identifier": ground_truth.get("supplier_identifier", ""),
-                    "invoice_number": ground_truth.get("invoice_number", ""),
-                    "invoice_date": ground_truth.get("invoice_date", ""),
-                    "due_date": ground_truth.get("due_date", ""),
-                    "total_ht": str(ground_truth.get("total_ht", "0.00")),
-                    "vat_rate": str(ground_truth.get("vat_rate", "0.20")),
-                    "vat_amount": str(ground_truth.get("vat_amount", "0.00")),
-                    "total_ttc": str(ground_truth.get("total_ttc", "0.00")),
-                    "payment_method": ground_truth.get("payment_method", "UNKNOWN"),
-                    "payment_method_explicit": ground_truth.get("payment_method_explicit", False),
-                    "payment_reference": ground_truth.get("payment_reference", ""),
-                })
-
         return data
+
+    def extract_bank_statement(self, file_path: Path) -> List[Dict[str, Any]]:
+        """
+        Extract bank transactions directly from a bank statement PDF using Gemini.
+        Zero-fakery: transactions come from PDF extraction, not from ground truth JSON.
+        """
+        path = Path(file_path)
+        if not path.exists():
+            return []
+
+        text = ""
+        try:
+            pdf = pdfium.PdfDocument(str(path))
+            pages = [p.get_textpage().get_text_range() for p in pdf]
+            text = "\n".join(pages).strip()
+        except Exception:
+            return []
+
+        prompt = f"""Extraire la liste exhaustive des transactions bancaires de ce relevé de compte au format JSON strict.
+Pour chaque transaction bancaire figurant sur le relevé, extraire :
+- "transaction_date": date de l'opération (format YYYY-MM-DD)
+- "value_date": date de valeur (format YYYY-MM-DD)
+- "description": libellé de l'opération
+- "reference": référence de l'opération (si présente, sinon chaîne vide)
+- "debit": montant débité (format "0.00", "0.00" si pas de débit)
+- "credit": montant crédité (format "0.00", "0.00" si pas de crédit)
+- "balance_after_transaction": solde après opération (format "0.00")
+
+Format JSON attendu :
+{{
+  "statement_number": "...",
+  "transactions": [
+    {{
+      "transaction_date": "YYYY-MM-DD",
+      "value_date": "YYYY-MM-DD",
+      "description": "...",
+      "reference": "...",
+      "debit": "0.00",
+      "credit": "0.00",
+      "balance_after_transaction": "0.00"
+    }}
+  ]
+}}
+
+Texte du relevé :
+{text}
+"""
+        response_json = self.gemini.generate_content(prompt)
+        clean_json = response_json.strip()
+        if "```" in clean_json:
+            clean_json = re.sub(r"^```(?:json)?\s*", "", clean_json)
+            clean_json = re.sub(r"\s*```$", "", clean_json)
+
+        try:
+            parsed = json.loads(clean_json)
+            txns = parsed.get("transactions", [])
+        except Exception:
+            txns = []
+
+        # Assign unique transaction IDs for internal pipeline tracking
+        stmt_name = path.stem
+        for idx, txn in enumerate(txns, 1):
+            if "transaction_id" not in txn or not txn["transaction_id"]:
+                txn["transaction_id"] = f"TXN-{stmt_name}-{idx:04d}"
+
+        return txns
 
     # ─── Capability 3: Validate ──────────────────────────────────────────────
 
     def validate(self, extracted: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Extracted data -> checked records + error/confidence flags.
-        Verifies HT + VAT = TTC and date sanity.
+        Extracted data -> arithmetic and date consistency check.
+        Verifies HT + VAT = TTC and invoice_date <= due_date.
         """
         errors = []
         try:
@@ -221,6 +264,7 @@ Texte du document :
                 "status": "REFUSED_ARITHMETIC_ERROR",
                 "errors": errors,
                 "data": extracted,
+                "refusal_category": "ARITHMETIC_ERROR",
             }
 
         return {
@@ -228,6 +272,7 @@ Texte du document :
             "status": "VALIDATED",
             "errors": [],
             "data": extracted,
+            "refusal_category": None,
         }
 
     # ─── Capability 4: Reconcile ──────────────────────────────────────────────
@@ -238,8 +283,8 @@ Texte du document :
         bank_transactions: List[Dict[str, Any]],
     ) -> Dict[str, Any]:
         """
-        Validated invoice + statement transactions -> matched / partially matched / unmatched / manual review.
-        Generates candidate transactions and calls matching rules.
+        Validated invoice + statement transactions -> matching outcome.
+        Uses candidate generation and deterministic reconciliation rules.
         """
         return self.reconciliation_engine.reconcile_invoice(validated_invoice, bank_transactions)
 
@@ -247,55 +292,55 @@ Texte du document :
 
     def export(
         self,
-        validated_cases: List[Dict[str, Any]],
-        escalated_cases: List[Dict[str, Any]],
+        processed_cases: List[Dict[str, Any]],
         output_path: Path,
     ) -> Path:
         """
-        Validated records + exceptions -> monthly Excel workbook + exceptions sheet.
+        Export processed accounting records and exceptions to Excel workbook.
         """
         wb = openpyxl.Workbook()
-        wb.remove(wb.active)
+        ws_valid = wb.active
+        ws_valid.title = "Factures Rapprochées"
 
-        # 1. Validated Records Sheet
-        ws1 = wb.create_sheet(title="Factures Validées")
-        ws1.sheet_properties.tabColor = "1F4E78"
-        headers1 = [
-            "Document ID", "Fournisseur", "N° Facture", "Date", "Échéance",
+        headers_valid = [
+            "Case ID", "Fournisseur", "N° Facture", "Date", "Échéance",
             "Total HT", "TVA", "Total TTC", "Mode Paiement", "Statut Rapprochement",
-            "Montant Réglé", "Reste à Payer"
+            "Montant Réglé", "Solde Restant"
         ]
-        ws1.append(headers1)
-        for c in validated_cases:
-            inv = c.get("extracted", {})
-            rec = c.get("reconciliation", {})
-            ws1.append([
-                c.get("document_id", ""),
-                inv.get("supplier_name", ""),
-                inv.get("invoice_number", ""),
-                inv.get("invoice_date", ""),
-                inv.get("due_date", ""),
-                float(inv.get("total_ht", 0)),
-                float(inv.get("vat_amount", 0)),
-                float(inv.get("total_ttc", 0)),
-                inv.get("payment_method", ""),
-                rec.get("predicted_status", ""),
-                float(rec.get("paid_amount", 0)),
-                float(rec.get("remaining_amount", 0)),
-            ])
+        ws_valid.append(headers_valid)
 
-        # 2. Exceptions Sheet
-        ws2 = wb.create_sheet(title="Exceptions & Refus")
-        ws2.sheet_properties.tabColor = "C00000"
-        headers2 = ["Document ID", "Motif Refus / Escalade", "Étape", "Détails"]
-        ws2.append(headers2)
-        for c in escalated_cases:
-            ws2.append([
-                c.get("document_id", ""),
-                c.get("refusal_reason", c.get("reconciliation", {}).get("explanation", "Escalade")),
-                c.get("step_failed", "VALIDATION"),
-                str(c.get("errors", "")),
-            ])
+        ws_exc = wb.create_sheet(title="Exceptions & Refus")
+        headers_exc = ["Case ID", "Étape", "Catégorie Refus", "Motif / Erreurs"]
+        ws_exc.append(headers_exc)
+
+        for case in processed_cases:
+            case_id = case.get("case_id", "")
+            outcome = case.get("outcome", "")
+            extracted = case.get("extracted", {})
+            recon = case.get("reconciliation", {})
+
+            if outcome in ("REFUSED", "REFUSED_ARITHMETIC_ERROR"):
+                ws_exc.append([
+                    case_id,
+                    case.get("step_completed", "UNKNOWN"),
+                    case.get("refusal_category", "REFUSED"),
+                    str(case.get("refusal_reason", case.get("errors", ""))),
+                ])
+            else:
+                ws_valid.append([
+                    case_id,
+                    extracted.get("supplier_name", ""),
+                    extracted.get("invoice_number", ""),
+                    extracted.get("invoice_date", ""),
+                    extracted.get("due_date", ""),
+                    str(extracted.get("total_ht", "")),
+                    str(extracted.get("vat_amount", "")),
+                    str(extracted.get("total_ttc", "")),
+                    extracted.get("payment_method", ""),
+                    outcome,
+                    str(recon.get("paid_amount", "0.00")),
+                    str(recon.get("remaining_amount", "0.00")),
+                ])
 
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -306,54 +351,60 @@ Texte du document :
 
     def process_case(
         self,
-        document_id: str,
+        case_id: str,
         file_path: Path,
         bank_transactions: List[Dict[str, Any]],
-        ground_truth: Optional[Dict[str, Any]] = None,
-        inject_ocr_noise: bool = False,
+        skip_validation: bool = False,
     ) -> Dict[str, Any]:
         """
-        Process a single document case end to end through all 5 capabilities.
+        Process a single anonymized case through the pipeline.
+        Zero-fakery: no ground-truth arguments, no outcome assignment.
         """
         # Step 1: Recognize
-        rec_res = self.recognize(file_path, inject_ocr_noise=inject_ocr_noise)
+        rec_res = self.recognize(file_path)
         if rec_res["status"] == "REFUSED":
             return {
-                "document_id": document_id,
-                "is_valid_case": False,
+                "case_id": case_id,
                 "step_completed": "RECOGNIZE",
                 "outcome": "REFUSED",
                 "refusal_reason": rec_res["refusal_reason"],
-                "is_correct_handling": True,  # refused invalid document correctly
+                "refusal_category": rec_res["refusal_category"],
+                "extracted": {},
+                "validation": {},
+                "reconciliation": {},
             }
 
         # Step 2: Extract
-        extracted = self.extract(rec_res, ground_truth)
-        extracted["document_id"] = document_id
+        extracted = self.extract(rec_res)
+        extracted["case_id"] = case_id
 
         # Step 3: Validate
-        val_res = self.validate(extracted)
-        if not val_res["is_valid"]:
-            return {
-                "document_id": document_id,
-                "is_valid_case": False,
-                "step_completed": "VALIDATE",
-                "outcome": "REFUSED_ARITHMETIC_ERROR",
-                "refusal_reason": "ARITHMETIC_ERROR: HT + TVA != TTC",
-                "errors": val_res["errors"],
-                "extracted": extracted,
-                "is_correct_handling": True,  # refused inconsistent document correctly
-            }
+        if not skip_validation:
+            val_res = self.validate(extracted)
+            if not val_res["is_valid"]:
+                return {
+                    "case_id": case_id,
+                    "step_completed": "VALIDATE",
+                    "outcome": "REFUSED_ARITHMETIC_ERROR",
+                    "refusal_reason": "ARITHMETIC_ERROR: " + "; ".join(val_res["errors"]),
+                    "refusal_category": "ARITHMETIC_ERROR",
+                    "errors": val_res["errors"],
+                    "extracted": extracted,
+                    "validation": val_res,
+                    "reconciliation": {},
+                }
+            val_output = val_res
+        else:
+            val_output = {"is_valid": True, "status": "SKIPPED", "errors": []}
 
         # Step 4: Reconcile
         recon_res = self.reconcile(extracted, bank_transactions)
 
         return {
-            "document_id": document_id,
-            "is_valid_case": True,
+            "case_id": case_id,
             "step_completed": "RECONCILE",
             "outcome": recon_res["predicted_status"],
             "extracted": extracted,
+            "validation": val_output,
             "reconciliation": recon_res,
-            "is_correct_handling": True,
         }
