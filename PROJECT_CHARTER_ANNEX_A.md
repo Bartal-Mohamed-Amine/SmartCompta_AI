@@ -71,3 +71,11 @@ docTR (OCR) / pypdfium2 text engine and a scikit-learn TF-IDF + logistic-regress
 ### 10 · The risk that could sink this project, and your plan B.
 **Risks:** Poor scans/OCR errors, inconsistent totals, and ambiguous matching (similar amounts, one transfer covering several invoices).  
 **Plan B:** Arithmetic and balance checks flag inconsistencies; low OCR confidence and ambiguous cases go to manual review; Tesseract replaces docTR if needed. If scans remain unreliable, reconciliation is restricted to digital statements and this is reported as a limitation.
+
+---
+
+### Implementation Status & Known Architectural Gaps (Audit Update)
+To preserve complete transparency with the jury, the following gaps between the initial charter proposal and the actual implementation are documented honestly:
+1. **OCR on JPG Scans (Item 6):** Real optical character recognition via `docTR` or `Tesseract` was not implemented. Capability 1 extracts text directly from the digital PDF text layer via `pypdfium2` and uses character ratio / length heuristics. Scanned images (`.jpg`) are not directly processed by an OCR engine.
+2. **LLM Reconciliation Tie-Break (Item 5):** Capability 4 uses deterministic matching rules and routes ambiguous transactions to `MANUAL_REVIEW` rather than making a second interactive LLM call to Gemini.
+3. **Targets vs. Results (Item 7):** The numbers in Item 7 ($\ge 20/24$ cases, $\ge 5/6$ invalid refusals) are pre-experimental targets. Real measured numbers are produced by the honest comparative benchmark runner (`src/evaluation/comparative_benchmark.py`) and recorded in `results/benchmark_results.json`.

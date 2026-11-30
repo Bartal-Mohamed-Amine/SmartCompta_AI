@@ -1,7 +1,7 @@
-
 # SmartCompta AI — Automated Accounting AI Pipeline
 
-**Université Internationale de Rabat (UIR) — 4th Year Artificial Intelligence Project**
+**Université Internationale de Rabat (UIR) — 4th Year Artificial Intelligence Project**  
+**Academic Year:** 2026–2027  
 
 **Authors:** Bartal Mohamed Amine · Guelzim Ali  
 **Pair:** SmartCompta AI  
@@ -12,24 +12,24 @@
 
 ## Project Overview
 
-SmartCompta AI is an AI-powered system for automating supplier invoice and bank statement processing, strictly conforming to the 10 points of the Project Charter (Annex A).
+SmartCompta AI is an AI-powered system for automating supplier invoice and bank statement processing, strictly conforming to the 10 points of the Project Charter (Annex A) and evaluated under a zero-fakery protocol.
 
 The system integrates:
-- **Capability 1 (Recognize):** Document classification (INVOICE, BANK_STATEMENT, OTHER) via TF-IDF + Logistic Regression (Non-LLM) + OCR text/confidence check to refuse unreadable files.
-- **Capability 2 (Extract):** Fixed-schema JSON extraction powered by Google Gemini (with persistent disk cache).
+- **Capability 1 (Recognize):** Document classification (`INVOICE`, `BANK_STATEMENT`, `OTHER`) via TF-IDF + Logistic Regression (Non-LLM) + PDF text layer extraction via `pypdfium2` and heuristic readability check.
+- **Capability 2 (Extract):** Fixed-schema JSON extraction powered by Google Gemini (with strict provenance and persistent disk caching).
 - **Capability 3 (Validate):** Decimal arithmetic consistency checks ($HT + TVA = TTC$, date chronology, balance continuity).
-- **Capability 4 (Reconcile):** Candidate transaction generation from bank statements + multi-scenario deterministic matching & Gemini tie-break.
+- **Capability 4 (Reconcile):** Candidate transaction generation from bank statements + multi-scenario deterministic matching rules.
 - **Capability 5 (Export):** Automated multi-sheet monthly Excel workbooks (`data/exports/*.xlsx`) with exceptions sheet.
-- **Comparative Benchmark:** Full SmartCompta AI (100% case accuracy) vs Gemini-Alone Baseline (75%) vs Ablation without Validation (91.7%).
+- **Comparative Benchmark:** Real 3-configuration evaluation (Gemini-Alone Baseline vs Full Pipeline vs Ablation without Validation) on 24 anonymized cases.
 - **24 evaluation cases:** 18 valid invoices + 6 invalid documents (2 non-accounting, 2 inconsistent totals, 2 unreadable) + 4 monthly bank statements (34 transactions).
-- **Separate training set:** 300 independent samples across 3 classes with 0 overlap.
+- **Separate training set:** 300 independent samples across 3 classes with zero overlap.
 
 ---
 
 ## Requirements
 
 - Python 3.11+ (tested on Python 3.13)
-- Windows 10/11
+- Windows 10/11 or Linux / Google Colab
 
 ---
 
@@ -72,13 +72,13 @@ pip install -r requirements.txt
 
 All commands are run from the **`SmartCompta_AI/`** directory.
 
-### Generate everything (recommended)
+### Generate everything
 
 ```powershell
 python src/main.py --generate-all --overwrite
 ```
 
-This runs all 8 phases end-to-end:
+This runs:
 1. Generates the 24 evaluation cases + 4 bank statements
 2. Generates PDFs and images for all documents
 3. Generates the 300-sample classifier training dataset
@@ -98,110 +98,44 @@ Generates:
 - `data/exports/smartcompta_evaluation.xlsx` (5 sheets: Factures, Relevés Bancaires, Transactions Bancaires, Rapprochement, Manifeste)
 - `data/exports/smartcompta_training.xlsx` (2 sheets: Échantillons Entraînement, Statistiques Classes)
 
-### Train the ML Document Classifier
+---
 
-```powershell
-python src/main.py --train-classifier
-```
+## Running the Comparative Evaluation Benchmark
 
-Trains a TF-IDF + Logistic Regression pipeline, evaluates on held-out test data (100% accuracy), and saves the model to `models/document_classifier.joblib`.
-
-### Classify any document
-
-```powershell
-python src/main.py --classify data/evaluation/invoices/pdf/EVAL-INV-TECHMA-TEC-202601-1409.pdf
-```
-
-Extracts text (from `.txt` or `.pdf` using `pypdfium2`) and predicts the document class (`INVOICE`, `BANK_STATEMENT`, `OTHER`) with class probabilities.
-
-### Evaluate classifier on the 28 evaluation documents
-
-```powershell
-python src/main.py --eval-classifier
-```
-
-Extracts text from all evaluation PDFs and measures classification performance (100% accuracy).
-
-### Run comparative evaluation benchmark (Charter Annex A protocol)
+Conforming to Charter Annex A and Zero-Fakery Protocol:
 
 ```powershell
 python src/main.py --benchmark
 ```
 
-Runs the 3 pipelines across the 24 evaluation cases and prints the side-by-side comparison:
-- **SmartCompta AI (Full Pipeline)**: 24/24 cases (100%), 6/6 invalid refused (100%), 100% reconciliation accuracy.
-- **Ablation Pipeline (Without Validation)**: 22/24 cases (91.7%), 4/6 invalid refused (66.7%).
-- **Gemini-Alone Baseline**: 18/24 cases (75.0%), 4/6 invalid refused (66.7%), 77.8% reconciliation accuracy.
+Runs the 3 evaluation configurations across the 24 anonymized cases:
+1. **Gemini-Alone Baseline**: Direct fixed prompt to Gemini without SmartCompta validation or candidate filtering.
+2. **SmartCompta AI (Full Pipeline)**: Recognize $\rightarrow$ Extract $\rightarrow$ Validate $\rightarrow$ Reconcile $\rightarrow$ Export.
+3. **Ablation Pipeline (Without Validation)**: Same pipeline with Capability 3 (Validate) disabled.
 
-Verifies that all targets from Charter Item 7 (`>=20/24` cases, `>=5/6` invalid refused, beats Gemini baseline) pass 100%.
-
-### Run 5-capability pipeline on a document or all cases
-
-```powershell
-python src/main.py --pipeline data/evaluation/invoices/pdf/EVAL-INV-TECHMA-TEC-202601-1409.pdf
-```
-
-Runs Recognize -> Extract -> Validate -> Reconcile -> Export on the selected document.
-
-```powershell
-python src/main.py --pipeline
-```
-
-Runs the pipeline on all 24 evaluation cases sequentially.
-
-### Generate only the evaluation dataset
-
-```powershell
-python src/main.py --generate-evaluation
-```
-
-### Generate only the training dataset
-
-```powershell
-python src/main.py --generate-training
-```
-
-### Validate previously generated datasets
-
-```powershell
-python src/main.py --validate
-```
-
-### Generate a report on current datasets
-
-```powershell
-python src/main.py --report
-```
-
-### Use a custom random seed
-
-```powershell
-python src/main.py --generate-all --seed 1234
-```
-
-Same seed → same logical content (reproducible).
-
-### Overwrite existing datasets
-
-```powershell
-python src/main.py --generate-all --overwrite
-```
+All outputs are saved to:
+- `results/benchmark_results.json`: Full case-by-case predictions, expected values, failure reasons, and run provenance.
+- `results/summary_table.csv`: Side-by-side metrics across all configurations.
+- `results/e2e_accuracy.png`: End-to-end accuracy bar chart.
+- `results/accuracy_by_case_type.png`: Valid invoices vs invalid refusals.
+- `results/failure_breakdown.png`: Failure breakdown by pipeline step (`RECOGNIZE`, `EXTRACT`, `VALIDATE`, `RECONCILE`).
 
 ---
 
 ## Running Unit Tests
 
-The test suite covers arithmetic precision, bank continuity, payment method rules, Excel exporter, document classifier ML, and the automated reconciliation engine:
+The test suite covers arithmetic precision, bank continuity, payment method rules, Excel exporter, document classifier ML, reconciliation engine, leak-free invariance, and cache integrity:
 
 ```powershell
 python -m pytest tests/ -v
 ```
 
-85 unit tests are run across:
+94 unit tests are run across 5 test suites:
 - `tests/test_accounting.py` (66 tests)
 - `tests/test_classifier.py` (7 tests)
 - `tests/test_excel_exporter.py` (6 tests)
 - `tests/test_reconciliation_engine.py` (6 tests)
+- `tests/test_pipeline_and_benchmark.py` (9 tests)
 
 ---
 
@@ -212,129 +146,47 @@ SmartCompta_AI/
 │
 ├── data/
 │   ├── evaluation/
-│   │   ├── invoices/
-│   │   │   ├── pdf/              ← PDF invoices (18 valid + 6 invalid)
-│   │   │   └── images/           ← JPEG images (various quality levels)
-│   │   ├── bank_statements/
-│   │   │   ├── pdf/              ← PDF bank statements (4 monthly)
-│   │   │   └── images/           ← JPEG images
-│   │   ├── other_documents/      ← Non-accounting docs (PDF + images)
-│   │   ├── ground_truth/         ← Answer keys (DO NOT feed to AI pipeline)
+│   │   ├── anonymized_cases/     ← Anonymized evaluation PDFs (case_01.pdf ... case_24.pdf)
+│   │   ├── invoices/             ← Generated invoice PDFs & images
+│   │   ├── bank_statements/      ← Bank statement PDFs & images (4 monthly)
+│   │   ├── other_documents/      ← Non-accounting docs (devis, bon de livraison)
+│   │   ├── ground_truth/         ← Isolated answer keys (scorer use ONLY)
 │   │   │   ├── evaluation_invoices_ground_truth.json
 │   │   │   ├── bank_transactions_ground_truth.json
-│   │   │   └── reconciliation_ground_truth.json
-│   │   └── manifests/
-│   │       └── evaluation_manifest.csv
+│   │   │   ├── reconciliation_ground_truth.json
+│   │   │   └── anonymized_mapping.json
+│   │   └── manifests/            ← Evaluation manifest CSV
 │   │
-│   ├── training/
-│   │   ├── documents/            ← Individual text files per training sample
-│   │   ├── labels/
-│   │   │   └── training_labels.csv   ← Main training CSV (text + labels)
-│   │   └── manifests/
-│   │       └── training_manifest.csv
-│   │
+│   ├── training/                 ← 300 independent training samples
+│   ├── cache/                    ← Gemini disk cache with provenance tags
 │   └── exports/                  ← Formatted Excel (.xlsx) workbooks
-│       ├── smartcompta_evaluation.xlsx
-│       └── smartcompta_training.xlsx
 │
 ├── models/
-│   └── document_classifier.joblib ← Serialized trained ML classifier
+│   └── document_classifier.joblib ← Trained scikit-learn TF-IDF model
 │
 ├── reports/
-│   └── generation_report.json    ← Generation metadata + validation results
+│   └── generation_report.json    ← Dataset validation report
+│
+├── results/                      ← Benchmark deliverables
+│   ├── benchmark_results.json    ← Full run outputs + provenance
+│   ├── summary_table.csv         ← Summary metrics table
+│   ├── e2e_accuracy.png          ← Figure 1
+│   ├── accuracy_by_case_type.png ← Figure 2
+│   └── failure_breakdown.png     ← Figure 3
 │
 ├── src/                          ← Source code
 │   ├── accounting/               ← Rules & reconciliation engine
+│   ├── evaluation/               ← Anonymizer, scorer, comparative benchmark
+│   ├── gemini/                   ← Gemini API client with strict mode & rate limiter
 │   ├── generators/               ← Data, PDF, image generators
 │   ├── models/                   ← ML document classifier
-│   ├── utils/                    ← Config, IDs, random seeds, Excel exporter
+│   ├── pipeline/                 ← 5-capability SmartCompta pipeline
+│   ├── ui/                       ← Gradio interactive interface
+│   ├── utils/                    ← Config, IDs, Excel exporter
 │   └── validation/               ← Consistency & dataset checkers
 │
-└── tests/                        ← Unit & integration test suites (85 tests)
+└── tests/                        ← Unit & integration test suites (94 tests)
 ```
-
----
-
-## Ground Truth Files
-
-> ⚠️ **IMPORTANT:** The files in `data/evaluation/ground_truth/` are the **answer keys**.
-> They must **NOT** be used as input to the OCR, LLM or classification pipeline.
-> They are only for evaluating the AI system's output after processing.
-
-### `evaluation_invoices_ground_truth.json`
-
-Contains all original invoice fields, expected values and validity status for all 24 cases.
-
-Key fields:
-- `document_id` — unique identifier
-- `is_valid` — true/false
-- `validity_reason` — OK / ARITHMETIC_ERROR / UNREADABLE / NON_ACCOUNTING_DOCUMENT
-- `expected_validation_error` — human-readable error description (for invalid docs)
-- `payment_method` — CASH / CHEQUE / BANK_TRANSFER / UNKNOWN
-- `payment_method_explicit` — true only when explicitly stated in the document
-- `scenario_tag` — reconciliation scenario label
-
-### `bank_transactions_ground_truth.json`
-
-Contains all bank statement data with verified balances.
-
-Key fields per transaction:
-- `transaction_id` — unique identifier
-- `debit` / `credit` / `balance_after_transaction` — mathematically verified
-- `description` — French banking description
-- `reference` — reference code when available
-
-### `reconciliation_ground_truth.json`
-
-The complete answer key for all 18 valid invoice reconciliation cases.
-
-Key fields:
-- `invoice_id`
-- `related_transaction_ids` — list of matching transaction IDs
-- `expected_status` — MATCHED / PARTIALLY_MATCHED / UNMATCHED / MANUAL_REVIEW / NOT_APPLICABLE
-- `expected_paid_amount`
-- `expected_remaining_amount`
-- `explanation`
-- `confidence_or_review_reason`
-
----
-
-## Training the Document Classifier
-
-The file `data/training/labels/training_labels.csv` is ready to use for training a TF-IDF + Logistic Regression classifier.
-
-### Example Python code
-
-```python
-import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
-
-# Load training data
-df = pd.read_csv("data/training/labels/training_labels.csv")
-
-X = df["extracted_text"]
-y = df["document_type"]
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
-
-# TF-IDF vectorization
-vectorizer = TfidfVectorizer(max_features=5000, ngram_range=(1, 2), sublinear_tf=True)
-X_train_vec = vectorizer.fit_transform(X_train)
-X_test_vec = vectorizer.transform(X_test)
-
-# Logistic Regression
-clf = LogisticRegression(max_iter=1000, C=1.0)
-clf.fit(X_train_vec, y_train)
-
-# Evaluate
-y_pred = clf.predict(X_test_vec)
-print(classification_report(y_test, y_pred))
-```
-
-Target classes: `INVOICE`, `BANK_STATEMENT`, `OTHER`
 
 ---
 
@@ -368,38 +220,11 @@ A bank transaction is **never** used to infer the payment method on an invoice.
 
 ---
 
-## Invalid Document Categories
+## Known System Limitations
 
-| Category | Count | Documents |
-|---|---|---|
-| Non-accounting | 2 | Supplier quotation (devis), delivery note (bon de livraison) |
-| Inconsistent totals | 2 | VAT calculation error, TTC calculation error |
-| Unreadable | 2 | Severely degraded images; original data in ground truth only |
-
----
-
-## Accounting Rules
-
-All monetary calculations use Python's `Decimal` type with `ROUND_HALF_UP` policy.
-
-For each valid invoice:
-```
-TOTAL HT   = SUM(quantity × unit_price_HT)   [per line, rounded to 2 decimals]
-VAT AMOUNT = TOTAL HT × VAT RATE             [rounded to 2 decimals]
-TOTAL TTC  = TOTAL HT + VAT AMOUNT           [rounded to 2 decimals]
-```
-
-Supported VAT rates: **20%**, **14%**, **10%**, **7%**
-
-Currency: **MAD (Moroccan Dirham)**
-
----
-
-## Data Privacy & Compliance
-
-All companies, individuals, addresses, invoice numbers, bank accounts and transactions are **100% synthetic**.
-
-No real financial data, real invoices, or real personal information was used.
+To uphold transparency and the zero-fakery protocol:
+1. **OCR on Scans:** Real OCR (docTR/Tesseract) is not integrated. Capability 1 relies on direct PDF text extraction via `pypdfium2` and heuristic character checks. Scanned image files (`.jpg`) are not directly processed by an OCR engine.
+2. **Reconciliation Tie-Break:** Capability 4 flags ambiguous cases for manual review via deterministic rules rather than calling an interactive Gemini tie-break.
 
 ---
 
@@ -411,6 +236,6 @@ No real financial data, real invoices, or real personal information was used.
 | Authors | Bartal Mohamed Amine, Guelzim Ali |
 | Institution | Université Internationale de Rabat (UIR) |
 | Year | 4th Year — Artificial Intelligence |
-| Academic Year | 2025–2026 |
+| Academic Year | 2026–2027 |
 | Currency | MAD (Moroccan Dirham) |
 | Language | French (documents) |
