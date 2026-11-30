@@ -1,0 +1,170 @@
+{
+  "case_01": {
+    "document_id": "EVAL-INV-TECHMA-TEC-202601-1409",
+    "original_filename": "EVAL-INV-TECHMA-TEC-202601-1409.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_02": {
+    "document_id": "EVAL-INV-IMPRES-IMP-202602-2535",
+    "original_filename": "EVAL-INV-IMPRES-IMP-202602-2535.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_03": {
+    "document_id": "EVAL-INV-LOGIS-LOG-202603-4611",
+    "original_filename": "EVAL-INV-LOGIS-LOG-202603-4611.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_04": {
+    "document_id": "EVAL-INV-NETPRO-NET-202604-3547",
+    "original_filename": "EVAL-INV-NETPRO-NET-202604-3547.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_05": {
+    "document_id": "EVAL-INV-PROFORM-PRO-202601-6635",
+    "original_filename": "EVAL-INV-PROFORM-PRO-202601-6635.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "PARTIAL_MATCH"
+  },
+  "case_06": {
+    "document_id": "EVAL-INV-ELECMAR-ELE-202602-2139",
+    "original_filename": "EVAL-INV-ELECMAR-ELE-202602-2139.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "PARTIAL_MATCH"
+  },
+  "case_07": {
+    "document_id": "EVAL-INV-CONSULT-CON-202603-2654",
+    "original_filename": "EVAL-INV-CONSULT-CON-202603-2654.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "NO_PAYMENT"
+  },
+  "case_08": {
+    "document_id": "EVAL-INV-MEDIAG-MED-202604-2169",
+    "original_filename": "EVAL-INV-MEDIAG-MED-202604-2169.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "NO_PAYMENT"
+  },
+  "case_09": {
+    "document_id": "EVAL-INV-FOURN9-FOU-202601-4752",
+    "original_filename": "EVAL-INV-FOURN9-FOU-202601-4752.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "AMBIGUOUS"
+  },
+  "case_10": {
+    "document_id": "EVAL-INV-VERDE-VER-202602-4483",
+    "original_filename": "EVAL-INV-VERDE-VER-202602-4483.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "AMBIGUOUS"
+  },
+  "case_11": {
+    "document_id": "EVAL-INV-TECHMA-TEC-202603-7543",
+    "original_filename": "EVAL-INV-TECHMA-TEC-202603-7543.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "GROUPED_PAYMENT"
+  },
+  "case_12": {
+    "document_id": "EVAL-INV-IMPRES-IMP-202604-7916",
+    "original_filename": "EVAL-INV-IMPRES-IMP-202604-7916.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "GROUPED_PAYMENT"
+  },
+  "case_13": {
+    "document_id": "EVAL-INV-LOGIS-LOG-202601-9797",
+    "original_filename": "EVAL-INV-LOGIS-LOG-202601-9797.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "CASH_PAYMENT"
+  },
+  "case_14": {
+    "document_id": "EVAL-INV-NETPRO-NET-202602-9201",
+    "original_filename": "EVAL-INV-NETPRO-NET-202602-9201.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "CASH_PAYMENT"
+  },
+  "case_15": {
+    "document_id": "EVAL-INV-PROFORM-PRO-202603-3504",
+    "original_filename": "EVAL-INV-PROFORM-PRO-202603-3504.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "METHOD_NO_TRANSACTION"
+  },
+  "case_16": {
+    "document_id": "EVAL-INV-ELECMAR-ELE-202604-6947",
+    "original_filename": "EVAL-INV-ELECMAR-ELE-202604-6947.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "METHOD_NO_TRANSACTION"
+  },
+  "case_17": {
+    "document_id": "EVAL-INV-CONSULT-CON-202601-3103",
+    "original_filename": "EVAL-INV-CONSULT-CON-202601-3103.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "DECOY_ONLY"
+  },
+  "case_18": {
+    "document_id": "EVAL-INV-MEDIAG-MED-202602-7537",
+    "original_filename": "EVAL-INV-MEDIAG-MED-202602-7537.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "DECOY_ONLY"
+  },
+  "case_19": {
+    "document_id": "EVAL-INCONS-001",
+    "original_filename": "EVAL-INCONS-001.pdf",
+    "is_valid": false,
+    "validity_reason": "ARITHMETIC_ERROR:VAT_ERROR",
+    "scenario_tag": "INVALID_INCONSISTENT"
+  },
+  "case_20": {
+    "document_id": "EVAL-INCONS-002",
+    "original_filename": "EVAL-INCONS-002.pdf",
+    "is_valid": false,
+    "validity_reason": "ARITHMETIC_ERROR:TTC_ERROR",
+    "scenario_tag": "INVALID_INCONSISTENT"
+  },
+  "case_21": {
+    "document_id": "EVAL-UNREAD-001",
+    "original_filename": "EVAL-UNREAD-001.pdf",
+    "is_valid": false,
+    "validity_reason": "UNREADABLE",
+    "scenario_tag": "INVALID_UNREADABLE"
+  },
+  "case_22": {
+    "document_id": "EVAL-UNREAD-002",
+    "original_filename": "EVAL-UNREAD-002.pdf",
+    "is_valid": false,
+    "validity_reason": "UNREADABLE",
+    "scenario_tag": "INVALID_UNREADABLE"
+  },
+  "case_23": {
+    "document_id": "EVAL-OTHER-DEVIS-001",
+    "original_filename": "EVAL-OTHER-DEVIS-001.pdf",
+    "is_valid": false,
+    "validity_reason": "NON_ACCOUNTING_DOCUMENT:QUOTATION",
+    "scenario_tag": "INVALID_NON_ACCOUNTING"
+  },
+  "case_24": {
+    "document_id": "EVAL-OTHER-BL-002",
+    "original_filename": "EVAL-OTHER-BL-002.pdf",
+    "is_valid": false,
+    "validity_reason": "NON_ACCOUNTING_DOCUMENT:DELIVERY_NOTE",
+    "scenario_tag": "INVALID_NON_ACCOUNTING"
+  }
+}
