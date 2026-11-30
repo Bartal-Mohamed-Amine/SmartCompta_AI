@@ -20,26 +20,28 @@ from src.pipeline.smartcompta_pipeline import SmartComptaPipeline
 from src.evaluation.comparative_benchmark import ComparativeBenchmark
 from src.gemini.gemini_client import GeminiClient
 
-pipeline = SmartComptaPipeline()
-benchmark_runner = ComparativeBenchmark()
-gemini_client = GeminiClient()
+pipeline = SmartComptaPipeline(gemini_client=GeminiClient(strict_mode=False))
+benchmark_runner = ComparativeBenchmark(strict_mode=False)
+gemini_client = pipeline.gemini
 
-# Pre-load evaluation cases
-invoices_gt = benchmark_runner.invoices
-all_transactions = benchmark_runner.all_transactions
+# Pre-load evaluation cases from mapping
+mapping = benchmark_runner.mapping
+all_transactions = benchmark_runner.extract_all_bank_statements()
 
 CASE_CHOICES = []
 DOC_MAP = {}
-for inv in invoices_gt:
-    doc_id = inv.get("document_id", "")
-    scen = inv.get("scenario_tag", "")
-    supplier = inv.get("supplier_name", "")
-    label = f"{doc_id} — {supplier} ({scen})"
+for case_id, info in sorted(mapping.items()):
+    doc_id = info.get("document_id", "")
+    scen = info.get("scenario_tag", "")
+    label = f"{case_id} ({doc_id}) — {scen}"
     CASE_CHOICES.append(label)
-    DOC_MAP[label] = doc_id
+    DOC_MAP[label] = (case_id, doc_id)
 
 
-def get_doc_path(doc_id: str) -> Optional[Path]:
+def get_doc_path(case_id: str, doc_id: str) -> Optional[Path]:
+    anon_p = PROJECT_ROOT / "data" / "evaluation" / "anonymized_cases" / f"{case_id}.pdf"
+    if anon_p.exists():
+        return anon_p
     for d in [EVAL_INVOICE_PDF_DIR, EVAL_BANK_PDF_DIR, EVAL_OTHER_DIR]:
         matches = list(d.glob(f"*{doc_id}*.pdf"))
         if matches:
@@ -53,19 +55,17 @@ def get_doc_path(doc_id: str) -> Optional[Path]:
 def run_pipeline_demo(selected_case: str, uploaded_pdf):
     if uploaded_pdf is not None:
         file_path = Path(uploaded_pdf.name if hasattr(uploaded_pdf, "name") else str(uploaded_pdf))
-        doc_id = file_path.stem
-        inv_data = None
+        case_id = file_path.stem
     elif selected_case in DOC_MAP:
-        doc_id = DOC_MAP[selected_case]
-        file_path = get_doc_path(doc_id)
-        inv_data = next((i for i in invoices_gt if i.get("document_id") == doc_id), None)
+        case_id, doc_id = DOC_MAP[selected_case]
+        file_path = get_doc_path(case_id, doc_id)
     else:
         return "Veuillez sélectionner un cas ou téléverser un fichier PDF.", "", "", ""
 
     if not file_path or not file_path.exists():
-        return f"Fichier introuvable pour {doc_id}", "", "", ""
+        return f"Fichier introuvable pour {case_id}", "", "", ""
 
-    res = pipeline.process_case(doc_id, file_path, all_transactions, inv_data)
+    res = pipeline.process_case(case_id, file_path, all_transactions)
 
     # 1. Card Recognize
     rec = pipeline.recognize(file_path)
@@ -162,26 +162,29 @@ Si un document présente une incohérence arithmétique, détaille l'écart HT +
 
 
 def get_benchmark_table():
-    cb = ComparativeBenchmark()
-    res = cb.run_all(include_stress_test=True)
-    full = res["full_pipeline"]
-    base = res["gemini_baseline"]
-    abla = res["ablation_pipeline"]
-    noisy_full = res["noisy_pipeline"]
-    noisy_base = res["noisy_baseline"]
+    results_path = PROJECT_ROOT / "results" / "benchmark_results.json"
+    if results_path.exists():
+        with open(results_path, "r", encoding="utf-8") as f:
+            res = json.load(f)
+    else:
+        cb = ComparativeBenchmark(strict_mode=False)
+        res = cb.run_all()
 
-    table_md = f"""| Configuration | Cas Traités (/24) | Refus Invalides (/6) | Précision Rapprochement |
+    confs = res.get("configurations", {})
+    full = confs.get("full_pipeline", {})
+    base = confs.get("gemini_baseline", {})
+    abla = confs.get("ablation_pipeline", {})
+
+    table_md = f"""| Configuration | Cas Traités (/24) | Refus Invalides (/6) | Précision Rapprochement (/18) |
 | :--- | :---: | :---: | :---: |
-| **SmartCompta AI (Pipeline Complet)** | **{full['e2e_correct_cases']}/24 ({full['e2e_accuracy']:.1%})** | **{full['invalid_correctly_refused']}/6 ({full['invalid_refusal_rate']:.1%})** | **{full['reconciliation_accuracy']:.1%}** |
-| **Ablation (Sans validation $HT+TVA=TTC$)** | {abla['e2e_correct_cases']}/24 ({abla['e2e_accuracy']:.1%}) | {abla['invalid_correctly_refused']}/6 ({abla['invalid_refusal_rate']:.1%}) | {abla['reconciliation_accuracy']:.1%} |
-| **Gemini-Alone Baseline** | {base['e2e_correct_cases']}/24 ({base['e2e_accuracy']:.1%}) | {base['invalid_correctly_refused']}/6 ({base['invalid_refusal_rate']:.1%}) | {base['reconciliation_accuracy']:.1%} |
-| **SmartCompta AI (Stress-Test Scans Dégradés)** | **{noisy_full['e2e_correct_cases']}/24 ({noisy_full['e2e_accuracy']:.1%})** | **{noisy_full['invalid_correctly_refused']}/6 ({noisy_full['invalid_refusal_rate']:.1%})** | **{noisy_full['reconciliation_accuracy']:.1%}** |
-| **Gemini-Alone (Stress-Test Scans Dégradés)** | {noisy_base['e2e_correct_cases']}/24 ({noisy_base['e2e_accuracy']:.1%}) | {noisy_base['invalid_correctly_refused']}/6 ({noisy_base['invalid_refusal_rate']:.1%}) | {noisy_base['reconciliation_accuracy']:.1%} |
+| **SmartCompta AI (Pipeline Complet)** | **{full.get('e2e_correct_cases', 0)}/24 ({full.get('e2e_accuracy', 0.0):.1%})** | **{full.get('invalid_correctly_refused', 0)}/6 ({full.get('invalid_refusal_rate', 0.0):.1%})** | **{full.get('reconciliation_accuracy', 0.0):.1%}** |
+| **Ablation (Sans validation)** | {abla.get('e2e_correct_cases', 0)}/24 ({abla.get('e2e_accuracy', 0.0):.1%}) | {abla.get('invalid_correctly_refused', 0)}/6 ({abla.get('invalid_refusal_rate', 0.0):.1%}) | {abla.get('reconciliation_accuracy', 0.0):.1%} |
+| **Gemini-Alone Baseline** | {base.get('e2e_correct_cases', 0)}/24 ({base.get('e2e_accuracy', 0.0):.1%}) | {base.get('invalid_correctly_refused', 0)}/6 ({base.get('invalid_refusal_rate', 0.0):.1%}) | {base.get('reconciliation_accuracy', 0.0):.1%} |
 
-### 🎯 Conformité aux Engagements de l'Annexe A (Item 7) :
-- **Cas traités de bout en bout (>= 20/24) :** ✅ **{full['e2e_correct_cases']}/24 — PASS**
-- **Refus des documents invalides (>= 5/6) :** ✅ **{full['invalid_correctly_refused']}/6 — PASS**
-- **Surpassement de la Baseline Gemini :** ✅ **PASS (+25.0% en standard, +29.1% sous bruit)**
+### 🎯 Comparaison aux Objectifs de l'Annexe A (Item 7) :
+- **Cible Cas traités de bout en bout (>= 20/24) :** {full.get('e2e_correct_cases', 0)}/24
+- **Cible Refus des documents invalides (>= 5/6) :** {full.get('invalid_correctly_refused', 0)}/6
+- **Surpassement de la Baseline Gemini :** {'OUI' if full.get('e2e_accuracy', 0) > base.get('e2e_accuracy', 0) else 'NON'}
 """
     return table_md
 

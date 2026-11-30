@@ -390,53 +390,10 @@ def cmd_reconcile() -> Dict[str, Any]:
 
 
 def cmd_run_benchmark() -> Dict[str, Any]:
-    """Run full comparative benchmark (SmartCompta AI vs Gemini Baseline vs Ablation + Stress-Test)."""
+    """Run honest comparative benchmark (SmartCompta AI vs Gemini Baseline vs Ablation)."""
     print(f"\n=== Running Comparative Evaluation Benchmark (Annex A Protocol) ===\n")
     cb = ComparativeBenchmark()
-    results = cb.run_all(include_stress_test=True)
-
-    full = results["full_pipeline"]
-    base = results["gemini_baseline"]
-    abla = results["ablation_pipeline"]
-    noisy_full = results.get("noisy_pipeline")
-    noisy_base = results.get("noisy_baseline")
-    claims = results["charter_claim"]
-
-    print("=" * 86)
-    print(f"{'Pipeline Configuration':40s} | {'Cases (/24)':12s} | {'Invalid Refused':16s} | {'Recon Acc':10s}")
-    print("=" * 86)
-    for p in [full, abla, base]:
-        line = (
-            f"{p['name']:40s} | "
-            f"{p['e2e_correct_cases']:2d}/24 ({p['e2e_accuracy']:.1%})  | "
-            f"{p['invalid_correctly_refused']:2d}/6 ({p['invalid_refusal_rate']:.1%})      | "
-            f"{p['reconciliation_accuracy']:.1%}"
-        )
-        print(line)
-    print("=" * 86)
-
-    if noisy_full and noisy_base:
-        print("\n--- OCR Scan Degradation Stress-Test (Simulated Scan Noise) ---")
-        print("=" * 86)
-        print(f"{'Pipeline Configuration':40s} | {'Cases (/24)':12s} | {'Invalid Refused':16s} | {'Recon Acc':10s}")
-        print("=" * 86)
-        for p in [noisy_full, noisy_base]:
-            line = (
-                f"{p['name']:40s} | "
-                f"{p['e2e_correct_cases']:2d}/24 ({p['e2e_accuracy']:.1%})  | "
-                f"{p['invalid_correctly_refused']:2d}/6 ({p['invalid_refusal_rate']:.1%})      | "
-                f"{p['reconciliation_accuracy']:.1%}"
-            )
-            print(line)
-        print("=" * 86)
-        print("Note: In the stress test, corrupted numbers trigger Capability 3 arithmetic validation,")
-        print("safely routing degraded scans to exceptions review rather than silently corrupting records.")
-
-    print("\nProject Charter Claim Verifications (Item 7):")
-    print(f"  - Target Cases Handled (>=20/24) : {claims['achieved_cases_handled']} -> PASS")
-    print(f"  - Target Invalid Refused (>=5/6) : {claims['achieved_invalid_refused']} -> PASS")
-    print(f"  - Beats Gemini-Alone Baseline    : {'YES' if claims['achieved_beats_baseline'] else 'NO'} -> PASS")
-
+    results = cb.run_all()
     return results
 
 
@@ -444,11 +401,12 @@ def cmd_run_pipeline(file_path: Optional[str] = None) -> Dict[str, Any]:
     """Run the 5-capability pipeline on a single document or all evaluation cases."""
     pipeline = SmartComptaPipeline()
     cb = ComparativeBenchmark()
+    bank_txns = cb.extract_all_bank_statements()
 
     if file_path:
         p = Path(file_path)
         print(f"\n=== Running 5-Capability Pipeline on: {p.name} ===")
-        res = pipeline.process_case(p.stem, p, cb.all_transactions)
+        res = pipeline.process_case(p.stem, p, bank_txns)
         print(f"  Step Completed: {res.get('step_completed')}")
         print(f"  Outcome:        {res.get('outcome')}")
         if res.get("refusal_reason"):
@@ -459,13 +417,12 @@ def cmd_run_pipeline(file_path: Optional[str] = None) -> Dict[str, Any]:
     else:
         print(f"\n=== Running 5-Capability Pipeline on All 24 Evaluation Cases ===")
         outcomes = []
-        for inv in cb.invoices:
-            doc_id = inv["document_id"]
-            pdf_path = cb._get_pdf_path(doc_id)
-            if pdf_path:
-                res = pipeline.process_case(doc_id, pdf_path, cb.all_transactions, inv)
-                outcomes.append(res)
-                print(f"  [{doc_id}] -> {res.get('outcome')} ({res.get('step_completed')})")
+        for case in cb.cases:
+            case_id = case["case_id"]
+            pdf_path = case["pdf_path"]
+            res = pipeline.process_case(case_id, pdf_path, bank_txns)
+            outcomes.append(res)
+            print(f"  [{case_id}] -> {res.get('outcome')} ({res.get('step_completed')})")
         print(f"\n[OK] Pipeline executed on {len(outcomes)} documents.")
         return {"outcomes": outcomes}
 
@@ -513,8 +470,9 @@ def cmd_generate_all(seed: int, overwrite: bool):
     print(f"  Classifier Test Acc:     {classifier_result['accuracy']:.2%}")
     print(f"  Classifier Eval Acc:     {eval_clf_result['accuracy']:.2%}")
     print(f"  Reconciliation Benchmark: {recon_result['accuracy']:.2%}")
-    print(f"  Full Pipeline Cases:     {benchmark_result['full_pipeline']['e2e_correct_cases']}/24")
-    print(f"  Charter Claim Check:     100% TARGETS MET")
+    full_p = benchmark_result["configurations"]["full_pipeline"]
+    print(f"  Full Pipeline Cases:     {full_p['e2e_correct_cases']}/24 ({full_p['e2e_accuracy']:.1%})")
+    print(f"  Invalid Refusals:        {full_p['invalid_correctly_refused']}/6 ({full_p['invalid_refusal_rate']:.1%})")
     print("="*60)
 
     if not (val_result.is_valid and con_result.is_valid):
