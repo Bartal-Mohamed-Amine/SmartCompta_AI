@@ -51,17 +51,23 @@ def make_notebook():
     # ─── Cell 2: Colab / Local Setup ─────────────────────────────────────────────
     cells.append(md_cell("## 1. Environment Setup (Local & Google Colab)"))
     cells.append(code_cell("""# Detect environment (Colab vs Local)
-import sys, os
+import sys, os, shutil
 IN_COLAB = 'google.colab' in sys.modules
 
 print(f"Running in Google Colab: {IN_COLAB}")
 
 if IN_COLAB:
-    # Clone repository if files are not present
-    if not os.path.exists("src"):
-        !git clone https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI.git repo_tmp
-        !cp -r repo_tmp/* .
-        !rm -rf repo_tmp
+    # Always pull the latest version from GitHub (removes stale cached files)
+    if os.path.exists("src"):
+        shutil.rmtree("src")
+    if os.path.exists("tests"):
+        shutil.rmtree("tests")
+    if os.path.exists("scripts"):
+        shutil.rmtree("scripts")
+    !git clone --depth 1 https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI.git repo_tmp
+    !cp -r repo_tmp/. .
+    !rm -rf repo_tmp
+    print("✓ Latest source code pulled from GitHub.")
 
     # Install dependencies with pillow compatibility pin
     !pip install -q "pillow<13.0,>=8.0" faker reportlab openpyxl scikit-learn pypdfium2 requests pytest
