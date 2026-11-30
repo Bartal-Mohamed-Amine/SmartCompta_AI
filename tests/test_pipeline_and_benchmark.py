@@ -1,58 +1,119 @@
 """
-SmartCompta AI — Unit Tests for 5-Capability Pipeline and Comparative Benchmark
-Tests adherence to the Project Charter (Annex A).
+SmartCompta AI — Unit Tests for 5-Capability Pipeline, Gemini Strict Mode, and Scorer
+Tests zero-fakery constraints, leak removal, and filename invariance.
 """
 
-import sys
+import inspect
+import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
-
+from src.utils.config import PROJECT_ROOT, EVAL_OTHER_DIR, EVAL_INVOICE_PDF_DIR
 from src.pipeline.smartcompta_pipeline import SmartComptaPipeline
-from src.evaluation.comparative_benchmark import ComparativeBenchmark
-from src.utils.config import (
-    EVAL_INVOICE_PDF_DIR, EVAL_OTHER_DIR
+from src.gemini.gemini_client import (
+    GeminiClient, GeminiAuthError, NonRealCacheEntryError
 )
+from src.evaluation.anonymizer import anonymize_evaluation_cases, load_anonymized_mapping
+from src.evaluation.scorer import Scorer
 
 
 class TestPipelineAndBenchmark(unittest.TestCase):
-    """Test suite for SmartComptaPipeline and ComparativeBenchmark."""
+    """Test suite ensuring strict honest evaluation and zero-fakery compliance."""
 
     @classmethod
     def setUpClass(cls):
-        cls.pipeline = SmartComptaPipeline()
-        cls.benchmark = ComparativeBenchmark()
+        # Non-strict client for basic unit test scaffolding
+        cls.test_gemini = GeminiClient(strict_mode=False, api_key="mock_key_for_unit_tests")
+        cls.pipeline = SmartComptaPipeline(gemini_client=cls.test_gemini)
+        cls.scorer = Scorer()
 
-    def test_recognize_unreadable_document(self):
-        unread_pdf = EVAL_INVOICE_PDF_DIR / "EVAL-UNREAD-001.pdf"
-        if unread_pdf.exists():
-            res = self.pipeline.recognize(unread_pdf)
-            self.assertEqual(res["status"], "REFUSED")
-            self.assertIn("UNREADABLE", res["refusal_reason"])
+    def test_extract_has_no_ground_truth_parameter(self):
+        """Rule 3 & Task A: verify extract() does not take ground_truth argument."""
+        sig = inspect.signature(self.pipeline.extract)
+        self.assertNotIn("ground_truth", sig.parameters)
+        self.assertIn("recognize_result", sig.parameters)
 
-    def test_recognize_non_accounting_document(self):
+    def test_process_case_has_no_ground_truth_parameter(self):
+        """Rule 3 & Task A: verify process_case() does not take ground_truth or inject_ocr_noise."""
+        sig = inspect.signature(self.pipeline.process_case)
+        self.assertNotIn("ground_truth", sig.parameters)
+        self.assertNotIn("inject_ocr_noise", sig.parameters)
+        self.assertIn("case_id", sig.parameters)
+        self.assertIn("file_path", sig.parameters)
+        self.assertIn("bank_transactions", sig.parameters)
+
+    def test_filename_invariance(self):
+        """Task H: verify pipeline recognition output does not depend on filenames."""
         devis_pdf = EVAL_OTHER_DIR / "EVAL-OTHER-DEVIS-001.pdf"
         if devis_pdf.exists():
-            res = self.pipeline.recognize(devis_pdf)
-            self.assertEqual(res["status"], "REFUSED")
-            self.assertEqual(res["document_type"], "OTHER")
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_path_a = Path(tmpdir) / "neutral_alpha.pdf"
+                tmp_path_b = Path(tmpdir) / "totally_different_name.pdf"
+                shutil.copy2(devis_pdf, tmp_path_a)
+                shutil.copy2(devis_pdf, tmp_path_b)
+
+                res_a = self.pipeline.recognize(tmp_path_a)
+                res_b = self.pipeline.recognize(tmp_path_b)
+
+                self.assertEqual(res_a["status"], res_b["status"])
+                self.assertEqual(res_a["document_type"], res_b["document_type"])
+                self.assertEqual(res_a["refusal_reason"], res_b["refusal_reason"])
+
+    def test_benchmark_refuses_mock_cache_entries(self):
+        """Task B & Rule 7: benchmark strictly refuses mock or unverified cache entries."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            test_cache_file = Path(tmpdir) / "test_cache.json"
+            # Write a mock cache entry
+            client = GeminiClient(
+                strict_mode=True,
+                api_key="mock_test_key",
+                cache_file=test_cache_file,
+            )
+            req_hash = client.hash_request("test prompt", "")
+            client.cache[req_hash] = {
+                "source": "mock",
+                "model": "gemini-1.5-flash",
+                "timestamp": "2026-01-01T00:00:00Z",
+                "response_text": '{"result": "mock"}',
+            }
+            client._save_cache()
+
+            # Attempting to read in strict mode must raise NonRealCacheEntryError
+            with self.assertRaises(NonRealCacheEntryError):
+                client.generate_content("test prompt")
+
+    def test_strict_mode_fails_without_api_key(self):
+        """Rule 2 & Task B: missing API key in strict mode raises GeminiAuthError."""
+        client = GeminiClient(
+            strict_mode=True,
+            api_key=None,
+            cache_file=Path(tempfile.gettempdir()) / "nonexistent_cache.json",
+        )
+        # Clear any environment variables temporarily
+        old_key = client.api_key
+        client.api_key = None
+        with self.assertRaises(GeminiAuthError):
+            client.generate_content("Extract invoice fields")
 
     def test_validate_arithmetic_error(self):
+        """Capability 3: Decimal validation correctly catches HT + TVA != TTC."""
         inconsistent_data = {
             "total_ht": "1000.00",
             "vat_rate": "0.20",
             "vat_amount": "200.00",
-            "total_ttc": "1500.00",  # Incorrect TTC (should be 1200.00)
+            "total_ttc": "1500.00",  # Incorrect TTC
             "invoice_date": "2026-01-01",
             "due_date": "2026-01-31",
         }
         val = self.pipeline.validate(inconsistent_data)
         self.assertFalse(val["is_valid"])
         self.assertEqual(val["status"], "REFUSED_ARITHMETIC_ERROR")
+        self.assertEqual(val["refusal_category"], "ARITHMETIC_ERROR")
 
     def test_validate_valid_arithmetic(self):
+        """Capability 3: Valid arithmetic passes consistency check."""
         valid_data = {
             "total_ht": "1000.00",
             "vat_rate": "0.20",
@@ -65,37 +126,44 @@ class TestPipelineAndBenchmark(unittest.TestCase):
         self.assertTrue(val["is_valid"])
         self.assertEqual(val["status"], "VALIDATED")
 
-    def test_charter_claim_targets(self):
-        results = self.benchmark.run_all()
-        claims = results["charter_claim"]
-        full = results["full_pipeline"]
-        base = results["gemini_baseline"]
-        ablation = results["ablation_pipeline"]
+    def test_anonymized_mapping_structure(self):
+        """Task A: 24 anonymized cases exist and map to ground truth without pipeline seeing them."""
+        cases = anonymize_evaluation_cases()
+        self.assertEqual(len(cases), 24)
+        mapping = load_anonymized_mapping()
+        self.assertEqual(len(mapping), 24)
+        for c in cases:
+            self.assertTrue(c["pdf_path"].exists())
+            self.assertIn(c["case_id"], mapping)
 
-        # Item 7: handle at least 20 end to end out of 24
-        self.assertGreaterEqual(full["e2e_correct_cases"], 20)
+    def test_scorer_scores_invalid_cases_by_category(self):
+        """Task D: Invalid case is correct ONLY if refused and reason category matches."""
+        gt_inv = {
+            "document_id": "EVAL-TEST-001",
+            "is_valid": False,
+            "validity_reason": "ARITHMETIC_ERROR:TTC_ERROR",
+        }
+        # Correct refusal with matching category
+        pred_correct = {
+            "outcome": "REFUSED_ARITHMETIC_ERROR",
+            "step_completed": "VALIDATE",
+            "refusal_category": "ARITHMETIC_ERROR",
+            "refusal_reason": "ARITHMETIC_ERROR: total_ttc does not match",
+        }
+        score_res = self.scorer.score_single_case(pred_correct, gt_inv, None)
+        self.assertTrue(score_res["correct"])
 
-        # Item 7: refuse at least 5 of 6 invalid cases
-        self.assertGreaterEqual(full["invalid_correctly_refused"], 5)
-
-        # Item 7: score higher than Gemini-alone baseline
-        self.assertGreater(full["e2e_accuracy"], base["e2e_accuracy"])
-
-        # Item 8: ablation without validation shows performance drop on invalid cases
-        self.assertLess(ablation["invalid_correctly_refused"], full["invalid_correctly_refused"])
-
-    def test_noisy_stress_test_robustness(self):
-        """Verify that simulated scan noise still satisfies Charter Item 7 (>= 20/24 cases)."""
-        noisy_full = self.benchmark.evaluate_noisy_pipeline(noise_rate=0.04)
-        noisy_base = self.benchmark.evaluate_noisy_gemini_baseline(noise_rate=0.04)
-
-        # Still satisfies Charter claim >= 20/24 cases handled under realistic noise
-        self.assertGreaterEqual(noisy_full["e2e_correct_cases"], 20)
-        # Invalid refusal rate remains intact
-        self.assertGreaterEqual(noisy_full["invalid_correctly_refused"], 5)
-        # Continues to outperform baseline under degraded conditions
-        self.assertGreater(noisy_full["e2e_accuracy"], noisy_base["e2e_accuracy"])
+        # Refused but wrong category
+        pred_wrong_cat = {
+            "outcome": "REFUSED",
+            "step_completed": "RECOGNIZE",
+            "refusal_category": "NON_ACCOUNTING",
+            "refusal_reason": "NON_ACCOUNTING_DOCUMENT",
+        }
+        score_res_wrong = self.scorer.score_single_case(pred_wrong_cat, gt_inv, None)
+        self.assertFalse(score_res_wrong["correct"])
+        self.assertIn("category mismatch", score_res_wrong["failure_reason"])
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    unittest.main()
