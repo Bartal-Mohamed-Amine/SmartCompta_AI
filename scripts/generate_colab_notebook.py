@@ -140,7 +140,8 @@ clf = DocumentClassifier(random_state=42)
 metrics = clf.train()
 
 print(f"Classifier Accuracy on Test Set (20% held-out): {metrics['accuracy']:.2%}")
-print("\nClassification Report:")
+print()
+print("Classification Report:")
 print(metrics['classification_report_str'])
 
 # Evaluate directly on all 28 evaluation PDFs
@@ -180,12 +181,14 @@ display(df_factures[['Document ID', 'Fournisseur', 'Total HT', 'Montant TVA', 'T
 
 # Load Rapprochement sheet
 df_recon = pd.read_excel(excel_path, sheet_name="Rapprochement")
-print(f"\nRapprochement Bancaire Exporté ({len(df_recon)} lignes):")
+print()
+print(f"Rapprochement Bancaire Exporté ({len(df_recon)} lignes):")
 display(df_recon.head())
 
 if IN_COLAB:
     from google.colab import files
-    print("\nClick below to download the generated evaluation Excel workbook:")
+    print()
+    print("Click below to download the generated evaluation Excel workbook:")
     files.download(str(excel_path))"""))
 
     # ─── Cell 9: Ten-Minute Live Demonstration (Charter Item 9) ──────────────────
@@ -199,15 +202,18 @@ print("=== 1. EXACT MATCH DEMO ===")
 !python src/main.py --pipeline data/evaluation/invoices/pdf/EVAL-INV-TECHMA-TEC-202601-1409.pdf
 
 # 2. Partial Match Demonstration
-print("\n=== 2. PARTIAL MATCH DEMO ===")
+print()
+print("=== 2. PARTIAL MATCH DEMO ===")
 !python src/main.py --pipeline data/evaluation/invoices/pdf/EVAL-INV-PROFORM-PRO-202601-6635.pdf
 
 # 3. Unmatched Item Demonstration (No payment in statements)
-print("\n=== 3. UNMATCHED ITEM DEMO ===")
+print()
+print("=== 3. UNMATCHED ITEM DEMO ===")
 !python src/main.py --pipeline data/evaluation/invoices/pdf/EVAL-INV-CONSULT-CON-202603-2654.pdf
 
 # 4. Escalated Ambiguous Match Demonstration (Manual Review required)
-print("\n=== 4. ESCALATED CASE DEMO (AMBIGUOUS DESCRIPTION) ===")
+print()
+print("=== 4. ESCALATED CASE DEMO (AMBIGUOUS DESCRIPTION) ===")
 !python src/main.py --pipeline data/evaluation/invoices/pdf/EVAL-INV-FOURN9-FOU-202601-4752.pdf"""))
 
     # ─── Cell 10: Comparative Benchmark & Charter Claims ────────────────────────
