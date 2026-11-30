@@ -10,7 +10,7 @@ Measures End-to-End Case Accuracy (/24), Invalid Refusal Rate (/6), and Componen
 import json
 from pathlib import Path
 from decimal import Decimal
-from typing import Dict, List, Any, Tuple, Optional
+from typing import Dict, List, Any, Tuple
 
 from src.utils.config import (
     EVAL_GROUND_TRUTH_DIR, EVAL_INVOICE_PDF_DIR, EVAL_BANK_PDF_DIR,
@@ -44,7 +44,7 @@ class ComparativeBenchmark:
                 return json.load(f)
         return []
 
-    def _get_pdf_path(self, doc_id: str) -> Optional[Path]:
+    def _get_pdf_path(self, doc_id: str):
         for d in [EVAL_INVOICE_PDF_DIR, EVAL_BANK_PDF_DIR, EVAL_OTHER_DIR]:
             matches = list(d.glob(f"*{doc_id}*.pdf"))
             if matches:

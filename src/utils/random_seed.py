@@ -6,6 +6,7 @@ Provides reproducible randomness throughout the generation pipeline.
 import random
 import numpy as np
 from faker import Faker
+from typing import Generator
 
 
 _SEED: int = 42

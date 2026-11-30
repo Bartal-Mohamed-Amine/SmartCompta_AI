@@ -22,6 +22,7 @@ import csv
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Dict, Any, Optional, List
 
 # Configure utf-8 encoding for standard output if supported
 if hasattr(sys.stdout, "reconfigure"):
