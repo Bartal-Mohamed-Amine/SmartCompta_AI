@@ -236,6 +236,17 @@ Compares:
 Runs the complete test suite verifying arithmetic precision, month continuity, payment method rules, Excel exporter, ML classifier, OCR stress-test robustness, and end-to-end pipeline."""))
     cells.append(code_cell("""!python -m pytest tests/ -v"""))
 
+    # ─── Cell 12: Interactive Web UI & Conversational Gemini Assistant ──────────
+    cells.append(md_cell("""## 11. Interface Web Interactive & Assistant Conversationnel Gemini (Gradio)
+Cette cellule ouvre **la fenêtre interactive complète** directement dans votre navigateur / Google Colab :
+- **Onglet 1 : Démonstration 10-Minutes (Les 5 Capacités)** : Sélectionnez un cas d'évaluation ou téléversez un PDF et lancez le pipeline en 1 clic.
+- **Onglet 2 : Parler directement à Gemini (Assistant Chatbot)** : Posez vos questions en direct à l'IA (*« Pourquoi cette facture est en revue manuelle ? »*, *« Quel est le solde restant ? »*, *« Détaille l'erreur arithmétique »*).
+- **Onglet 3 : Benchmark & Métriques** : Tableau comparatif interactif en direct."""))
+    cells.append(code_cell("""from src.ui.app import launch_app
+
+# Ouvre la fenêtre interactive directement dans Colab avec un lien public pour le jury
+launch_app(share=True)"""))
+
     notebook_content = {
         "cells": cells,
         "metadata": {

@@ -579,6 +579,14 @@ def main():
         help="Run 5-capability pipeline on a single file or ALL evaluation cases"
     )
     parser.add_argument(
+        "--ui", action="store_true",
+        help="Launch interactive Gradio Web UI dashboard and Gemini chatbot"
+    )
+    parser.add_argument(
+        "--share", action="store_true",
+        help="Create a public Gradio live link (useful for Colab)"
+    )
+    parser.add_argument(
         "--seed", type=int, default=DEFAULT_SEED,
         help=f"Random seed (default: {DEFAULT_SEED})"
     )
@@ -594,7 +602,7 @@ def main():
         args.generate_all, args.generate_evaluation, args.generate_training,
         args.validate, args.report, args.export_excel, args.train_classifier,
         bool(args.classify), args.eval_classifier, args.reconcile,
-        args.benchmark, bool(args.pipeline)
+        args.benchmark, bool(args.pipeline), args.ui
     ]
     if not any(actions):
         parser.print_help()
@@ -602,7 +610,11 @@ def main():
 
     seed = args.seed
 
-    if args.generate_all:
+    if args.ui:
+        from src.ui.app import launch_app
+        print("\n=== Launching SmartCompta AI Interactive Web UI & Gemini Chatbot ===\n")
+        launch_app(share=args.share)
+    elif args.generate_all:
         cmd_generate_all(seed, args.overwrite)
     else:
         if args.generate_evaluation:
