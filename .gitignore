@@ -13,6 +13,11 @@ build/
 .ruff_cache/
 *.log
 
+# Environment & secrets
+.env
+.env.*
+*.key
+
 # IDE
 .vscode/
 .idea/
