@@ -44,7 +44,7 @@ def make_notebook():
 - **1 · Problem:** *"Every month I spend hours reading supplier invoices and bank statements, re-typing the data into Excel and checking line by line which invoice was paid — and I make data-entry errors, miss payments and am never sure a match is right."*
 - **2 · Target User:** Accounting assistant or accountant in a small business (e.g. *Kawtar Benjelloun, Comptable chez Almadar Distribution SARL*).
 - **3 · The 5 Capabilities:**
-  1. `Recognize`: Document file $\rightarrow$ document type + PDF text layer (pypdfium2) + readability heuristic
+  1. `Recognize`: Document file $\rightarrow$ document type + PDF text layer (`pypdfium2`) / Tesseract OCR + confidence check
   2. `Extract`: Document text $\rightarrow$ invoice/bank fields (Gemini fixed-schema, cached to disk)
   3. `Validate`: Extracted data $\rightarrow$ checked records + error/confidence flags ($HT + TVA = TTC$, date sanity)
   4. `Reconcile`: Invoice + statement transactions $\rightarrow$ matched / partially matched / unmatched / manual review
@@ -207,7 +207,7 @@ for fig_name in ["e2e_accuracy.png", "accuracy_by_case_type.png", "failure_break
         display(Image(filename=str(fig_p)))"""))
 
     # ─── Cell 11: Unit Tests ────────────────────────────────────────────────────
-    cells.append(md_cell("""## 10. Automated Test Suite (97 Unit Tests)
+    cells.append(md_cell("""## 10. Automated Test Suite (98 Unit Tests)
 Runs tests verifying arithmetic precision, month continuity, payment method rules, Excel exporter, ML classifier, and leak-free invariance."""))
     cells.append(code_cell("""!python -m pytest tests/ -v"""))
 
