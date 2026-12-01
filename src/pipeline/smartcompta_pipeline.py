@@ -8,6 +8,7 @@ Conforming to Charter Annex A and Zero-Fakery Protocol:
 5. Export (Monthly Excel workbook + exceptions sheet)
 """
 
+import os
 import json
 import re
 import shutil
@@ -43,14 +44,33 @@ class OCREngineUnavailableError(RuntimeError):
     pass
 
 
+def _resolve_tesseract_cmd() -> Optional[str]:
+    """Locate tesseract binary from PATH or standard Windows install paths."""
+    if not HAS_PYTESSERACT:
+        return None
+    found = shutil.which("tesseract")
+    if found:
+        return found
+    cmd = getattr(pytesseract.pytesseract, "tesseract_cmd", "tesseract")
+    if cmd and Path(cmd).exists():
+        return cmd
+    local_app = os.environ.get("LOCALAPPDATA", "")
+    candidates = [
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+    ]
+    if local_app:
+        candidates.insert(0, str(Path(local_app) / "Programs" / "Tesseract-OCR" / "tesseract.exe"))
+    for win_path in candidates:
+        if Path(win_path).exists():
+            pytesseract.pytesseract.tesseract_cmd = win_path
+            return win_path
+    return None
+
+
 def is_tesseract_available() -> bool:
     """Return True if pytesseract is installed and the tesseract binary is reachable."""
-    if not HAS_PYTESSERACT:
-        return False
-    if shutil.which("tesseract"):
-        return True
-    cmd = getattr(pytesseract.pytesseract, "tesseract_cmd", "tesseract")
-    return Path(cmd).exists()
+    return _resolve_tesseract_cmd() is not None
 
 
 def run_tesseract_ocr(img: Image.Image) -> Tuple[str, float]:
@@ -310,6 +330,7 @@ class SmartComptaPipeline:
         prompt = f"""Extraire les champs comptables de cette facture fournisseur au format JSON strict.
 Règles strictes :
 - Ne jamais inventer de champ non présent dans le texte.
+- The supplier identifier (RC:, ICE:, IF:) is often printed in the header or footer; look there as well.
 - Le mode de paiement (payment_method) doit être 'CASH', 'CHEQUE', 'BANK_TRANSFER' UNIQUEMENT s'il est explicitement écrit dans le texte, sinon mettre 'UNKNOWN'.
 - 'payment_method_explicit' doit être true UNIQUEMENT si le mode de paiement est explicitement mentionné dans le texte, false sinon.
 - Format JSON attendu :
@@ -339,7 +360,8 @@ Texte du document :
 
         try:
             data = json.loads(clean_json)
-        except Exception:
+        except Exception as exc:
+            print(f"  [WARN] Invoice extract JSON parse error: {exc}")
             data = {}
 
         return data

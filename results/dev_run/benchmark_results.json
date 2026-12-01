@@ -1,0 +1,2451 @@
+{
+  "provenance": {
+    "date": "2026-12-01T21:05:18.059080+00:00",
+    "dataset": "dev",
+    "git_commit": "6d1a36603e859da3c34281faa6e78370a6af5936",
+    "model_name": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "strict_mode": true,
+    "real_api_calls": 48,
+    "cache_hits": 22,
+    "failed_calls": 0,
+    "tie_break_full": {
+      "tie_break_invocations": 2,
+      "tie_break_api_calls": 2,
+      "tie_break_cache_hits": 0,
+      "tie_break_invalid_responses": 0
+    },
+    "tie_break_ablation": {
+      "tie_break_invocations": 2,
+      "tie_break_api_calls": 0,
+      "tie_break_cache_hits": 2,
+      "tie_break_invalid_responses": 0
+    },
+    "last_prompt_hash": "3bd42a2b6f798fe6344b6b1e2e9587719552bb5eb2b8f41f95c3d8f61276d4e7",
+    "prompt_hashes": {
+      "baseline_template": "41588d905a7d3a26"
+    }
+  },
+  "bank_transaction_evaluation": {
+    "total_ground_truth_transactions": 34,
+    "correctly_extracted_transactions": 34,
+    "transaction_extraction_accuracy": 1.0
+  },
+  "bank_statement_validation": {
+    "is_valid": true,
+    "status": "VALIDATED",
+    "per_statement": [
+      {
+        "statement_id": "DEV-STMT-2026-01",
+        "is_valid": true,
+        "status": "VALIDATED",
+        "errors": [],
+        "warnings": [],
+        "flags": {
+          "opening_balance": "125000.00",
+          "computed_closing_balance": "178386.23",
+          "stated_closing_balance": "178386.23",
+          "closing_balance_ok": true,
+          "running_balances_ok": true
+        },
+        "confidence": "HIGH"
+      },
+      {
+        "statement_id": "DEV-STMT-2026-02",
+        "is_valid": true,
+        "status": "VALIDATED",
+        "errors": [],
+        "warnings": [],
+        "flags": {
+          "opening_balance": "178386.23",
+          "computed_closing_balance": "262385.95",
+          "stated_closing_balance": "262385.95",
+          "closing_balance_ok": true,
+          "running_balances_ok": true
+        },
+        "confidence": "HIGH"
+      },
+      {
+        "statement_id": "DEV-STMT-2026-03",
+        "is_valid": true,
+        "status": "VALIDATED",
+        "errors": [],
+        "warnings": [],
+        "flags": {
+          "opening_balance": "262385.95",
+          "computed_closing_balance": "207494.61",
+          "stated_closing_balance": "207494.61",
+          "closing_balance_ok": true,
+          "running_balances_ok": true
+        },
+        "confidence": "HIGH"
+      },
+      {
+        "statement_id": "DEV-STMT-2026-04",
+        "is_valid": true,
+        "status": "VALIDATED",
+        "errors": [],
+        "warnings": [],
+        "flags": {
+          "opening_balance": "207494.61",
+          "computed_closing_balance": "463622.53",
+          "stated_closing_balance": "463622.53",
+          "closing_balance_ok": true,
+          "running_balances_ok": true
+        },
+        "confidence": "HIGH"
+      }
+    ],
+    "continuity_errors": [],
+    "month_continuity_ok": true,
+    "all_errors": []
+  },
+  "configurations": {
+    "gemini_baseline": {
+      "config_name": "Gemini-Alone Baseline",
+      "dataset": "dev",
+      "gemini_used": true,
+      "total_cases": 24,
+      "e2e_correct_cases": 11,
+      "valid_correct_cases": 9,
+      "e2e_accuracy": 0.4583333333333333,
+      "total_invalid": 6,
+      "invalid_correctly_refused": 2,
+      "invalid_refusal_rate": 0.3333333333333333,
+      "total_valid": 18,
+      "classification_correct": 22,
+      "classification_accuracy": 0.9166666666666666,
+      "field_level_correct": 126,
+      "field_level_total": 126,
+      "field_level_accuracy": 1.0,
+      "payment_method_correct": 18,
+      "payment_method_accuracy": 1.0,
+      "reconciliation_correct": 9,
+      "reconciliation_accuracy": 0.5,
+      "case_results": [
+        {
+          "case_id": "case_01",
+          "document_id": "DEV-INV-TECHMA-TEC-202601-2303",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "DEV-INV-IMPRES-IMP-202602-7533",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "DEV-INV-LOGIS-LOG-202603-6597",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "DEV-INV-NETPRO-NET-202604-6670",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "DEV-INV-PROFORM-PRO-202601-7125",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "DEV-INV-ELECMAR-ELE-202602-7320",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "DEV-INV-CONSULT-CON-202603-4765",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "DEV-INV-MEDIAG-MED-202604-2982",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='UNMATCHED' paid=0.00 remaining=30155.44; got status='NOT_APPLICABLE' paid=30155.44 remaining=0.00",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='UNMATCHED' paid=0.00 remaining=30155.44; got status='NOT_APPLICABLE' paid=30155.44 remaining=0.00",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "DEV-INV-FOURN9-FOU-202601-8903",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=56141.26; got status='MATCHED' paid=56141.26 remaining=0.00",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=56141.26; got status='MATCHED' paid=56141.26 remaining=0.00",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "DEV-INV-VERDE-VER-202602-8887",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=31098.18; got status='MATCHED' paid=31098.18 remaining=0.00",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=31098.18; got status='MATCHED' paid=31098.18 remaining=0.00",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "DEV-INV-TECHMA-TEC-202603-8021",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "DEV-INV-IMPRES-IMP-202604-5434",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "DEV-INV-LOGIS-LOG-202601-5762",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=4135.59 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=4135.59",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=4135.59 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=4135.59",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "DEV-INV-NETPRO-NET-202602-6867",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=51937.58 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=51937.58",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=51937.58 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=51937.58",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "DEV-INV-PROFORM-PRO-202603-2415",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='NOT_APPLICABLE' paid=0.00 remaining=54917.92",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='NOT_APPLICABLE' paid=0.00 remaining=54917.92",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "DEV-INV-CONSULT-CON-202601-5119",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "DEV-INV-MEDIAG-MED-202602-3390",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "DEV-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "DEV-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "DEV-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "ERROR",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECOGNIZE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "DEV-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "ERROR",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECOGNIZE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_23",
+          "document_id": "DEV-OTHER-DEVIS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_24",
+          "document_id": "DEV-OTHER-BL-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        }
+      ],
+      "failed_cases": [
+        {
+          "case_id": "case_08",
+          "document_id": "DEV-INV-MEDIAG-MED-202604-2982",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='UNMATCHED' paid=0.00 remaining=30155.44; got status='NOT_APPLICABLE' paid=30155.44 remaining=0.00"
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "DEV-INV-FOURN9-FOU-202601-8903",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=56141.26; got status='MATCHED' paid=56141.26 remaining=0.00"
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "DEV-INV-VERDE-VER-202602-8887",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=31098.18; got status='MATCHED' paid=31098.18 remaining=0.00"
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "DEV-INV-TECHMA-TEC-202603-8021",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77"
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "DEV-INV-IMPRES-IMP-202604-5434",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58"
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "DEV-INV-LOGIS-LOG-202601-5762",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=4135.59 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=4135.59"
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "DEV-INV-NETPRO-NET-202602-6867",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=51937.58 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=51937.58"
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "DEV-INV-PROFORM-PRO-202603-2415",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79"
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='NOT_APPLICABLE' paid=0.00 remaining=54917.92"
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "DEV-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "DEV-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "DEV-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'"
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "DEV-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'"
+        }
+      ]
+    },
+    "full_pipeline": {
+      "config_name": "SmartCompta AI (Final)",
+      "dataset": "dev",
+      "gemini_used": true,
+      "total_cases": 24,
+      "e2e_correct_cases": 17,
+      "valid_correct_cases": 13,
+      "e2e_accuracy": 0.7083333333333334,
+      "total_invalid": 6,
+      "invalid_correctly_refused": 4,
+      "invalid_refusal_rate": 0.6666666666666666,
+      "total_valid": 18,
+      "classification_correct": 22,
+      "classification_accuracy": 0.9166666666666666,
+      "field_level_correct": 126,
+      "field_level_total": 126,
+      "field_level_accuracy": 1.0,
+      "payment_method_correct": 18,
+      "payment_method_accuracy": 1.0,
+      "reconciliation_correct": 13,
+      "reconciliation_accuracy": 0.7222222222222222,
+      "case_results": [
+        {
+          "case_id": "case_01",
+          "document_id": "DEV-INV-TECHMA-TEC-202601-2303",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "DEV-INV-IMPRES-IMP-202602-7533",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "DEV-INV-LOGIS-LOG-202603-6597",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "DEV-INV-NETPRO-NET-202604-6670",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "DEV-INV-PROFORM-PRO-202601-7125",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "DEV-INV-ELECMAR-ELE-202602-7320",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='PARTIALLY_MATCHED' paid=14972.24 remaining=9981.49; got status='UNMATCHED' paid=0.00 remaining=24953.73",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='PARTIALLY_MATCHED' paid=14972.24 remaining=9981.49; got status='UNMATCHED' paid=0.00 remaining=24953.73",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "DEV-INV-CONSULT-CON-202603-4765",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "DEV-INV-MEDIAG-MED-202604-2982",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "DEV-INV-FOURN9-FOU-202601-8903",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "DEV-INV-VERDE-VER-202602-8887",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "DEV-INV-TECHMA-TEC-202603-8021",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "DEV-INV-IMPRES-IMP-202604-5434",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "DEV-INV-LOGIS-LOG-202601-5762",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "DEV-INV-NETPRO-NET-202602-6867",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "DEV-INV-PROFORM-PRO-202603-2415",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='UNMATCHED' paid=0.00 remaining=54917.92",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='UNMATCHED' paid=0.00 remaining=54917.92",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "DEV-INV-CONSULT-CON-202601-5119",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "DEV-INV-MEDIAG-MED-202602-3390",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "DEV-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "REFUSED_ARITHMETIC_ERROR",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "DEV-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "REFUSED_ARITHMETIC_ERROR",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "DEV-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "ERROR",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECOGNIZE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "DEV-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "ERROR",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECOGNIZE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_23",
+          "document_id": "DEV-OTHER-DEVIS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_24",
+          "document_id": "DEV-OTHER-BL-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        }
+      ],
+      "failed_cases": [
+        {
+          "case_id": "case_06",
+          "document_id": "DEV-INV-ELECMAR-ELE-202602-7320",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='PARTIALLY_MATCHED' paid=14972.24 remaining=9981.49; got status='UNMATCHED' paid=0.00 remaining=24953.73"
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "DEV-INV-TECHMA-TEC-202603-8021",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77"
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "DEV-INV-IMPRES-IMP-202604-5434",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58"
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "DEV-INV-PROFORM-PRO-202603-2415",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79"
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='UNMATCHED' paid=0.00 remaining=54917.92"
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "DEV-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'"
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "DEV-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'"
+        }
+      ],
+      "tie_break_provenance": {
+        "tie_break_invocations": 2,
+        "tie_break_api_calls": 2,
+        "tie_break_cache_hits": 0,
+        "tie_break_invalid_responses": 0
+      }
+    },
+    "ablation_pipeline": {
+      "config_name": "Ablation (Without Validation)",
+      "dataset": "dev",
+      "gemini_used": true,
+      "total_cases": 24,
+      "e2e_correct_cases": 15,
+      "valid_correct_cases": 13,
+      "e2e_accuracy": 0.625,
+      "total_invalid": 6,
+      "invalid_correctly_refused": 2,
+      "invalid_refusal_rate": 0.3333333333333333,
+      "total_valid": 18,
+      "classification_correct": 22,
+      "classification_accuracy": 0.9166666666666666,
+      "field_level_correct": 126,
+      "field_level_total": 126,
+      "field_level_accuracy": 1.0,
+      "payment_method_correct": 18,
+      "payment_method_accuracy": 1.0,
+      "reconciliation_correct": 13,
+      "reconciliation_accuracy": 0.7222222222222222,
+      "case_results": [
+        {
+          "case_id": "case_01",
+          "document_id": "DEV-INV-TECHMA-TEC-202601-2303",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_02",
+          "document_id": "DEV-INV-IMPRES-IMP-202602-7533",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_03",
+          "document_id": "DEV-INV-LOGIS-LOG-202603-6597",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_04",
+          "document_id": "DEV-INV-NETPRO-NET-202604-6670",
+          "is_valid": true,
+          "scenario_tag": "EXACT_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_05",
+          "document_id": "DEV-INV-PROFORM-PRO-202601-7125",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_06",
+          "document_id": "DEV-INV-ELECMAR-ELE-202602-7320",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='PARTIALLY_MATCHED' paid=14972.24 remaining=9981.49; got status='UNMATCHED' paid=0.00 remaining=24953.73",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='PARTIALLY_MATCHED' paid=14972.24 remaining=9981.49; got status='UNMATCHED' paid=0.00 remaining=24953.73",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": false,
+            "remaining_amount_ok": false
+          }
+        },
+        {
+          "case_id": "case_07",
+          "document_id": "DEV-INV-CONSULT-CON-202603-4765",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_08",
+          "document_id": "DEV-INV-MEDIAG-MED-202604-2982",
+          "is_valid": true,
+          "scenario_tag": "NO_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_09",
+          "document_id": "DEV-INV-FOURN9-FOU-202601-8903",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_10",
+          "document_id": "DEV-INV-VERDE-VER-202602-8887",
+          "is_valid": true,
+          "scenario_tag": "AMBIGUOUS",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "DEV-INV-TECHMA-TEC-202603-8021",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "DEV-INV-IMPRES-IMP-202604-5434",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_13",
+          "document_id": "DEV-INV-LOGIS-LOG-202601-5762",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_14",
+          "document_id": "DEV-INV-NETPRO-NET-202602-6867",
+          "is_valid": true,
+          "scenario_tag": "CASH_PAYMENT",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "DEV-INV-PROFORM-PRO-202603-2415",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='UNMATCHED' paid=0.00 remaining=54917.92",
+          "score_details": {
+            "is_valid_case": true,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='UNMATCHED' paid=0.00 remaining=54917.92",
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": false,
+            "reconciliation_status_ok": false,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_17",
+          "document_id": "DEV-INV-CONSULT-CON-202601-5119",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_18",
+          "document_id": "DEV-INV-MEDIAG-MED-202602-3390",
+          "is_valid": true,
+          "scenario_tag": "DECOY_ONLY",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {
+              "supplier_name": true,
+              "invoice_number": true,
+              "invoice_date": true,
+              "total_ht": true,
+              "vat_amount": true,
+              "total_ttc": true,
+              "payment_method": true
+            },
+            "all_fields_ok": true,
+            "reconciliation_correct": true,
+            "reconciliation_status_ok": true,
+            "paid_amount_ok": true,
+            "remaining_amount_ok": true
+          }
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "DEV-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "DEV-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "correct": false,
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "ARITHMETIC_ERROR",
+            "predicted_outcome": "UNMATCHED",
+            "is_refused": false,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECONCILE",
+            "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)",
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "DEV-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "ERROR",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECOGNIZE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "DEV-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "correct": false,
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "UNREADABLE",
+            "predicted_outcome": "ERROR",
+            "is_refused": true,
+            "category_matches": false,
+            "correct": false,
+            "failing_step": "RECOGNIZE",
+            "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'",
+            "doc_type_correct": false,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_23",
+          "document_id": "DEV-OTHER-DEVIS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        },
+        {
+          "case_id": "case_24",
+          "document_id": "DEV-OTHER-BL-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_NON_ACCOUNTING",
+          "correct": true,
+          "failing_step": null,
+          "failure_reason": null,
+          "score_details": {
+            "is_valid_case": false,
+            "expected_category": "NON_ACCOUNTING",
+            "predicted_outcome": "REFUSED",
+            "is_refused": true,
+            "category_matches": true,
+            "correct": true,
+            "failing_step": null,
+            "failure_reason": null,
+            "doc_type_correct": true,
+            "field_checks": {},
+            "reconciliation_correct": false
+          }
+        }
+      ],
+      "failed_cases": [
+        {
+          "case_id": "case_06",
+          "document_id": "DEV-INV-ELECMAR-ELE-202602-7320",
+          "is_valid": true,
+          "scenario_tag": "PARTIAL_MATCH",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='PARTIALLY_MATCHED' paid=14972.24 remaining=9981.49; got status='UNMATCHED' paid=0.00 remaining=24953.73"
+        },
+        {
+          "case_id": "case_11",
+          "document_id": "DEV-INV-TECHMA-TEC-202603-8021",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=9483.77; got status='UNMATCHED' paid=0.00 remaining=9483.77"
+        },
+        {
+          "case_id": "case_12",
+          "document_id": "DEV-INV-IMPRES-IMP-202604-5434",
+          "is_valid": true,
+          "scenario_tag": "GROUPED_PAYMENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=91885.58; got status='UNMATCHED' paid=0.00 remaining=91885.58"
+        },
+        {
+          "case_id": "case_15",
+          "document_id": "DEV-INV-PROFORM-PRO-202603-2415",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=5689.79; got status='UNMATCHED' paid=0.00 remaining=5689.79"
+        },
+        {
+          "case_id": "case_16",
+          "document_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+          "is_valid": true,
+          "scenario_tag": "METHOD_NO_TRANSACTION",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=54917.92; got status='UNMATCHED' paid=0.00 remaining=54917.92"
+        },
+        {
+          "case_id": "case_19",
+          "document_id": "DEV-INCONS-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_20",
+          "document_id": "DEV-INCONS-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_INCONSISTENT",
+          "failing_step": "RECONCILE",
+          "failure_reason": "Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)"
+        },
+        {
+          "case_id": "case_21",
+          "document_id": "DEV-UNREAD-001",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'"
+        },
+        {
+          "case_id": "case_22",
+          "document_id": "DEV-UNREAD-002",
+          "is_valid": false,
+          "scenario_tag": "INVALID_UNREADABLE",
+          "failing_step": "RECOGNIZE",
+          "failure_reason": "Refusal category mismatch: expected UNREADABLE, got category='OCR_UNAVAILABLE' reason='OCR_UNAVAILABLE: Tesseract OCR binary ('tesseract') is not installed on this host. Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr tesseract-ocr-fra' on Colab/Linux).'"
+        }
+      ],
+      "tie_break_provenance": {
+        "tie_break_invocations": 2,
+        "tie_break_api_calls": 0,
+        "tie_break_cache_hits": 2,
+        "tie_break_invalid_responses": 0
+      }
+    }
+  },
+  "charter_claim_evaluation": {
+    "claim_cases_handled": ">= 20 / 24",
+    "achieved_cases_handled": "17 / 24",
+    "claim_invalid_refused": ">= 5 / 6",
+    "achieved_invalid_refused": "4 / 6",
+    "claim_beats_baseline": true,
+    "achieved_beats_baseline": true
+  }
+}

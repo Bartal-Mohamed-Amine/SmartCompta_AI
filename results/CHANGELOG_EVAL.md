@@ -106,6 +106,33 @@ The baseline state prior to these engineering improvements is preserved untouche
 
 ---
 
+## Live DEV Benchmark Run (`results/dev_run/`, `gemini-3.5-flash-lite`)
+
+- **Run timestamp:** `2026-12-01T21:05:18Z` | Commit `6d1a366` (+ uncommitted `x-goog-api-key` header & strict `GeminiError` propagation fix)
+- **Host condition:** Windows without `tesseract` binary (`OCR_UNAVAILABLE` on the 2 `.jpg` scan cases `case_21.jpg` and `case_22.jpg`, excluded from system denominator as environmental skips, and also reported raw `/24` and `/6`).
+- **Gemini provenance:** `real_api_calls = 48` (+ `1` ping = `49` live calls), `cache_hits = 22`, `failed_calls = 0`, `tie_break_full = {invocations: 2, api_calls: 2, cache_hits: 0, invalid_responses: 0}`.
+- **Bank statement extraction & balance validation:** `34 / 34` (`100.0%`) transactions matched GT; `validate_bank_statements()` returned `VALIDATED` (`month_continuity_ok = True`, `0` errors).
+- **Measured DEV Results:**
+  - **Gemini-Alone Baseline:** `11 / 24` (`45.8%`) [or `11 / 22` (`50.0%`) excl. OCR_UNAVAILABLE]; Refusals `2 / 6` [or `2 / 4` excl. OCR_UNAVAILABLE]; Classification `22 / 24` (`91.7%`); Fields `126 / 126` (`100.0%`); Payment Method `18 / 18` (`100.0%`); Recon `9 / 18` (`50.0%`).
+  - **SmartCompta AI (Full Pipeline):** `17 / 24` (`70.8%`) [or `17 / 22` (`77.3%`) excl. OCR_UNAVAILABLE]; Refusals `4 / 6` [or `4 / 4` excl. OCR_UNAVAILABLE]; Classification `22 / 24` (`91.7%`); Fields `126 / 126` (`100.0%`); Payment Method `18 / 18` (`100.0%`); Bank Txns `34 / 34` (`100.0%`); Recon `13 / 18` (`72.2%`).
+  - **Ablation (Without Validation):** `15 / 24` (`62.5%`) [or `15 / 22` (`68.2%`) excl. OCR_UNAVAILABLE]; Refusals `2 / 6` [or `2 / 4` excl. OCR_UNAVAILABLE]; Classification `22 / 24` (`91.7%`); Fields `126 / 126` (`100.0%`); Payment Method `18 / 18` (`100.0%`); Bank Txns `34 / 34` (`100.0%`); Recon `13 / 18` (`72.2%`).
+- **DEV Engineering Finding (Not Yet Modified Pending Approval):** On `case_06` (`PARTIAL_MATCH`, `DEV-INV-ELECMAR-ELE-202602-7320`), Gemini returned `"supplier_identifier": null` despite `RC: RC-234098-TANGER` appearing in the PDF footer; because the bank description (`VIR FOURNISSEUR 234098 PAIEMENT PARTIEL PART7320`) used the RC numeric code `234098` rather than `"ELECMAR"`, `has_sup_match` evaluated `False` and Pass 3 missed the partial payment. Per policy, prompt/rule tuning was NOT applied automatically and awaits user confirmation.
+
+---
+
+## Approved Prompt Update (Informed by DEV `case_06` Only)
+
+- **Trigger (DEV Only):** DEV `case_06` (`DEV-INV-ELECMAR-ELE-202602-7320`, `PARTIAL_MATCH`) failed at `RECONCILE` because Gemini returned `"supplier_identifier": null` despite `RC: RC-234098-TANGER` being printed in the invoice footer.
+- **Change Made (No Rules/Thresholds Changed):** Added the identical instruction sentence to **both** the system extraction prompt (`SmartComptaPipeline.extract`) and the Gemini-alone baseline prompt (`ComparativeBenchmark.run_gemini_baseline`) so the comparison remains strictly fair:
+  > `The supplier identifier (RC:, ICE:, IF:) is often printed in the header or footer; look there as well.`
+- **Scope Constraint:** Zero changes to reconciliation matching rules, tie-break rules, thresholds, or due-date logic.
+- **Prompt Template Hashes (SHA-256 prefix, 16 hex chars):**
+  - `SmartComptaPipeline.extract`: `78261c5dc9b37ee6` (old) $\rightarrow$ `0a673b6ab4c4ddc6` (new)
+  - `ComparativeBenchmark.run_gemini_baseline`: `d26f3bfbc57420bf` (old) $\rightarrow$ `4ce90d93b1b4d74a` (new) (`baseline_template` tag `41588d905a7d3a26` $\rightarrow$ `BASELINE_V2_RAW_STATEMENTS_SCHEMA_HEADER_FOOTER_ID` hash recorded in `comparative_benchmark.py`)
+- **OCR Calibration & Local Tesseract Status:** Added Windows executable lookup in `_resolve_tesseract_cmd()` and added `RUN_MODE` (`DEV`/`EVAL`/`BOTH`) + DEV-only Tesseract `fra+eng` OCR calibration cell to `SmartCompta_AI_Colab.ipynb`. Local `winget` installation of `UB-Mannheim.TesseractOCR` / `tesseract-ocr.tesseract` stalled waiting on Windows UAC elevation in a headless shell; live DEV OCR confidence values (`CLEAN`/`MODERATE`/`DEGRADED` vs `UNREADABLE`) are therefore not yet measured locally and run automatically in Colab (`apt-get install -y tesseract-ocr tesseract-ocr-fra tesseract-ocr-eng`).
+
+---
+
 ## Rule-9 Zero-Fakery Audit (`src/`)
 Verified via static scan after final edits:
 - `scenario_tag` in `src/`: 29 hits — strictly in dataset generators, dataset validators, anonymizer mapping, UI display label, and post-hoc scorer reporting (`0` hits in `src/pipeline/` and `src/accounting/`).

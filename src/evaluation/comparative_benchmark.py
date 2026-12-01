@@ -122,7 +122,7 @@ class ComparativeBenchmark:
         gemini_calls_made = 0
 
         baseline_template_hash = hashlib.sha256(
-            b"BASELINE_V1_RAW_STATEMENTS_SCHEMA"
+            b"BASELINE_V2_RAW_STATEMENTS_SCHEMA_HEADER_FOOTER_ID"
         ).hexdigest()[:16]
         self.prompt_hashes["baseline_template"] = baseline_template_hash
 
@@ -147,6 +147,7 @@ S'il s'agit d'un document non comptable (devis, bon de livraison, etc.) ou s'il 
 S'il s'agit d'une facture fournisseur, extrait tous les champs comptables et détermine son état de rapprochement bancaire avec les relevés fournis.
 
 Règles :
+- The supplier identifier (RC:, ICE:, IF:) is often printed in the header or footer; look there as well.
 - Le mode de paiement (payment_method) doit être 'CASH', 'CHEQUE', 'BANK_TRANSFER' UNIQUEMENT s'il est explicitement écrit dans le document, sinon 'UNKNOWN' (avec payment_method_explicit=false).
 - Statuts de rapprochement :
   - MATCHED : virement correspondant exactement au montant TTC et au fournisseur

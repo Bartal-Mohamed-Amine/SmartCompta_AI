@@ -270,10 +270,10 @@ class GeminiClient:
         raise last_exc
 
     def _call_gemini_api(self, prompt: str, system_instruction: str, temperature: float) -> str:
-        """Call Google Generative Language REST API."""
+        """Call Google Generative Language REST API using x-goog-api-key header."""
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{self.model_name}:generateContent?key={self.api_key}"
+            f"{self.model_name}:generateContent"
         )
 
         body: Dict[str, Any] = {
@@ -292,7 +292,10 @@ class GeminiClient:
                 "parts": [{"text": system_instruction}]
             }
 
-        headers = {"Content-Type": "application/json"}
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self.api_key or "",
+        }
         resp = requests.post(url, headers=headers, json=body, timeout=60)
 
         if resp.status_code == 404 or "not found" in resp.text.lower() or "no longer available" in resp.text.lower():

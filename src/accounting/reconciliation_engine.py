@@ -176,13 +176,14 @@ Réponds uniquement en JSON strict :
         hits_before = getattr(gemini_client, "cache_hit_count", 0)
         self.tie_break_invocations += 1
 
-        try:
-            raw = gemini_client.generate_content(prompt)
-            calls_after = getattr(gemini_client, "call_count", 0)
-            hits_after = getattr(gemini_client, "cache_hit_count", 0)
-            self.tie_break_api_calls += max(0, calls_after - calls_before)
-            self.tie_break_cache_hits += max(0, hits_after - hits_before)
+        # Let GeminiError (auth/quota/API/mock-cache) propagate loudly per zero-fakery Rule 2
+        raw = gemini_client.generate_content(prompt)
+        calls_after = getattr(gemini_client, "call_count", 0)
+        hits_after = getattr(gemini_client, "cache_hit_count", 0)
+        self.tie_break_api_calls += max(0, calls_after - calls_before)
+        self.tie_break_cache_hits += max(0, hits_after - hits_before)
 
+        try:
             clean = raw.strip()
             if "```" in clean:
                 clean = re.sub(r"^```(?:json)?\s*", "", clean)
@@ -191,6 +192,7 @@ Réponds uniquement en JSON strict :
             decision = str(parsed.get("decision", "MANUAL_REVIEW")).strip()
             reason = str(parsed.get("reason", "")).strip()
         except Exception as exc:
+            print(f"  [WARN] Tie-break JSON parse error: {exc}")
             self.tie_break_invalid_responses += 1
             return "MANUAL_REVIEW", f"Tie-break parse error ({exc}); routed to MANUAL_REVIEW."
 

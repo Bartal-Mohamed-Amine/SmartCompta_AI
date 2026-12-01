@@ -1,0 +1,4 @@
+Configuration,End-to-End (/24),Refusals (/6),Classification,Field-Level,Payment Method,Bank Transactions (/34),Reconciliation (/18)
+Gemini-Alone Baseline,11 / 24 (45.8%),2 / 6 (33.3%),91.7%,126/126 (100.0%),100.0%,not measured,9 / 18 (50.0%)
+SmartCompta AI (Final),17 / 24 (70.8%),4 / 6 (66.7%),91.7%,126/126 (100.0%),100.0%,34/34 (100.0%),13 / 18 (72.2%)
+Ablation (Without Validation),15 / 24 (62.5%),2 / 6 (33.3%),91.7%,126/126 (100.0%),100.0%,34/34 (100.0%),13 / 18 (72.2%)

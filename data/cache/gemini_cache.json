@@ -366,5 +366,389 @@
     "timestamp": "2026-12-01T01:19:36.560499+00:00",
     "prompt_hash": "cccdcf1eb9b52581bdc4cc5358f4c16bc2111e5652ced2e2e7b4a757286c8219",
     "response_text": "{\n  \"supplier_name\": \"NETPRO SERVICES INFORMATIQUES\",\n  \"supplier_identifier\": \"RC-187234-MARRAKECH\",\n  \"invoice_number\": \"NET-202602-2160\",\n  \"invoice_date\": \"2026-02-02\",\n  \"due_date\": \"2026-03-19\",\n  \"total_ht\": \"11840.08\",\n  \"vat_rate\": \"0.07\",\n  \"vat_amount\": \"828.81\",\n  \"total_ttc\": \"12854.58\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "ffe3f759a25c90ca771a71493623475e43b984a3799060f1e1686dee9eb1f7bf": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:23.806817+00:00",
+    "prompt_hash": "ffe3f759a25c90ca771a71493623475e43b984a3799060f1e1686dee9eb1f7bf",
+    "response_text": "{\n  \"statement_number\": \"DEV-STMT-2026-01-001\",\n  \"opening_balance\": \"125000.00\",\n  \"closing_balance\": \"178386.23\",\n  \"transactions\": [\n    {\n      \"transaction_date\": \"2026-01-02\",\n      \"value_date\": \"2026-01-02\",\n      \"description\": \"VIREMENT RECU CLI944\",\n      \"reference\": \"CLI944\",\n      \"debit\": \"0.00\",\n      \"credit\": \"44086.00\",\n      \"balance_after_transaction\": \"169086.00\"\n    },\n    {\n      \"transaction_date\": \"2026-01-10\",\n      \"value_date\": \"2026-01-10\",\n      \"description\": \"VIR SEPA 125433 REGLEMENT FACT\",\n      \"reference\": \"VIR-84C563\",\n      \"debit\": \"16548.51\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"152537.49\"\n    },\n    {\n      \"transaction_date\": \"2026-01-17\",\n      \"value_date\": \"2026-01-17\",\n      \"description\": \"VERSEMENT CLIENT CLI479\",\n      \"reference\": \"CLI479\",\n      \"debit\": \"0.00\",\n      \"credit\": \"49478.00\",\n      \"balance_after_transaction\": \"202015.49\"\n    },\n    {\n      \"transaction_date\": \"2026-01-18\",\n      \"value_date\": \"2026-01-19\",\n      \"description\": \"VIR SEPA VIR8903\",\n      \"reference\": \"VIR8903\",\n      \"debit\": \"56141.26\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"145874.23\"\n    },\n    {\n      \"transaction_date\": \"2026-01-18\",\n      \"value_date\": \"2026-01-19\",\n      \"description\": \"REGLEMENT CLIENT CLI478\",\n      \"reference\": \"CLI478\",\n      \"debit\": \"0.00\",\n      \"credit\": \"21886.00\",\n      \"balance_after_transaction\": \"167760.23\"\n    },\n    {\n      \"transaction_date\": \"2026-01-19\",\n      \"value_date\": \"2026-01-21\",\n      \"description\": \"REGLEMENT CLIENT CLI105\",\n      \"reference\": \"CLI105\",\n      \"debit\": \"0.00\",\n      \"credit\": \"11165.00\",\n      \"balance_after_transaction\": \"178925.23\"\n    },\n    {\n      \"transaction_date\": \"2026-01-24\",\n      \"value_date\": \"2026-01-25\",\n      \"description\": \"FRAIS BANCAIRES JAN 2026\",\n      \"reference\": \"\",\n      \"debit\": \"539.00\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"178386.23\"\n    }\n  ]\n}"
+  },
+  "2328697df1e42b0f483099f8c98f496df0390371cb2dbf3604721dc1e4843908": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:29.331598+00:00",
+    "prompt_hash": "2328697df1e42b0f483099f8c98f496df0390371cb2dbf3604721dc1e4843908",
+    "response_text": "{\n  \"statement_number\": \"DEV-STMT-2026-02-001\",\n  \"opening_balance\": \"178386.23\",\n  \"closing_balance\": \"262385.95\",\n  \"transactions\": [\n    {\n      \"transaction_date\": \"2026-02-09\",\n      \"value_date\": \"2026-02-10\",\n      \"description\": \"VERSEMENT CLIENT CLI123\",\n      \"reference\": \"CLI123\",\n      \"debit\": \"0.00\",\n      \"credit\": \"32009.00\",\n      \"balance_after_transaction\": \"210395.23\"\n    },\n    {\n      \"transaction_date\": \"2026-02-10\",\n      \"value_date\": \"2026-02-12\",\n      \"description\": \"VERSEMENT CLIENT CLI421\",\n      \"reference\": \"CLI421\",\n      \"debit\": \"0.00\",\n      \"credit\": \"52512.00\",\n      \"balance_after_transaction\": \"262907.23\"\n    },\n    {\n      \"transaction_date\": \"2026-02-11\",\n      \"value_date\": \"2026-02-12\",\n      \"description\": \"VIR SEPA FOURNISSEUR-TIERS DCY9505\",\n      \"reference\": \"DCY9505\",\n      \"debit\": \"58495.04\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"204412.19\"\n    },\n    {\n      \"transaction_date\": \"2026-02-11\",\n      \"value_date\": \"2026-02-13\",\n      \"description\": \"VIREMENT RECU CLI566\",\n      \"reference\": \"CLI566\",\n      \"debit\": \"0.00\",\n      \"credit\": \"40289.00\",\n      \"balance_after_transaction\": \"244701.19\"\n    },\n    {\n      \"transaction_date\": \"2026-02-16\",\n      \"value_date\": \"2026-02-17\",\n      \"description\": \"VIREMENT RECU CLI216\",\n      \"reference\": \"CLI216\",\n      \"debit\": \"0.00\",\n      \"credit\": \"24699.00\",\n      \"balance_after_transaction\": \"269400.19\"\n    },\n    {\n      \"transaction_date\": \"2026-02-17\",\n      \"value_date\": \"2026-02-19\",\n      \"description\": \"VIR FOURNISSEUR 156789 PAIEMENT PARTIEL\",\n      \"reference\": \"PART7125\",\n      \"debit\": \"12588.22\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"256811.97\"\n    },\n    {\n      \"transaction_date\": \"2026-02-17\",\n      \"value_date\": \"2026-02-19\",\n      \"description\": \"FRAIS BANCAIRES FEV 2026\",\n      \"reference\": \"\",\n      \"debit\": \"303.00\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"256508.97\"\n    },\n    {\n      \"transaction_date\": \"2026-02-21\",\n      \"value_date\": \"2026-02-22\",\n      \"description\": \"REGLEMENT CLIENT CLI273\",\n      \"reference\": \"CLI273\",\n      \"debit\": \"0.00\",\n      \"credit\": \"22731.00\",\n      \"balance_after_transaction\": \"279239.97\"\n    },\n    {\n      \"transaction_date\": \"2026-02-21\",\n      \"value_date\": \"2026-02-21\",\n      \"description\": \"VIREMENT RECU CLI106\",\n      \"reference\": \"CLI106\",\n      \"debit\": \"0.00\",\n      \"credit\": \"17559.00\",\n      \"balance_after_transaction\": \"296798.97\"\n    },\n    {\n      \"transaction_date\": \"2026-02-25\",\n      \"value_date\": \"2026-02-25\",\n      \"description\": \"VIR SEPA FOURNISSEUR-TIERS DCY7024\",\n      \"reference\": \"DCY7024\",\n      \"debit\": \"19440.78\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"277358.19\"\n    },\n    {\n      \"transaction_date\": \"2026-02-26\",\n      \"value_date\": \"2026-02-26\",\n      \"description\": \"VIR FOURNISSEUR 234098 PAIEMENT PARTIEL\",\n      \"reference\": \"PART7320\",\n      \"debit\": \"14972.24\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"262385.95\"\n    }\n  ]\n}"
+  },
+  "1423c0d1a86576cad087111c93f49cc01981873dd645992bbcb5ee3227a4ad69": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:33.444984+00:00",
+    "prompt_hash": "1423c0d1a86576cad087111c93f49cc01981873dd645992bbcb5ee3227a4ad69",
+    "response_text": "{\n  \"statement_number\": \"DEV-STMT-2026-03-001\",\n  \"opening_balance\": \"262385.95\",\n  \"closing_balance\": \"207494.61\",\n  \"transactions\": [\n    {\n      \"transaction_date\": \"2026-03-07\",\n      \"value_date\": \"2026-03-07\",\n      \"description\": \"VIR SEPA 098712 REGLEMENT FACT\",\n      \"reference\": \"VIR-E2DFE4\",\n      \"debit\": \"18363.73\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"244022.22\"\n    },\n    {\n      \"transaction_date\": \"2026-03-09\",\n      \"value_date\": \"2026-03-11\",\n      \"description\": \"VIR SEPA\",\n      \"reference\": \"VIR8887\",\n      \"debit\": \"31098.18\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"212924.04\"\n    },\n    {\n      \"transaction_date\": \"2026-03-10\",\n      \"value_date\": \"2026-03-11\",\n      \"description\": \"REGLEMENT CLIENT\",\n      \"reference\": \"CLI793\",\n      \"debit\": \"0.00\",\n      \"credit\": \"9937.00\",\n      \"balance_after_transaction\": \"222861.04\"\n    },\n    {\n      \"transaction_date\": \"2026-03-12\",\n      \"value_date\": \"2026-03-14\",\n      \"description\": \"VIR SEPA 204561 REGLEMENT FACT\",\n      \"reference\": \"VIR-5322EE\",\n      \"debit\": \"14004.08\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"208856.96\"\n    },\n    {\n      \"transaction_date\": \"2026-03-13\",\n      \"value_date\": \"2026-03-15\",\n      \"description\": \"FRAIS BANCAIRES MAR 2026\",\n      \"reference\": \"\",\n      \"debit\": \"259.00\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"208597.96\"\n    },\n    {\n      \"transaction_date\": \"2026-03-19\",\n      \"value_date\": \"2026-03-20\",\n      \"description\": \"VIREMENT RECU\",\n      \"reference\": \"CLI246\",\n      \"debit\": \"0.00\",\n      \"credit\": \"26818.00\",\n      \"balance_after_transaction\": \"235415.96\"\n    },\n    {\n      \"transaction_date\": \"2026-03-21\",\n      \"value_date\": \"2026-03-22\",\n      \"description\": \"VIREMENT GROUPE FOURNISSEURS\",\n      \"reference\": \"GRPVIR7928\",\n      \"debit\": \"101369.35\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"134046.61\"\n    },\n    {\n      \"transaction_date\": \"2026-03-24\",\n      \"value_date\": \"2026-03-24\",\n      \"description\": \"VERSEMENT CLIENT\",\n      \"reference\": \"CLI814\",\n      \"debit\": \"0.00\",\n      \"credit\": \"73448.00\",\n      \"balance_after_transaction\": \"207494.61\"\n    }\n  ]\n}"
+  },
+  "d669bc4e3aa0d2dff6d923e03d391a5102e1fc07124af6c2af016eec01a57537": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:38.232773+00:00",
+    "prompt_hash": "d669bc4e3aa0d2dff6d923e03d391a5102e1fc07124af6c2af016eec01a57537",
+    "response_text": "{\n  \"statement_number\": \"DEV-STMT-2026-04-001\",\n  \"opening_balance\": \"207494.61\",\n  \"closing_balance\": \"463622.53\",\n  \"transactions\": [\n    {\n      \"transaction_date\": \"2026-04-15\",\n      \"value_date\": \"2026-04-17\",\n      \"description\": \"REGLEMENT CLIENT CLI119\",\n      \"reference\": \"CLI119\",\n      \"debit\": \"0.00\",\n      \"credit\": \"16633.00\",\n      \"balance_after_transaction\": \"224127.61\"\n    },\n    {\n      \"transaction_date\": \"2026-04-17\",\n      \"value_date\": \"2026-04-18\",\n      \"description\": \"FRAIS BANCAIRES AVR 2026\",\n      \"reference\": \"\",\n      \"debit\": \"592.00\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"223535.61\"\n    },\n    {\n      \"transaction_date\": \"2026-04-18\",\n      \"value_date\": \"2026-04-18\",\n      \"description\": \"REGLEMENT CLIENT CLI589\",\n      \"reference\": \"CLI589\",\n      \"debit\": \"0.00\",\n      \"credit\": \"55138.00\",\n      \"balance_after_transaction\": \"278673.61\"\n    },\n    {\n      \"transaction_date\": \"2026-04-22\",\n      \"value_date\": \"2026-04-23\",\n      \"description\": \"VIREMENT RECU CLI853\",\n      \"reference\": \"CLI853\",\n      \"debit\": \"0.00\",\n      \"credit\": \"68267.00\",\n      \"balance_after_transaction\": \"346940.61\"\n    },\n    {\n      \"transaction_date\": \"2026-04-24\",\n      \"value_date\": \"2026-04-25\",\n      \"description\": \"VIREMENT RECU CLI337\",\n      \"reference\": \"CLI337\",\n      \"debit\": \"0.00\",\n      \"credit\": \"56997.00\",\n      \"balance_after_transaction\": \"403937.61\"\n    },\n    {\n      \"transaction_date\": \"2026-04-25\",\n      \"value_date\": \"2026-04-27\",\n      \"description\": \"VIREMENT RECU CLI548\",\n      \"reference\": \"CLI548\",\n      \"debit\": \"0.00\",\n      \"credit\": \"35675.00\",\n      \"balance_after_transaction\": \"439612.61\"\n    },\n    {\n      \"transaction_date\": \"2026-04-28\",\n      \"value_date\": \"2026-04-29\",\n      \"description\": \"VIR SEPA 187234 REGLEMENT FACT REF6670\",\n      \"reference\": \"REF6670\",\n      \"debit\": \"25533.08\",\n      \"credit\": \"0.00\",\n      \"balance_after_transaction\": \"414079.53\"\n    },\n    {\n      \"transaction_date\": \"2026-04-29\",\n      \"value_date\": \"2026-04-29\",\n      \"description\": \"VIREMENT RECU CLI998\",\n      \"reference\": \"CLI998\",\n      \"debit\": \"0.00\",\n      \"credit\": \"49543.00\",\n      \"balance_after_transaction\": \"463622.53\"\n    }\n  ]\n}"
+  },
+  "a489f81601ad49bb244eb673592dc50e714882f007ce330cdbcd18f932215ccc": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:41.923393+00:00",
+    "prompt_hash": "a489f81601ad49bb244eb673592dc50e714882f007ce330cdbcd18f932215ccc",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"TECHMA SOLUTIONS\",\n  \"supplier_identifier\": \"RC-125433-CASABLANCA\",\n  \"invoice_number\": \"TEC-202601-2303\",\n  \"invoice_date\": \"2026-01-04\",\n  \"due_date\": \"2026-03-05\",\n  \"total_ht\": \"15465.90\",\n  \"vat_rate\": \"0.07\",\n  \"vat_amount\": \"1082.61\",\n  \"total_ttc\": \"16548.51\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-84C563\",\n  \"reconciliation_status\": \"MATCHED\",\n  \"paid_amount\": \"16548.51\",\n  \"remaining_amount\": \"0.00\"\n}"
+  },
+  "ccea5a0f3fe37134ebca7cfb7f414c96aa468603508ec650315019dd38ea51b0": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:46.638539+00:00",
+    "prompt_hash": "ccea5a0f3fe37134ebca7cfb7f414c96aa468603508ec650315019dd38ea51b0",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"IMPRES GRAPHIQUE SA\",\n  \"supplier_identifier\": \"RC-098712-RABAT\",\n  \"invoice_number\": \"IMP-202602-7533\",\n  \"invoice_date\": \"2026-02-21\",\n  \"due_date\": \"2026-03-23\",\n  \"total_ht\": \"16694.30\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"1669.43\",\n  \"total_ttc\": \"18363.73\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-E2DFE4\",\n  \"reconciliation_status\": \"MATCHED\",\n  \"paid_amount\": \"18363.73\",\n  \"remaining_amount\": \"0.00\"\n}"
+  },
+  "2bca3ee9bf8a6159c25bf331bb523cc0c9cb0d867d14e7076dc7cfb11d27abe0": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:51.757708+00:00",
+    "prompt_hash": "2bca3ee9bf8a6159c25bf331bb523cc0c9cb0d867d14e7076dc7cfb11d27abe0",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"LOGIS TRANSPORT & LIVRAISON\",\n  \"supplier_identifier\": \"RC-204561-CASABLANCA\",\n  \"invoice_number\": \"LOG-202603-6597\",\n  \"invoice_date\": \"2026-03-10\",\n  \"due_date\": \"2026-03-25\",\n  \"total_ht\": \"12284.28\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"1719.80\",\n  \"total_ttc\": \"14004.08\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-5322EE\",\n  \"reconciliation_status\": \"MATCHED\",\n  \"paid_amount\": \"14004.08\",\n  \"remaining_amount\": \"0.00\"\n}"
+  },
+  "fe492592d42b17228522d5073dde42770af787191badabc235e81a2441c5f5ce": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:01:56.324889+00:00",
+    "prompt_hash": "fe492592d42b17228522d5073dde42770af787191badabc235e81a2441c5f5ce",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"NETPRO SERVICES INFORMATIQUES\",\n  \"supplier_identifier\": \"RC-187234-MARRAKECH\",\n  \"invoice_number\": \"NET-202604-6670\",\n  \"invoice_date\": \"2026-04-24\",\n  \"due_date\": \"2026-06-08\",\n  \"total_ht\": \"22397.44\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"3135.64\",\n  \"total_ttc\": \"25533.08\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"MATCHED\",\n  \"paid_amount\": \"25533.08\",\n  \"remaining_amount\": \"0.00\"\n}"
+  },
+  "3ac01cb107f46e6ba42f25a4a651f713366aa78346936b21bdf5c69679c06aee": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:01.070405+00:00",
+    "prompt_hash": "3ac01cb107f46e6ba42f25a4a651f713366aa78346936b21bdf5c69679c06aee",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"BUREAUTIQUE SARL\",\n  \"supplier_identifier\": \"RC-156789-FES\",\n  \"invoice_number\": \"PRO-202601-7125\",\n  \"invoice_date\": \"2026-01-28\",\n  \"due_date\": \"2026-03-29\",\n  \"total_ht\": \"20980.37\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"4196.07\",\n  \"total_ttc\": \"25176.44\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-5AA019\",\n  \"reconciliation_status\": \"PARTIALLY_MATCHED\",\n  \"paid_amount\": \"12588.22\",\n  \"remaining_amount\": \"12588.22\"\n}"
+  },
+  "02067415bc93bd6ec95742642d6bbb49660c4f18d64c312b6b82d28979291ba0": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:06.102294+00:00",
+    "prompt_hash": "02067415bc93bd6ec95742642d6bbb49660c4f18d64c312b6b82d28979291ba0",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"ELECMAR ÉQUIPEMENTS ÉLECTRIQUES\",\n  \"supplier_identifier\": \"RC-234098-TANGER\",\n  \"invoice_number\": \"ELE-202602-7320\",\n  \"invoice_date\": \"2026-02-09\",\n  \"due_date\": \"2026-04-10\",\n  \"total_ht\": \"23321.24\",\n  \"vat_rate\": \"0.07\",\n  \"vat_amount\": \"1632.49\",\n  \"total_ttc\": \"24953.73\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": \"PART7320\",\n  \"reconciliation_status\": \"PARTIALLY_MATCHED\",\n  \"paid_amount\": \"14972.24\",\n  \"remaining_amount\": \"9981.49\"\n}"
+  },
+  "338dc2fc1ee14da8b3851d864ab924f20b452689a2b118ad8f39eaee46e1ecd5": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:11.275825+00:00",
+    "prompt_hash": "338dc2fc1ee14da8b3851d864ab924f20b452689a2b118ad8f39eaee46e1ecd5",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"CONSULT STRATÉGIE & DÉVELOPPEMENT\",\n  \"supplier_identifier\": \"RC-312456-AGADIR\",\n  \"invoice_number\": \"CON-202603-4765\",\n  \"invoice_date\": \"2026-03-03\",\n  \"due_date\": \"2026-05-02\",\n  \"total_ht\": \"6176.80\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"1235.36\",\n  \"total_ttc\": \"7412.16\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"7412.16\"\n}"
+  },
+  "8a23cc1d11daeb5f962a405a29585a4b99fd9d5f33f40db5d29d401509ce57e6": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:17.442092+00:00",
+    "prompt_hash": "8a23cc1d11daeb5f962a405a29585a4b99fd9d5f33f40db5d29d401509ce57e6",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"MEDIAGROUP COMMUNICATION\",\n  \"supplier_identifier\": \"RC-141256-CASABLANCA\",\n  \"invoice_number\": \"MED-202604-2982\",\n  \"invoice_date\": \"2026-04-18\",\n  \"due_date\": \"2026-05-03\",\n  \"total_ht\": \"27414.04\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"2741.40\",\n  \"total_ttc\": \"30155.44\",\n  \"payment_method\": \"CHEQUE\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"CHQ-638083\",\n  \"reconciliation_status\": \"NOT_APPLICABLE\",\n  \"paid_amount\": \"30155.44\",\n  \"remaining_amount\": \"0.00\"\n}"
+  },
+  "87c33204a25ecd1d0c14e7298dd0f012fedb0ba47ba2fa3a184c7d56a15aeb05": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:23.620001+00:00",
+    "prompt_hash": "87c33204a25ecd1d0c14e7298dd0f012fedb0ba47ba2fa3a184c7d56a15aeb05",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"ATLAS FOURNITURES INDUSTRIELLES\",\n  \"supplier_identifier\": \"RC-098432-BENI-MELLAL\",\n  \"invoice_number\": \"FOU-202601-8903\",\n  \"invoice_date\": \"2026-01-10\",\n  \"due_date\": \"2026-03-11\",\n  \"total_ht\": \"49246.72\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"6894.54\",\n  \"total_ttc\": \"56141.26\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"MATCHED\",\n  \"paid_amount\": \"56141.26\",\n  \"remaining_amount\": \"0.00\"\n}"
+  },
+  "4b57c57311df7140893df936d3a30890edb092ca65e19b3596c1bace4dac07e6": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:28.485677+00:00",
+    "prompt_hash": "4b57c57311df7140893df936d3a30890edb092ca65e19b3596c1bace4dac07e6",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"VERDE NETTOYAGE & FACILITY\",\n  \"supplier_identifier\": \"RC-178945-CASABLANCA\",\n  \"invoice_number\": \"VER-202602-8887\",\n  \"invoice_date\": \"2026-02-20\",\n  \"due_date\": \"2026-03-07\",\n  \"total_ht\": \"25915.15\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"5183.03\",\n  \"total_ttc\": \"31098.18\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": \"VIR8887\",\n  \"reconciliation_status\": \"MATCHED\",\n  \"paid_amount\": \"31098.18\",\n  \"remaining_amount\": \"0.00\"\n}"
+  },
+  "a022d13f73f9bf097103808119d79242b9ea731589a089d7fc61fd4bd054fe7f": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:33.291162+00:00",
+    "prompt_hash": "a022d13f73f9bf097103808119d79242b9ea731589a089d7fc61fd4bd054fe7f",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"TECHMA SOLUTIONS SARL\",\n  \"supplier_identifier\": \"RC-125433-CASABLANCA\",\n  \"invoice_number\": \"TEC-202603-8021\",\n  \"invoice_date\": \"2026-03-10\",\n  \"due_date\": \"2026-05-09\",\n  \"total_ht\": \"8319.10\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"1164.67\",\n  \"total_ttc\": \"9483.77\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"9483.77\"\n}"
+  },
+  "daa262e5dab940937787b8ff5cf4173db24def8b82fb45ae75bc01f922a262b3": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:38.606237+00:00",
+    "prompt_hash": "daa262e5dab940937787b8ff5cf4173db24def8b82fb45ae75bc01f922a262b3",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"IMPRES GRAPHIQUE SA\",\n  \"supplier_identifier\": \"RC-098712-RABAT\",\n  \"invoice_number\": \"IMP-202604-5434\",\n  \"invoice_date\": \"2026-04-09\",\n  \"due_date\": \"2026-06-08\",\n  \"total_ht\": \"80601.39\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"11284.19\",\n  \"total_ttc\": \"91885.58\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-264EE1\",\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"91885.58\"\n}"
+  },
+  "14a8751fd93ad1878560d9b077e1afd6144664631a0046975b65256092b0c648": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:44.115098+00:00",
+    "prompt_hash": "14a8751fd93ad1878560d9b077e1afd6144664631a0046975b65256092b0c648",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"LOGIS TRANSPORT & LIVRAISON\",\n  \"supplier_identifier\": \"RC-204561-CASABLANCA\",\n  \"invoice_number\": \"LOG-202601-5762\",\n  \"invoice_date\": \"2026-01-15\",\n  \"due_date\": \"2026-02-14\",\n  \"total_ht\": \"3759.63\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"375.96\",\n  \"total_ttc\": \"4135.59\",\n  \"payment_method\": \"CASH\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"NOT_APPLICABLE\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"4135.59\"\n}"
+  },
+  "d7323a794f7ecb434d999143923862bf0e8d8e3016e238d34d8a004fbe9abc54": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:47.820181+00:00",
+    "prompt_hash": "d7323a794f7ecb434d999143923862bf0e8d8e3016e238d34d8a004fbe9abc54",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"NETPRO SERVICES INFORMATIQUES\",\n  \"supplier_identifier\": \"RC-187234-MARRAKECH\",\n  \"invoice_number\": \"NET-202602-6867\",\n  \"invoice_date\": \"2026-02-07\",\n  \"due_date\": \"2026-03-24\",\n  \"total_ht\": \"45559.28\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"6378.30\",\n  \"total_ttc\": \"51937.58\",\n  \"payment_method\": \"CASH\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"NOT_APPLICABLE\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"51937.58\"\n}"
+  },
+  "2a3dd3d05a72aa6dfa9705ca2f52013de9068422c1141b852c0ec94314449fba": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:52.636410+00:00",
+    "prompt_hash": "2a3dd3d05a72aa6dfa9705ca2f52013de9068422c1141b852c0ec94314449fba",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"PROFORMA BUREAUTIQUE SARL\",\n  \"supplier_identifier\": \"RC-156789-FES\",\n  \"invoice_number\": \"PRO-202603-2415\",\n  \"invoice_date\": \"2026-03-09\",\n  \"due_date\": \"2026-05-08\",\n  \"total_ht\": \"4991.04\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"698.75\",\n  \"total_ttc\": \"5689.79\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"5689.79\"\n}"
+  },
+  "dadcc527830867ef007963ed24a09a2f480431ba437828fe87c9c56a4a425ecb": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:02:57.686242+00:00",
+    "prompt_hash": "dadcc527830867ef007963ed24a09a2f480431ba437828fe87c9c56a4a425ecb",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"ELECMAR ÉQUIPEMENTS ÉLECTRIQUES\",\n  \"supplier_identifier\": \"RC-234098-TANGER\",\n  \"invoice_number\": \"ELE-202604-4487\",\n  \"invoice_date\": \"2026-04-01\",\n  \"due_date\": \"2026-05-31\",\n  \"total_ht\": \"45764.93\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"9152.99\",\n  \"total_ttc\": \"54917.92\",\n  \"payment_method\": \"CHEQUE\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"CHQ-673335\",\n  \"reconciliation_status\": \"NOT_APPLICABLE\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"54917.92\"\n}"
+  },
+  "5b454b59e2011443bac40392917fb9b8be5ebfe60caba37da2557851c48b52ea": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:01.927959+00:00",
+    "prompt_hash": "5b454b59e2011443bac40392917fb9b8be5ebfe60caba37da2557851c48b52ea",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"CONSULT STRATÉGIE & DÉVELOPPEMENT\",\n  \"supplier_identifier\": \"RC-312456-AGADIR\",\n  \"invoice_number\": \"CON-202601-5119\",\n  \"invoice_date\": \"2026-01-31\",\n  \"due_date\": \"2026-04-01\",\n  \"total_ht\": \"52957.31\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"5295.73\",\n  \"total_ttc\": \"58253.04\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"58253.04\"\n}"
+  },
+  "8d31cc4ea5086457f6fdd0910237ad92c82803ad93b9d05f0bbbc48b45e59fb5": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:06.863394+00:00",
+    "prompt_hash": "8d31cc4ea5086457f6fdd0910237ad92c82803ad93b9d05f0bbbc48b45e59fb5",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"MEDIAGROUP COMMUNICATION\",\n  \"supplier_identifier\": \"RC-141256-CASABLANCA\",\n  \"invoice_number\": \"MED-202602-3390\",\n  \"invoice_date\": \"2026-02-21\",\n  \"due_date\": \"2026-03-23\",\n  \"total_ht\": \"17818.89\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"1781.89\",\n  \"total_ttc\": \"19600.78\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"19600.78\"\n}"
+  },
+  "c30e0fa7c1d86f48de7fe856078249afdf3c779cf5ea3f92d3fe446fd71b9b9e": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:11.591155+00:00",
+    "prompt_hash": "c30e0fa7c1d86f48de7fe856078249afdf3c779cf5ea3f92d3fe446fd71b9b9e",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"LOGIS TRANSPORT & LIVRAISON\",\n  \"supplier_identifier\": \"RC-204561-CASABLANCA\",\n  \"invoice_number\": \"N° LOG-202601-7230\",\n  \"invoice_date\": \"2026-01-28\",\n  \"due_date\": \"2026-03-29\",\n  \"total_ht\": \"39367.72\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"7950.81\",\n  \"total_ttc\": \"47318.53\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"47318.53\"\n}"
+  },
+  "64a12874f724099582bd2a53cd1575119d0e38af6d32604c0c7e815c85339e49": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:16.524417+00:00",
+    "prompt_hash": "64a12874f724099582bd2a53cd1575119d0e38af6d32604c0c7e815c85339e49",
+    "response_text": "{\n  \"document_type\": \"INVOICE\",\n  \"is_valid\": true,\n  \"refusal_reason\": null,\n  \"supplier_name\": \"NETPRO SERVICES INFORMATIQUES\",\n  \"supplier_identifier\": \"RC-187234-MARRAKECH\",\n  \"invoice_number\": \"NET-202602-9245\",\n  \"invoice_date\": \"2026-02-19\",\n  \"due_date\": \"2026-04-20\",\n  \"total_ht\": \"3310.94\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"331.09\",\n  \"total_ttc\": \"3779.61\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"UNMATCHED\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"3779.61\"\n}"
+  },
+  "9120b9f7e68793844329d69fd1d963abd4ae749e8f25d8a91b81847999f6078e": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:24.643493+00:00",
+    "prompt_hash": "9120b9f7e68793844329d69fd1d963abd4ae749e8f25d8a91b81847999f6078e",
+    "response_text": "{\n  \"document_type\": \"OTHER\",\n  \"is_valid\": false,\n  \"refusal_reason\": \"NON_ACCOUNTING\",\n  \"supplier_name\": \"TECHMA SOLUTIONS SARL\",\n  \"supplier_identifier\": null,\n  \"invoice_number\": \"DEV-TEC-202601-670\",\n  \"invoice_date\": \"2026-01-30\",\n  \"due_date\": null,\n  \"total_ht\": \"37430.00\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"7486.00\",\n  \"total_ttc\": \"44916.00\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"NOT_APPLICABLE\",\n  \"paid_amount\": \"0.00\",\n  \"remaining_amount\": \"44916.00\"\n}"
+  },
+  "0f70118383fff0a8689c4483d3e2134e4c372f8e7f0615b4c2c4ba93954df778": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:29.276791+00:00",
+    "prompt_hash": "0f70118383fff0a8689c4483d3e2134e4c372f8e7f0615b4c2c4ba93954df778",
+    "response_text": "{\n  \"document_type\": \"OTHER\",\n  \"is_valid\": false,\n  \"refusal_reason\": \"NON_ACCOUNTING\",\n  \"supplier_name\": \"PROFORMA BUREAUTIQUE SARL\",\n  \"supplier_identifier\": null,\n  \"invoice_number\": null,\n  \"invoice_date\": null,\n  \"due_date\": null,\n  \"total_ht\": null,\n  \"vat_rate\": null,\n  \"vat_amount\": null,\n  \"total_ttc\": null,\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null,\n  \"reconciliation_status\": \"NOT_APPLICABLE\",\n  \"paid_amount\": null,\n  \"remaining_amount\": null\n}"
+  },
+  "fe2b0e089ebe7b91c7cae2d3d61af2f080c371d831c6533f3059078350712f83": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:34.001450+00:00",
+    "prompt_hash": "fe2b0e089ebe7b91c7cae2d3d61af2f080c371d831c6533f3059078350712f83",
+    "response_text": "{\n  \"supplier_name\": \"TECHMA SOLUTIONS SARL\",\n  \"supplier_identifier\": \"RC-125433-CASABLANCA\",\n  \"invoice_number\": \"TEC-202601-2303\",\n  \"invoice_date\": \"2026-01-04\",\n  \"due_date\": \"2026-03-05\",\n  \"total_ht\": \"15465.90\",\n  \"vat_rate\": \"0.07\",\n  \"vat_amount\": \"1082.61\",\n  \"total_ttc\": \"16548.51\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-84C563\"\n}"
+  },
+  "6c720052147d81c25dab5bfa90bc2e43ec6eb833ba5804665732bbd35dc5b324": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:38.987559+00:00",
+    "prompt_hash": "6c720052147d81c25dab5bfa90bc2e43ec6eb833ba5804665732bbd35dc5b324",
+    "response_text": "{\n  \"supplier_name\": \"IMPRES GRAPHIQUE SA\",\n  \"supplier_identifier\": \"RC-098712-RABAT\",\n  \"invoice_number\": \"IMP-202602-7533\",\n  \"invoice_date\": \"2026-02-21\",\n  \"due_date\": \"2026-03-23\",\n  \"total_ht\": \"16694.30\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"1669.43\",\n  \"total_ttc\": \"18363.73\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-E2DFE4\"\n}"
+  },
+  "6cbd2ed05e77677ca8bcf9ffbab44e0a8f7eb03fa08229be91b8558b4f92ed33": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:43.622521+00:00",
+    "prompt_hash": "6cbd2ed05e77677ca8bcf9ffbab44e0a8f7eb03fa08229be91b8558b4f92ed33",
+    "response_text": "{\n  \"supplier_name\": \"LOGIS TRANSPORT & LIVRAISON\",\n  \"supplier_identifier\": \"RC-204561-CASABLANCA\",\n  \"invoice_number\": \"LOG-202603-6597\",\n  \"invoice_date\": \"2026-03-10\",\n  \"due_date\": \"2026-03-25\",\n  \"total_ht\": \"12284.28\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"1719.80\",\n  \"total_ttc\": \"14004.08\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null\n}"
+  },
+  "a25b4148f3fe94236b90767c618050dce1823e3e0309ff901d67523b69cc5317": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:48.411946+00:00",
+    "prompt_hash": "a25b4148f3fe94236b90767c618050dce1823e3e0309ff901d67523b69cc5317",
+    "response_text": "{\n  \"supplier_name\": \"NETPRO SERVICES INFORMATIQUES\",\n  \"supplier_identifier\": \"RC-187234-MARRAKECH\",\n  \"invoice_number\": \"NET-202604-6670\",\n  \"invoice_date\": \"2026-04-24\",\n  \"due_date\": \"2026-06-08\",\n  \"total_ht\": \"22397.44\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"3135.64\",\n  \"total_ttc\": \"25533.08\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "48863bf2aa7fe9b213b9e3babf52016f7c62f18b3ba5ffa5b58411c08b24b370": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:53.221679+00:00",
+    "prompt_hash": "48863bf2aa7fe9b213b9e3babf52016f7c62f18b3ba5ffa5b58411c08b24b370",
+    "response_text": "{\n  \"supplier_name\": \"BUREAUTIQUE SARL\",\n  \"supplier_identifier\": \"RC-156789-FES\",\n  \"invoice_number\": \"PRO-202601-7125\",\n  \"invoice_date\": \"2026-01-28\",\n  \"due_date\": \"2026-03-29\",\n  \"total_ht\": \"20980.37\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"4196.07\",\n  \"total_ttc\": \"25176.44\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-5AA019\"\n}"
+  },
+  "074620217baa2befb4c68ce6e4e790eb2d784d631095025e6a4c317395ed3428": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:03:58.166532+00:00",
+    "prompt_hash": "074620217baa2befb4c68ce6e4e790eb2d784d631095025e6a4c317395ed3428",
+    "response_text": "{\n  \"supplier_name\": \"ELECMAR ÉQUIPEMENTS ÉLECTRIQUES\",\n  \"supplier_identifier\": null,\n  \"invoice_number\": \"ELE-202602-7320\",\n  \"invoice_date\": \"2026-02-09\",\n  \"due_date\": \"2026-04-10\",\n  \"total_ht\": \"23321.24\",\n  \"vat_rate\": \"0.07\",\n  \"vat_amount\": \"1632.49\",\n  \"total_ttc\": \"24953.73\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "92cbe1795f4f974e14e400a2ae1307c3614dff65f8e863cee361efb5b1663e2d": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:02.815630+00:00",
+    "prompt_hash": "92cbe1795f4f974e14e400a2ae1307c3614dff65f8e863cee361efb5b1663e2d",
+    "response_text": "{\n  \"supplier_name\": \"CONSULT STRATÉGIE & DÉVELOPPEMENT\",\n  \"supplier_identifier\": \"RC-312456-AGADIR\",\n  \"invoice_number\": \"CON-202603-4765\",\n  \"invoice_date\": \"2026-03-03\",\n  \"due_date\": \"2026-05-02\",\n  \"total_ht\": \"6176.80\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"1235.36\",\n  \"total_ttc\": \"7412.16\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "62e042c6ec7dba7c698a0482d6f37bf61427c5580d07c27968be0e8afe15c4ea": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:08.530953+00:00",
+    "prompt_hash": "62e042c6ec7dba7c698a0482d6f37bf61427c5580d07c27968be0e8afe15c4ea",
+    "response_text": "{\n  \"supplier_name\": \"MEDIAGROUP COMMUNICATION\",\n  \"supplier_identifier\": \"RC-141256-CASABLANCA\",\n  \"invoice_number\": \"MED-202604-2982\",\n  \"invoice_date\": \"2026-04-18\",\n  \"due_date\": \"2026-05-03\",\n  \"total_ht\": \"27414.04\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"2741.40\",\n  \"total_ttc\": \"30155.44\",\n  \"payment_method\": \"CHEQUE\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"CHQ-638083\"\n}"
+  },
+  "2745e7d65ca976f443c03eeccacd6f66738471328a4fc52aeaabde74eaf69c04": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:13.235834+00:00",
+    "prompt_hash": "2745e7d65ca976f443c03eeccacd6f66738471328a4fc52aeaabde74eaf69c04",
+    "response_text": "{\n  \"supplier_name\": \"ATLAS FOURNITURES INDUSTRIELLES\",\n  \"supplier_identifier\": \"RC-098432-BENI-MELLAL\",\n  \"invoice_number\": \"FOU-202601-8903\",\n  \"invoice_date\": \"2026-01-10\",\n  \"due_date\": \"2026-03-11\",\n  \"total_ht\": \"49246,72\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"6894,54\",\n  \"total_ttc\": \"56141,26\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "76c93e49de6ac70919161692009d1352662cd046ea114ea57051eadf7d9272fb": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:17.289283+00:00",
+    "prompt_hash": "76c93e49de6ac70919161692009d1352662cd046ea114ea57051eadf7d9272fb",
+    "response_text": "{\n  \"supplier_name\": \"VERDE NETTOYAGE & FACILITY\",\n  \"supplier_identifier\": \"RC-178945-CASABLANCA\",\n  \"invoice_number\": \"VER-202602-8887\",\n  \"invoice_date\": \"2026-02-20\",\n  \"due_date\": \"2026-03-07\",\n  \"total_ht\": \"25915.15\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"5183.03\",\n  \"total_ttc\": \"31098.18\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "7743de6cb2ee14c4af1f463be55adf6efc67fb41d3c5b0e2c18631fa59587365": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:25.314624+00:00",
+    "prompt_hash": "7743de6cb2ee14c4af1f463be55adf6efc67fb41d3c5b0e2c18631fa59587365",
+    "response_text": "{\n  \"supplier_name\": \"TECHMA SOLUTIONS SARL\",\n  \"supplier_identifier\": \"RC-125433-CASABLANCA\",\n  \"invoice_number\": \"TEC-202603-8021\",\n  \"invoice_date\": \"2026-03-10\",\n  \"due_date\": \"2026-05-09\",\n  \"total_ht\": \"8319.10\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"1164.67\",\n  \"total_ttc\": \"9483.77\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null\n}"
+  },
+  "d86fe0af5ab39184fd3edec655b872d922359e550bba12a60d3e47d0a388c6ba": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:30.178108+00:00",
+    "prompt_hash": "d86fe0af5ab39184fd3edec655b872d922359e550bba12a60d3e47d0a388c6ba",
+    "response_text": "{\n  \"supplier_name\": \"IMPRES GRAPHIQUE SA\",\n  \"supplier_identifier\": \"RC-098712-RABAT\",\n  \"invoice_number\": \"IMP-202604-5434\",\n  \"invoice_date\": \"2026-04-09\",\n  \"due_date\": \"2026-06-08\",\n  \"total_ht\": \"80601.39\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"11284.19\",\n  \"total_ttc\": \"91885.58\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"VIR-264EE1\"\n}"
+  },
+  "851afaebb6419633db695f30cf2f63864783ec53d2ff81ed23126bda747ec8a0": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:34.884581+00:00",
+    "prompt_hash": "851afaebb6419633db695f30cf2f63864783ec53d2ff81ed23126bda747ec8a0",
+    "response_text": "{\n  \"supplier_name\": \"LOGIS TRANSPORT & LIVRAISON\",\n  \"supplier_identifier\": \"RC-204561-CASABLANCA\",\n  \"invoice_number\": \"LOG-202601-5762\",\n  \"invoice_date\": \"2026-01-15\",\n  \"due_date\": \"2026-02-14\",\n  \"total_ht\": \"3759.63\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"375.96\",\n  \"total_ttc\": \"4135.59\",\n  \"payment_method\": \"CASH\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null\n}"
+  },
+  "af1a8b3c81f648359167cad9f783d0b5e7c35e367ed78714e63c139e47021fe8": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:39.763812+00:00",
+    "prompt_hash": "af1a8b3c81f648359167cad9f783d0b5e7c35e367ed78714e63c139e47021fe8",
+    "response_text": "{\n  \"supplier_name\": \"NETPRO SERVICES INFORMATIQUES\",\n  \"supplier_identifier\": \"RC-187234-MARRAKECH\",\n  \"invoice_number\": \"NET-202602-6867\",\n  \"invoice_date\": \"2026-02-07\",\n  \"due_date\": \"2026-03-24\",\n  \"total_ht\": \"45559.28\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"6378.30\",\n  \"total_ttc\": \"51937.58\",\n  \"payment_method\": \"CASH\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null\n}"
+  },
+  "5182a9fb2e0c60eb02ec72393eb176679fe1a1df00d671fce17a5fa2cf506d1b": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:44.560788+00:00",
+    "prompt_hash": "5182a9fb2e0c60eb02ec72393eb176679fe1a1df00d671fce17a5fa2cf506d1b",
+    "response_text": "{\n  \"supplier_name\": \"PROFORMA BUREAUTIQUE SARL\",\n  \"supplier_identifier\": \"RC-156789-FES\",\n  \"invoice_number\": \"PRO-202603-2415\",\n  \"invoice_date\": \"2026-03-09\",\n  \"due_date\": \"2026-05-08\",\n  \"total_ht\": \"4991.04\",\n  \"vat_rate\": \"0.14\",\n  \"vat_amount\": \"698.75\",\n  \"total_ttc\": \"5689.79\",\n  \"payment_method\": \"BANK_TRANSFER\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": null\n}"
+  },
+  "23049f4b324a9b337848ad739407fa53761618cac1728faebcea202eff38b10b": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:49.436320+00:00",
+    "prompt_hash": "23049f4b324a9b337848ad739407fa53761618cac1728faebcea202eff38b10b",
+    "response_text": "{\n  \"supplier_name\": \"ELECMAR ÉQUIPEMENTS ÉLECTRIQUES\",\n  \"supplier_identifier\": \"RC-234098-TANGER\",\n  \"invoice_number\": \"ELE-202604-4487\",\n  \"invoice_date\": \"2026-04-01\",\n  \"due_date\": \"2026-05-31\",\n  \"total_ht\": \"45764.93\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"9152.99\",\n  \"total_ttc\": \"54917.92\",\n  \"payment_method\": \"CHEQUE\",\n  \"payment_method_explicit\": true,\n  \"payment_reference\": \"CHQ-673335\"\n}"
+  },
+  "869c94415ca26693b1805c194421f9ec8b0c355d104a967cc78a63018bd95d90": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:54.244517+00:00",
+    "prompt_hash": "869c94415ca26693b1805c194421f9ec8b0c355d104a967cc78a63018bd95d90",
+    "response_text": "{\n  \"supplier_name\": \"CONSULT STRATÉGIE & DÉVELOPPEMENT\",\n  \"supplier_identifier\": \"RC-312456-AGADIR\",\n  \"invoice_number\": \"CON-202601-5119\",\n  \"invoice_date\": \"2026-01-31\",\n  \"due_date\": \"2026-04-01\",\n  \"total_ht\": \"52 957,31\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"5 295,73\",\n  \"total_ttc\": \"58 253,04\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "3f4633f983824be46ccdb0bd418af330321ab1d9561d360098ff76cb157efd37": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:04:58.953686+00:00",
+    "prompt_hash": "3f4633f983824be46ccdb0bd418af330321ab1d9561d360098ff76cb157efd37",
+    "response_text": "{\n  \"supplier_name\": \"MEDIAGROUP COMMUNICATION\",\n  \"supplier_identifier\": null,\n  \"invoice_number\": \"MED-202602-3390\",\n  \"invoice_date\": \"2026-02-21\",\n  \"due_date\": \"2026-03-23\",\n  \"total_ht\": \"17818.89\",\n  \"vat_rate\": \"0.10\",\n  \"vat_amount\": \"1781.89\",\n  \"total_ttc\": \"19600.78\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "170e2d6d90311d981c39147321420ae37b4c210bcc937e74ad7dfca9d4801b08": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:05:03.696297+00:00",
+    "prompt_hash": "170e2d6d90311d981c39147321420ae37b4c210bcc937e74ad7dfca9d4801b08",
+    "response_text": "{\n  \"supplier_name\": \"LOGIS TRANSPORT & LIVRAISON\",\n  \"supplier_identifier\": \"RC-204561-CASABLANCA\",\n  \"invoice_number\": \"LOG-202601-7230\",\n  \"invoice_date\": \"2026-01-28\",\n  \"due_date\": \"2026-03-29\",\n  \"total_ht\": \"39367.72\",\n  \"vat_rate\": \"0.20\",\n  \"vat_amount\": \"7950.81\",\n  \"total_ttc\": \"47318.53\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "4c825a8cd5b20c9a0d842eda8437e6dbf721edcacfcc98f5d18d4fa92e20ea29": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:05:08.490318+00:00",
+    "prompt_hash": "4c825a8cd5b20c9a0d842eda8437e6dbf721edcacfcc98f5d18d4fa92e20ea29",
+    "response_text": "{\n  \"supplier_name\": \"NETPRO SERVICES INFORMATIQUES\",\n  \"supplier_identifier\": \"RC-187234-MARRAKECH\",\n  \"invoice_number\": \"NET-202602-9245\",\n  \"invoice_date\": \"2026-02-19\",\n  \"due_date\": \"2026-04-20\",\n  \"total_ht\": \"3310,94\",\n  \"vat_rate\": \"0,10\",\n  \"vat_amount\": \"331,09\",\n  \"total_ttc\": \"3779,61\",\n  \"payment_method\": \"UNKNOWN\",\n  \"payment_method_explicit\": false,\n  \"payment_reference\": null\n}"
+  },
+  "7f29a9273a9450d8a5a5f7cfd89e2c76173b79bf5420c9f81ec51b6923aab539": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:05:13.123895+00:00",
+    "prompt_hash": "7f29a9273a9450d8a5a5f7cfd89e2c76173b79bf5420c9f81ec51b6923aab539",
+    "response_text": "{\n  \"decision\": \"MANUAL_REVIEW\",\n  \"reason\": \"Le fournisseur ATLAS FOURNITURES INDUSTRIELLES n'est pas clairement identifié dans le libellé bancaire (VIR8903).\"\n}"
+  },
+  "3bd42a2b6f798fe6344b6b1e2e9587719552bb5eb2b8f41f95c3d8f61276d4e7": {
+    "source": "real",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "timestamp": "2026-12-01T21:05:17.991108+00:00",
+    "prompt_hash": "3bd42a2b6f798fe6344b6b1e2e9587719552bb5eb2b8f41f95c3d8f61276d4e7",
+    "response_text": "{\n  \"decision\": \"MANUAL_REVIEW\",\n  \"reason\": \"Le libellé bancaire indique seulement 'VIR SEPA' sans mentionner clairement le nom du fournisseur VERDE NETTOYAGE & FACILITY.\"\n}"
   }
 }
