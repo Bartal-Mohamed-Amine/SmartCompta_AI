@@ -5,6 +5,7 @@ Tests zero-fakery constraints, leak removal, and filename invariance.
 
 import inspect
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -13,7 +14,7 @@ from pathlib import Path
 from src.utils.config import PROJECT_ROOT, EVAL_OTHER_DIR, EVAL_INVOICE_PDF_DIR
 from src.pipeline.smartcompta_pipeline import SmartComptaPipeline
 from src.gemini.gemini_client import (
-    GeminiClient, GeminiAuthError, NonRealCacheEntryError
+    GeminiClient, GeminiAuthError, GeminiModelNotFoundError, NonRealCacheEntryError, DEFAULT_GEMINI_MODEL
 )
 from src.evaluation.anonymizer import anonymize_evaluation_cases, load_anonymized_mapping
 from src.evaluation.scorer import Scorer
@@ -163,6 +164,42 @@ class TestPipelineAndBenchmark(unittest.TestCase):
         score_res_wrong = self.scorer.score_single_case(pred_wrong_cat, gt_inv, None)
         self.assertFalse(score_res_wrong["correct"])
         self.assertIn("category mismatch", score_res_wrong["failure_reason"])
+
+    def test_model_env_var_config(self):
+        """Follow-up 2: Verify GEMINI_MODEL env var configures the pinned model."""
+        old_val = os.environ.get("GEMINI_MODEL")
+        try:
+            os.environ["GEMINI_MODEL"] = "gemini-3.5-flash"
+            c = GeminiClient(strict_mode=False, api_key="mock_key")
+            self.assertEqual(c.model_name, "gemini-3.5-flash")
+            del os.environ["GEMINI_MODEL"]
+            c_default = GeminiClient(strict_mode=False, api_key="mock_key")
+            self.assertEqual(c_default.model_name, DEFAULT_GEMINI_MODEL)
+        finally:
+            if old_val is not None:
+                os.environ["GEMINI_MODEL"] = old_val
+            elif "GEMINI_MODEL" in os.environ:
+                del os.environ["GEMINI_MODEL"]
+
+    def test_unreadable_cases_staged_as_jpg(self):
+        """Follow-up 3: Unreadable scan cases are anonymized as .jpg scans for OCR."""
+        cases = anonymize_evaluation_cases()
+        mapping = load_anonymized_mapping()
+        case_map = {c["case_id"]: c["pdf_path"] for c in cases}
+        for case_id, info in mapping.items():
+            if info.get("validity_reason") == "UNREADABLE":
+                self.assertEqual(case_map[case_id].suffix.lower(), ".jpg")
+            else:
+                self.assertEqual(case_map[case_id].suffix.lower(), ".pdf")
+
+    def test_scorer_returns_none_when_gemini_unused(self):
+        """Follow-up 1: Metrics depending on Gemini return None ('not measured') if Gemini was not used."""
+        mapping = load_anonymized_mapping()
+        res = self.scorer.score_configuration({}, mapping, "No-Gemini", gemini_used=False)
+        self.assertIsNone(res["e2e_accuracy"])
+        self.assertIsNone(res["field_level_accuracy"])
+        self.assertIsNone(res["payment_method_accuracy"])
+        self.assertIsNone(res["reconciliation_accuracy"])
 
 
 if __name__ == "__main__":

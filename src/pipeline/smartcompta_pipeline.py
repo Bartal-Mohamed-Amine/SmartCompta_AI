@@ -1,7 +1,7 @@
 """
 SmartCompta AI — 5-Capability End-to-End Pipeline
 Conforming to Charter Annex A and Zero-Fakery Protocol:
-1. Recognize (PDF text layer via pypdfium2 + heuristic readability check + TF-IDF classifier)
+1. Recognize (PDF text layer via pypdfium2 when present and good; Tesseract OCR on scan images otherwise + TF-IDF classifier)
 2. Extract (Gemini fixed-schema extraction without ground-truth leakage)
 3. Validate (Decimal arithmetic HT+VAT=TTC, date sanity)
 4. Reconcile (Candidate generation + deterministic matching)
@@ -10,28 +10,88 @@ Conforming to Charter Annex A and Zero-Fakery Protocol:
 
 import json
 import re
+import shutil
 from decimal import Decimal
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any, Optional, Tuple
 
 import pypdfium2 as pdfium
+from PIL import Image
 import openpyxl
-from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 
-from src.utils.config import (
-    STATUS_MATCHED, STATUS_PARTIAL, STATUS_UNMATCHED,
-    STATUS_MANUAL, STATUS_NA,
-    PAYMENT_METHOD_CASH, PAYMENT_METHOD_CHEQUE,
-    PAYMENT_METHOD_TRANSFER, PAYMENT_METHOD_UNKNOWN,
-)
+try:
+    import pytesseract
+    HAS_PYTESSERACT = True
+except ImportError:
+    pytesseract = None
+    HAS_PYTESSERACT = False
+
 from src.accounting.invoice_rules import round2, verify_invoice_arithmetic
 from src.models.classifier import DocumentClassifier
 from src.gemini.gemini_client import GeminiClient
 from src.accounting.reconciliation_engine import ReconciliationEngine
 
 
+class OCREngineUnavailableError(RuntimeError):
+    """Raised when Tesseract OCR is required for a scan image but not installed."""
+    pass
+
+
+def is_tesseract_available() -> bool:
+    """Return True if pytesseract is installed and the tesseract binary is reachable."""
+    if not HAS_PYTESSERACT:
+        return False
+    if shutil.which("tesseract"):
+        return True
+    cmd = getattr(pytesseract.pytesseract, "tesseract_cmd", "tesseract")
+    return Path(cmd).exists()
+
+
+def run_tesseract_ocr(img: Image.Image) -> Tuple[str, float]:
+    """
+    Run real Tesseract OCR on a PIL Image.
+    Returns (extracted_text, mean_confidence_0_to_1).
+    Raises OCREngineUnavailableError if tesseract binary is not installed.
+    """
+    if not is_tesseract_available():
+        raise OCREngineUnavailableError(
+            "Tesseract OCR binary ('tesseract') is not installed on this host. "
+            "Install tesseract-ocr (e.g. 'apt-get install -y tesseract-ocr' on Colab/Linux)."
+        )
+
+    # Try French+English first, fall back to default language if 'fra' data is absent
+    try:
+        langs = pytesseract.get_languages(config="")
+        lang_arg = "fra+eng" if "fra" in langs else "eng"
+    except Exception:
+        lang_arg = None
+
+    kwargs = {"output_type": pytesseract.Output.DICT}
+    if lang_arg:
+        kwargs["lang"] = lang_arg
+
+    data = pytesseract.image_to_data(img, **kwargs)
+    words = []
+    confs = []
+    for txt, conf in zip(data.get("text", []), data.get("conf", [])):
+        txt_str = str(txt).strip()
+        try:
+            conf_val = float(conf)
+        except (ValueError, TypeError):
+            conf_val = -1.0
+        if txt_str and conf_val >= 0:
+            words.append(txt_str)
+            confs.append(conf_val)
+
+    extracted_text = " ".join(words).strip()
+    mean_conf = (sum(confs) / len(confs) / 100.0) if confs else 0.0
+    return extracted_text, round(mean_conf, 4)
+
+
 class SmartComptaPipeline:
     """The full 5-capability SmartCompta AI pipeline."""
+
+    IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 
     def __init__(
         self,
@@ -49,26 +109,25 @@ class SmartComptaPipeline:
         self.gemini = gemini_client or GeminiClient()
         self.reconciliation_engine = ReconciliationEngine()
 
-    # ─── Capability 1: Recognize ──────────────────────────────────────────────
-
-    def recognize(self, file_path: Path) -> Dict[str, Any]:
+    def read_document_text(self, file_path: Path) -> Tuple[str, float, str]:
         """
-        Extract text from document via pypdfium2, assess readability,
-        and classify document type using the trained scikit-learn classifier.
-        No filename-based shortcuts or simulated noise.
+        Read document text:
+        - If PDF and text layer is present and good, return PDF text layer.
+        - If image scan (or PDF without good text layer), run real Tesseract OCR.
+        Returns (text, confidence, source_mode).
         """
         path = Path(file_path)
         if not path.exists():
-            return {
-                "status": "ERROR",
-                "document_type": "UNKNOWN",
-                "ocr_confidence": 0.0,
-                "text": "",
-                "refusal_reason": f"File not found: {path}",
-                "refusal_category": "ERROR",
-            }
+            raise FileNotFoundError(f"File not found: {path}")
 
-        # Extract text layer from PDF
+        ext = path.suffix.lower()
+
+        if ext in self.IMAGE_EXTENSIONS:
+            with Image.open(path) as img:
+                text, conf = run_tesseract_ocr(img.convert("RGB"))
+            return text, conf, "tesseract_ocr"
+
+        # Attempt PDF text layer extraction via pypdfium2
         text = ""
         try:
             pdf = pdfium.PdfDocument(str(path))
@@ -77,25 +136,94 @@ class SmartComptaPipeline:
                 tp = page.get_textpage()
                 pages_text.append(tp.get_text_range())
             text = "\n".join(pages_text).strip()
-        except Exception as e:
+        except Exception:
             text = ""
 
-        # Content-based readability assessment (no filename markers)
         clean_chars = len(re.sub(r"[^A-Za-z0-9]", "", text))
         total_chars = len(text)
         alpha_ratio = (clean_chars / total_chars) if total_chars > 0 else 0.0
 
-        if total_chars < 20 or alpha_ratio < 0.20:
+        # Use PDF text layer when present and good
+        if total_chars >= 20 and alpha_ratio >= 0.25:
+            conf = min(0.99, max(0.75, alpha_ratio * 0.99))
+            return text, round(conf, 4), "pdf_text_layer"
+
+        # Otherwise render PDF pages and OCR via Tesseract
+        pdf = pdfium.PdfDocument(str(path))
+        ocr_texts = []
+        ocr_confs = []
+        for page in pdf:
+            pil_img = page.render(scale=2.0).to_pil()
+            page_txt, page_conf = run_tesseract_ocr(pil_img)
+            if page_txt:
+                ocr_texts.append(page_txt)
+            ocr_confs.append(page_conf)
+
+        combined_text = "\n".join(ocr_texts).strip()
+        avg_conf = (sum(ocr_confs) / len(ocr_confs)) if ocr_confs else 0.0
+        return combined_text, round(avg_conf, 4), "tesseract_ocr_pdf"
+
+    # ─── Capability 1: Recognize ──────────────────────────────────────────────
+
+    def recognize(self, file_path: Path) -> Dict[str, Any]:
+        """
+        Use PDF text layer when present and good, otherwise Tesseract OCR on scan image.
+        Assess readability from real OCR confidence & content (never filenames),
+        and classify document type with the trained TF-IDF classifier.
+        """
+        path = Path(file_path)
+        if not path.exists():
+            return {
+                "status": "ERROR",
+                "document_type": "UNKNOWN",
+                "ocr_confidence": 0.0,
+                "text": "",
+                "text_source": "none",
+                "refusal_reason": f"File not found: {path}",
+                "refusal_category": "ERROR",
+            }
+
+        try:
+            text, ocr_confidence, text_source = self.read_document_text(path)
+        except OCREngineUnavailableError as e:
+            return {
+                "status": "ERROR",
+                "document_type": "UNKNOWN",
+                "ocr_confidence": None,
+                "text": "",
+                "text_source": "ocr_unavailable",
+                "refusal_reason": f"OCR_UNAVAILABLE: {e}",
+                "refusal_category": "OCR_UNAVAILABLE",
+            }
+        except Exception as e:
+            return {
+                "status": "ERROR",
+                "document_type": "UNKNOWN",
+                "ocr_confidence": 0.0,
+                "text": "",
+                "text_source": "error",
+                "refusal_reason": f"Read error: {e}",
+                "refusal_category": "ERROR",
+            }
+
+        clean_chars = len(re.sub(r"[^A-Za-z0-9]", "", text))
+        total_chars = len(text)
+        alpha_ratio = (clean_chars / total_chars) if total_chars > 0 else 0.0
+
+        # Real readability threshold derived from OCR confidence and extracted text content
+        if ocr_confidence < 0.45 or total_chars < 20 or alpha_ratio < 0.25:
             return {
                 "status": "REFUSED",
                 "document_type": "UNKNOWN",
-                "ocr_confidence": round(alpha_ratio, 3),
+                "ocr_confidence": ocr_confidence,
                 "text": text,
-                "refusal_reason": "UNREADABLE: Insufficient readable text detected in document.",
+                "text_source": text_source,
+                "refusal_reason": (
+                    f"UNREADABLE: Low OCR confidence ({ocr_confidence:.2f}) or "
+                    f"insufficient readable text (chars={total_chars}, alpha_ratio={alpha_ratio:.2f})."
+                ),
                 "refusal_category": "UNREADABLE",
             }
-
-        ocr_confidence = min(0.99, max(0.50, alpha_ratio * 0.95))
 
         # Predict document class purely with TF-IDF classifier (no filename markers)
         clf_result = self.classifier.predict_single(text)
@@ -105,8 +233,9 @@ class SmartComptaPipeline:
             return {
                 "status": "REFUSED",
                 "document_type": "OTHER",
-                "ocr_confidence": round(ocr_confidence, 3),
+                "ocr_confidence": ocr_confidence,
                 "text": text,
+                "text_source": text_source,
                 "refusal_reason": "NON_ACCOUNTING_DOCUMENT: Document classified as non-accounting document.",
                 "refusal_category": "NON_ACCOUNTING",
             }
@@ -114,8 +243,9 @@ class SmartComptaPipeline:
         return {
             "status": "OK",
             "document_type": predicted_type,
-            "ocr_confidence": round(ocr_confidence, 3),
+            "ocr_confidence": ocr_confidence,
             "text": text,
+            "text_source": text_source,
             "refusal_reason": None,
             "refusal_category": None,
         }
@@ -175,12 +305,8 @@ Texte du document :
         if not path.exists():
             return []
 
-        text = ""
-        try:
-            pdf = pdfium.PdfDocument(str(path))
-            pages = [p.get_textpage().get_text_range() for p in pdf]
-            text = "\n".join(pages).strip()
-        except Exception:
+        text, _, _ = self.read_document_text(path)
+        if not text:
             return []
 
         prompt = f"""Extraire la liste exhaustive des transactions bancaires de ce relevé de compte au format JSON strict.
@@ -224,7 +350,6 @@ Texte du relevé :
         except Exception:
             txns = []
 
-        # Assign unique transaction IDs for internal pipeline tracking
         stmt_name = path.stem
         for idx, txn in enumerate(txns, 1):
             if "transaction_id" not in txn or not txn["transaction_id"]:
@@ -252,7 +377,6 @@ Texte du relevé :
         except Exception as e:
             errors.append(f"Arithmetic parse error: {e}")
 
-        # Date validation
         inv_date = extracted.get("invoice_date")
         due_date = extracted.get("due_date")
         if inv_date and due_date and str(inv_date) > str(due_date):
@@ -284,7 +408,6 @@ Texte du relevé :
     ) -> Dict[str, Any]:
         """
         Validated invoice + statement transactions -> matching outcome.
-        Uses candidate generation and deterministic reconciliation rules.
         """
         return self.reconciliation_engine.reconcile_invoice(validated_invoice, bank_transactions)
 
@@ -319,7 +442,7 @@ Texte du relevé :
             extracted = case.get("extracted", {})
             recon = case.get("reconciliation", {})
 
-            if outcome in ("REFUSED", "REFUSED_ARITHMETIC_ERROR"):
+            if outcome in ("REFUSED", "REFUSED_ARITHMETIC_ERROR", "ERROR"):
                 ws_exc.append([
                     case_id,
                     case.get("step_completed", "UNKNOWN"),
@@ -362,13 +485,15 @@ Texte du relevé :
         """
         # Step 1: Recognize
         rec_res = self.recognize(file_path)
-        if rec_res["status"] == "REFUSED":
+        if rec_res["status"] in ("REFUSED", "ERROR"):
             return {
                 "case_id": case_id,
                 "step_completed": "RECOGNIZE",
-                "outcome": "REFUSED",
+                "outcome": rec_res["status"],
                 "refusal_reason": rec_res["refusal_reason"],
                 "refusal_category": rec_res["refusal_category"],
+                "ocr_confidence": rec_res.get("ocr_confidence"),
+                "text_source": rec_res.get("text_source"),
                 "extracted": {},
                 "validation": {},
                 "reconciliation": {},

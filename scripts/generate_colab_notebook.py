@@ -75,12 +75,13 @@ if IN_COLAB:
     !rm -rf repo_tmp
     print("✓ Latest source code cloned from GitHub.")
 
-    # Install dependencies
-    !pip install -q "pillow<13.0,>=8.0" faker reportlab openpyxl scikit-learn pypdfium2 requests pytest matplotlib
+    # Install system OCR and Python dependencies
+    !apt-get update -qq && apt-get install -y -qq tesseract-ocr tesseract-ocr-fra
+    !pip install -q "pillow<13.0,>=8.0" faker reportlab openpyxl scikit-learn pypdfium2 pytesseract requests pytest matplotlib
 else:
     print("Local environment detected. Checking dependencies...")
 
-import faker, reportlab, PIL, openpyxl, sklearn, pypdfium2, requests, matplotlib
+import faker, reportlab, PIL, openpyxl, sklearn, pypdfium2, pytesseract, requests, matplotlib
 print("✓ All dependencies are installed and ready.")"""))
 
     # ─── Cell 3: API Key & Cache Setup ───────────────────────────────────────────
@@ -206,7 +207,7 @@ for fig_name in ["e2e_accuracy.png", "accuracy_by_case_type.png", "failure_break
         display(Image(filename=str(fig_p)))"""))
 
     # ─── Cell 11: Unit Tests ────────────────────────────────────────────────────
-    cells.append(md_cell("""## 10. Automated Test Suite (94 Unit Tests)
+    cells.append(md_cell("""## 10. Automated Test Suite (97 Unit Tests)
 Runs tests verifying arithmetic precision, month continuity, payment method rules, Excel exporter, ML classifier, and leak-free invariance."""))
     cells.append(code_cell("""!python -m pytest tests/ -v"""))
 

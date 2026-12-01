@@ -140,7 +140,11 @@ class Scorer:
                 "failing_step": failing_step,
                 "failure_reason": failure_reason,
                 "doc_type_correct": (
-                    (prediction.get("document_type") == "OTHER") if expected_category == "NON_ACCOUNTING" else True
+                    (prediction.get("document_type") == "OTHER" or (outcome == "REFUSED" and step == "RECOGNIZE" and "NON_ACCOUNTING" in pred_category))
+                    if expected_category == "NON_ACCOUNTING"
+                    else (outcome == "REFUSED_ARITHMETIC_ERROR" or prediction.get("document_type") == "INVOICE")
+                    if expected_category == "ARITHMETIC_ERROR"
+                    else (is_refused and category_matches)
                 ),
                 "field_checks": {},
                 "reconciliation_correct": False,
@@ -157,7 +161,13 @@ class Scorer:
             recon = prediction
 
         # 1. Document classification
-        pred_doc_type = prediction.get("document_type") or extracted.get("document_type", "INVOICE")
+        outcome = prediction.get("outcome", "")
+        if outcome in ("REFUSED", "ERROR"):
+            pred_doc_type = prediction.get("document_type", "UNKNOWN")
+        else:
+            pred_doc_type = prediction.get("document_type") or extracted.get("document_type") or (
+                "INVOICE" if prediction.get("step_completed") in ("VALIDATE", "RECONCILE") else "UNKNOWN"
+            )
         doc_type_ok = (pred_doc_type == "INVOICE")
 
         # 2. Required fields
@@ -274,11 +284,14 @@ class Scorer:
         predictions: Dict[str, Dict[str, Any]],
         case_mapping: Dict[str, Dict[str, Any]],
         config_name: str,
+        gemini_used: bool = True,
     ) -> Dict[str, Any]:
         """
         Score all 24 cases for a specific configuration.
+        If gemini_used is False, metrics depending on Gemini return None ('not measured').
         """
         e2e_correct = 0
+        valid_correct = 0
         invalid_refused = 0
         total_invalid = 0
         total_valid = 0
@@ -311,13 +324,16 @@ class Scorer:
 
             if score_res["correct"]:
                 e2e_correct += 1
+                if is_valid:
+                    valid_correct += 1
+
+            if score_res["doc_type_correct"]:
+                doc_type_correct_count += 1
 
             if not is_valid:
                 if score_res["correct"]:
                     invalid_refused += 1
             else:
-                if score_res["doc_type_correct"]:
-                    doc_type_correct_count += 1
                 if score_res["reconciliation_correct"]:
                     recon_correct_count += 1
                 if score_res["field_checks"].get("payment_method", False):
@@ -354,17 +370,19 @@ class Scorer:
 
         return {
             "config_name": config_name,
+            "gemini_used": gemini_used,
             "total_cases": total_cases,
             "e2e_correct_cases": e2e_correct,
-            "e2e_accuracy": e2e_correct / total_cases if total_cases else 0.0,
+            "valid_correct_cases": valid_correct,
+            "e2e_accuracy": (e2e_correct / total_cases if total_cases else 0.0) if gemini_used else None,
             "total_invalid": total_invalid,
             "invalid_correctly_refused": invalid_refused,
             "invalid_refusal_rate": (invalid_refused / total_invalid) if total_invalid else 0.0,
             "total_valid": total_valid,
-            "classification_accuracy": (doc_type_correct_count + invalid_refused) / total_cases if total_cases else 0.0,
-            "field_level_accuracy": field_accuracy,
-            "payment_method_accuracy": (pm_correct_count / total_valid) if total_valid else 0.0,
-            "reconciliation_accuracy": (recon_correct_count / total_valid) if total_valid else 0.0,
+            "classification_accuracy": (doc_type_correct_count / total_cases) if total_cases else 0.0,
+            "field_level_accuracy": field_accuracy if gemini_used else None,
+            "payment_method_accuracy": ((pm_correct_count / total_valid) if total_valid else 0.0) if gemini_used else None,
+            "reconciliation_accuracy": ((recon_correct_count / total_valid) if total_valid else 0.0) if gemini_used else None,
             "case_results": case_results,
             "failed_cases": failed_cases,
         }

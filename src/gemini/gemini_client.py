@@ -2,9 +2,10 @@
 SmartCompta AI — Gemini API Client with Strict Mode and Disk Caching
 Handles LLM calls to Google Gemini with:
 - Zero-fakery strict mode (refuses mock/fallback responses by default)
+- Configurable model name via GEMINI_MODEL env var (default: gemini-3.5-flash)
+- Loud failure on model-not-found (HTTP 404) or API failures
 - Disk-based persistent caching with provenance tags (source: "real" | "mock")
 - Rate limiting (<= 15 requests/minute)
-- Request/response provenance tracking
 """
 
 import os
@@ -21,6 +22,7 @@ from src.utils.config import DATA_DIR, PROJECT_ROOT
 
 CACHE_DIR = DATA_DIR / "cache"
 CACHE_FILE = CACHE_DIR / "gemini_cache.json"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash"
 
 
 class GeminiError(Exception):
@@ -35,6 +37,11 @@ class GeminiAuthError(GeminiError):
 
 class GeminiAPIError(GeminiError):
     """Raised when an API call fails in strict mode."""
+    pass
+
+
+class GeminiModelNotFoundError(GeminiAPIError):
+    """Raised when the configured Gemini model is not found or unavailable."""
     pass
 
 
@@ -62,27 +69,26 @@ def _load_env_file():
 
 
 class RateLimiter:
-    """Simple rate limiter ensuring <= max_requests per window_seconds."""
+    """Rate limiter ensuring <= max_requests per window_seconds."""
 
-    def __init__(self, max_requests: int = 15, window_seconds: float = 60.0):
+    def __init__(self, max_requests: int = 14, window_seconds: float = 60.0):
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self.timestamps: List[float] = []
 
     def wait_if_needed(self):
         now = time.time()
-        # Remove timestamps outside current window
         self.timestamps = [t for t in self.timestamps if now - t < self.window_seconds]
         if len(self.timestamps) >= self.max_requests:
             sleep_time = self.window_seconds - (now - self.timestamps[0]) + 0.5
             if sleep_time > 0:
-                print(f"  [RateLimiter] Rate limit reached ({self.max_requests} req/min). Sleeping {sleep_time:.1f}s...")
+                print(f"  [RateLimiter] Window limit ({self.max_requests} req/min) reached. Sleeping {sleep_time:.1f}s...")
                 time.sleep(sleep_time)
-        # Ensure at least 3.0s between consecutive calls to avoid burst spikes
+        # Pace calls evenly (~4.2s gap) to stay safely under 15 req/min free tier
         if self.timestamps:
             since_last = time.time() - self.timestamps[-1]
-            if since_last < 3.0:
-                time.sleep(3.0 - since_last)
+            if since_last < 4.2:
+                time.sleep(4.2 - since_last)
         self.timestamps.append(time.time())
 
 
@@ -94,17 +100,16 @@ class GeminiClient:
     def __init__(
         self,
         api_key: Optional[str] = None,
-        model_name: str = "gemini-1.5-flash",
+        model_name: Optional[str] = None,
         cache_file: Optional[Path] = None,
         strict_mode: Optional[bool] = None,
     ):
         _load_env_file()
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-        self.model_name = model_name
+        self.model_name = model_name or os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
         self.cache_file = Path(cache_file or CACHE_FILE)
         self.cache_file.parent.mkdir(parents=True, exist_ok=True)
 
-        # Strict mode defaults to True unless SMARTCOMPTA_STRICT_GEMINI is explicitly '0'
         if strict_mode is not None:
             self.strict_mode = strict_mode
         else:
@@ -123,13 +128,11 @@ class GeminiClient:
             try:
                 with open(self.cache_file, "r", encoding="utf-8") as f:
                     raw = json.load(f)
-                    # Migrate simple string entries if any old format existed
                     normalized = {}
                     for k, v in raw.items():
                         if isinstance(v, dict):
                             normalized[k] = v
                         else:
-                            # Untagged string -> treat as unverified/mock
                             normalized[k] = {
                                 "source": "unverified",
                                 "model": self.model_name,
@@ -148,8 +151,8 @@ class GeminiClient:
         except Exception as e:
             print(f"  [WARN] Failed to save Gemini cache: {e}")
 
-    def hash_request(self, prompt: str, system_instruction: str = "") -> str:
-        content = f"{self.model_name}||{system_instruction}||{prompt}"
+    def hash_request(self, prompt: str, system_instruction: str = "", temperature: float = 0.0) -> str:
+        content = f"{self.model_name}||{temperature}||{system_instruction}||{prompt}"
         return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
     def generate_content(
@@ -161,7 +164,7 @@ class GeminiClient:
         """
         Generate content from Gemini with strict-mode checking and disk caching.
         """
-        req_hash = self.hash_request(prompt, system_instruction)
+        req_hash = self.hash_request(prompt, system_instruction, temperature)
         self.last_prompt_hash = req_hash
 
         # Check cache
@@ -188,18 +191,21 @@ class GeminiClient:
         # Call live API if key is present
         if self.api_key and not self.api_key.startswith("mock_"):
             try:
-                self.rate_limiter.wait_if_needed()
-                response_text = self._call_gemini_api(prompt, system_instruction, temperature)
+                response_text = self._call_gemini_api_with_retry(prompt, system_instruction, temperature)
                 self.call_count += 1
                 self.cache[req_hash] = {
                     "source": "real",
                     "model": self.model_name,
+                    "temperature": temperature,
                     "timestamp": datetime.now(timezone.utc).isoformat(),
                     "prompt_hash": req_hash,
                     "response_text": response_text,
                 }
                 self._save_cache()
                 return response_text
+            except GeminiModelNotFoundError:
+                self.failed_call_count += 1
+                raise
             except Exception as e:
                 self.failed_call_count += 1
                 if self.strict_mode:
@@ -212,6 +218,7 @@ class GeminiClient:
             self.cache[req_hash] = {
                 "source": "mock",
                 "model": self.model_name,
+                "temperature": temperature,
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "prompt_hash": req_hash,
                 "response_text": simulated_response,
@@ -219,9 +226,36 @@ class GeminiClient:
             self._save_cache()
             return simulated_response
 
-        # If reached here in strict mode
         self.failed_call_count += 1
         raise GeminiAPIError("Failed to obtain a valid Gemini response in strict mode.")
+
+    def _call_gemini_api_with_retry(
+        self, prompt: str, system_instruction: str, temperature: float, max_retries: int = 3
+    ) -> str:
+        """Call Gemini API with rate limiting and retry on transient 429/503 errors."""
+        last_exc = None
+        for attempt in range(max_retries):
+            self.rate_limiter.wait_if_needed()
+            try:
+                return self._call_gemini_api(prompt, system_instruction, temperature)
+            except GeminiModelNotFoundError:
+                raise
+            except requests.HTTPError as e:
+                last_exc = e
+                status = e.response.status_code if e.response is not None else 0
+                if status in (429, 503) and attempt < max_retries - 1:
+                    wait_s = 15 * (attempt + 1)
+                    print(f"  [GeminiClient] HTTP {status} transient error; retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                raise
+            except Exception as e:
+                last_exc = e
+                if attempt < max_retries - 1:
+                    time.sleep(5)
+                    continue
+                raise
+        raise last_exc
 
     def _call_gemini_api(self, prompt: str, system_instruction: str, temperature: float) -> str:
         """Call Google Generative Language REST API."""
@@ -247,7 +281,13 @@ class GeminiClient:
             }
 
         headers = {"Content-Type": "application/json"}
-        resp = requests.post(url, headers=headers, json=body, timeout=45)
+        resp = requests.post(url, headers=headers, json=body, timeout=60)
+
+        if resp.status_code == 404 or "not found" in resp.text.lower() or "no longer available" in resp.text.lower():
+            raise GeminiModelNotFoundError(
+                f"Model '{self.model_name}' not found or unavailable (HTTP {resp.status_code}): {resp.text}"
+            )
+
         resp.raise_for_status()
         data = resp.json()
         candidates = data.get("candidates", [])

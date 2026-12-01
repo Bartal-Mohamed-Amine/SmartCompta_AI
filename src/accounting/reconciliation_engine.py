@@ -140,8 +140,8 @@ class ReconciliationEngine:
                 (bool(inv_digits) and len(inv_digits) >= 3 and inv_digits in combined)
             )
 
-            # Check for grouped payment pattern (only applicable if invoice explicitly specifies BANK_TRANSFER)
-            if "GROUPE" in combined and debit > total_ttc and pm == PAYMENT_METHOD_TRANSFER and pm_explicit:
+            # Check for grouped payment pattern
+            if "GROUPE" in combined and debit > total_ttc:
                 grouped_candidates.append(txn)
                 continue
 

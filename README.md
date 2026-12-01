@@ -15,8 +15,8 @@
 SmartCompta AI is an AI-powered system for automating supplier invoice and bank statement processing, strictly conforming to the 10 points of the Project Charter (Annex A) and evaluated under a zero-fakery protocol.
 
 The system integrates:
-- **Capability 1 (Recognize):** Document classification (`INVOICE`, `BANK_STATEMENT`, `OTHER`) via TF-IDF + Logistic Regression (Non-LLM) + PDF text layer extraction via `pypdfium2` and heuristic readability check.
-- **Capability 2 (Extract):** Fixed-schema JSON extraction powered by Google Gemini (with strict provenance and persistent disk caching).
+- **Capability 1 (Recognize):** Document classification (`INVOICE`, `BANK_STATEMENT`, `OTHER`) via TF-IDF + Logistic Regression (Non-LLM), PDF text layer extraction via `pypdfium2` when present and good, and real OCR via Tesseract (`pytesseract`) on scan images or image-only PDFs, deriving readability from real OCR confidence.
+- **Capability 2 (Extract):** Fixed-schema JSON extraction powered by Google Gemini (configurable via `GEMINI_MODEL`, defaulting to `gemini-3.5-flash`, with strict provenance and persistent disk caching).
 - **Capability 3 (Validate):** Decimal arithmetic consistency checks ($HT + TVA = TTC$, date chronology, balance continuity).
 - **Capability 4 (Reconcile):** Candidate transaction generation from bank statements + multi-scenario deterministic matching rules.
 - **Capability 5 (Export):** Automated multi-sheet monthly Excel workbooks (`data/exports/*.xlsx`) with exceptions sheet.
@@ -130,12 +130,12 @@ The test suite covers arithmetic precision, bank continuity, payment method rule
 python -m pytest tests/ -v
 ```
 
-94 unit tests are run across 5 test suites:
+97 unit tests are run across 5 test suites:
 - `tests/test_accounting.py` (66 tests)
 - `tests/test_classifier.py` (7 tests)
 - `tests/test_excel_exporter.py` (6 tests)
 - `tests/test_reconciliation_engine.py` (6 tests)
-- `tests/test_pipeline_and_benchmark.py` (9 tests)
+- `tests/test_pipeline_and_benchmark.py` (12 tests)
 
 ---
 
@@ -146,7 +146,7 @@ SmartCompta_AI/
 │
 ├── data/
 │   ├── evaluation/
-│   │   ├── anonymized_cases/     ← Anonymized evaluation PDFs (case_01.pdf ... case_24.pdf)
+│   │   ├── anonymized_cases/     ← Anonymized evaluation cases (case_01.pdf ... case_24.pdf, case_21/22.jpg)
 │   │   ├── invoices/             ← Generated invoice PDFs & images
 │   │   ├── bank_statements/      ← Bank statement PDFs & images (4 monthly)
 │   │   ├── other_documents/      ← Non-accounting docs (devis, bon de livraison)
@@ -185,7 +185,7 @@ SmartCompta_AI/
 │   ├── utils/                    ← Config, IDs, Excel exporter
 │   └── validation/               ← Consistency & dataset checkers
 │
-└── tests/                        ← Unit & integration test suites (94 tests)
+└── tests/                        ← Unit & integration test suites (97 tests)
 ```
 
 ---
@@ -223,7 +223,7 @@ A bank transaction is **never** used to infer the payment method on an invoice.
 ## Known System Limitations
 
 To uphold transparency and the zero-fakery protocol:
-1. **OCR on Scans:** Real OCR (docTR/Tesseract) is not integrated. Capability 1 relies on direct PDF text extraction via `pypdfium2` and heuristic character checks. Scanned image files (`.jpg`) are not directly processed by an OCR engine.
+1. **Tesseract OCR Dependency:** Real OCR via `pytesseract` is implemented for `.jpg` scan images and image-only PDFs, deriving readability from actual Tesseract token confidence. However, it requires the `tesseract-ocr` system binary (`apt install tesseract-ocr` on Linux/Colab). When running locally on a host without `tesseract` installed, degraded scan JPGs (`case_21.jpg`, `case_22.jpg`) cannot be OCR'd and fail loudly as `OCR_UNAVAILABLE` rather than faking a refusal.
 2. **Reconciliation Tie-Break:** Capability 4 flags ambiguous cases for manual review via deterministic rules rather than calling an interactive Gemini tie-break.
 
 ---

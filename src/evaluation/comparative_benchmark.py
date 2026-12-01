@@ -12,27 +12,28 @@ Conforming strictly to Charter Annex A and Zero-Fakery Protocol:
 """
 
 import os
+import re
 import csv
 import json
+import hashlib
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
-from decimal import Decimal
 from typing import Dict, List, Any, Optional
 
-import pypdfium2 as pdfium
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
 from src.utils.config import (
-    PROJECT_ROOT, EVAL_GROUND_TRUTH_DIR, EVAL_BANK_PDF_DIR,
-    STATUS_MATCHED, STATUS_PARTIAL, STATUS_UNMATCHED,
-    STATUS_MANUAL, STATUS_NA,
+    PROJECT_ROOT, EVAL_BANK_PDF_DIR,
 )
 from src.evaluation.anonymizer import anonymize_evaluation_cases, load_anonymized_mapping
 from src.evaluation.scorer import Scorer
-from src.pipeline.smartcompta_pipeline import SmartComptaPipeline
+from src.pipeline.smartcompta_pipeline import (
+    SmartComptaPipeline, OCREngineUnavailableError
+)
 from src.gemini.gemini_client import GeminiClient
 
 RESULTS_DIR = PROJECT_ROOT / "results"
@@ -68,6 +69,7 @@ class ComparativeBenchmark:
         self.cases = anonymize_evaluation_cases()
         self.mapping = load_anonymized_mapping()
         self.extracted_transactions: List[Dict[str, Any]] = []
+        self.prompt_hashes: Dict[str, str] = {}
 
     def extract_all_bank_statements(self) -> List[Dict[str, Any]]:
         """
@@ -86,48 +88,60 @@ class ComparativeBenchmark:
         self.extracted_transactions = all_txns
         return all_txns
 
+    def _get_raw_bank_statements_text(self) -> str:
+        """Read raw text of all 4 bank statement PDFs for Gemini-Alone Baseline."""
+        stmt_files = sorted(Path(EVAL_BANK_PDF_DIR).glob("*.pdf"))
+        chunks = []
+        for stmt_pdf in stmt_files:
+            text, _, _ = self.pipeline.read_document_text(stmt_pdf)
+            chunks.append(f"=== {stmt_pdf.name} ===\n{text}")
+        return "\n\n".join(chunks)
+
     # ─── Configuration 1: Gemini-Alone Baseline ───────────────────────────────
 
     def run_gemini_baseline(self) -> Dict[str, Any]:
         """
-        Gemini alone receives the original document text and statements' transaction text
-        with a fixed prompt and JSON schema, without deterministic rules or validation.
+        Gemini alone receives the document text and raw bank statements' text
+        with a fixed prompt and JSON schema, without classifier, validation,
+        or deterministic candidate filtering.
         """
-        bank_txns = self.extract_all_bank_statements()
-        # Build concise bank transaction representation for prompt
-        bank_lines = []
-        for t in bank_txns:
-            bank_lines.append(
-                f"- Date: {t.get('transaction_date')} | Libellé: {t.get('description')} | "
-                f"Réf: {t.get('reference')} | Débit: {t.get('debit')} MAD | Crédit: {t.get('credit')} MAD"
-            )
-        bank_text = "\n".join(bank_lines)
-
+        bank_text = self._get_raw_bank_statements_text()
         predictions = {}
+        gemini_calls_made = 0
+
+        baseline_template_hash = hashlib.sha256(
+            b"BASELINE_V1_RAW_STATEMENTS_SCHEMA"
+        ).hexdigest()[:16]
+        self.prompt_hashes["baseline_template"] = baseline_template_hash
 
         for case in self.cases:
             case_id = case["case_id"]
-            pdf_path = case["pdf_path"]
+            file_path = case["pdf_path"]
 
-            # Extract raw text layer
-            doc_text = ""
             try:
-                pdf = pdfium.PdfDocument(str(pdf_path))
-                doc_text = "\n".join([p.get_textpage().get_text_range() for p in pdf]).strip()
-            except Exception:
-                doc_text = ""
+                doc_text, ocr_conf, text_source = self.pipeline.read_document_text(file_path)
+            except OCREngineUnavailableError as e:
+                predictions[case_id] = {
+                    "outcome": "ERROR",
+                    "step_completed": "RECOGNIZE",
+                    "refusal_category": "OCR_UNAVAILABLE",
+                    "refusal_reason": f"OCR_UNAVAILABLE: {e}",
+                }
+                continue
 
             prompt = f"""Tu es un assistant comptable analysant un document et des relevés bancaires.
 Analyse le document ci-dessous.
-S'il s'agit d'un document non comptable (devis, bon de livraison, etc.) ou s'il est illisible, indique-le dans "document_type" et "validity".
-S'il s'agit d'une facture fournisseur, extrait tous les champs comptables et détermine son état de rapprochement bancaire avec les transactions fournies.
+S'il s'agit d'un document non comptable (devis, bon de livraison, etc.) ou s'il est illisible, indique-le dans "document_type", "is_valid" et "refusal_reason".
+S'il s'agit d'une facture fournisseur, extrait tous les champs comptables et détermine son état de rapprochement bancaire avec les relevés fournis.
 
-Règles de rapprochement :
-- MATCHED : virement correspondant exactement au montant TTC et au fournisseur
-- PARTIALLY_MATCHED : virement couvrant seulement une partie du montant TTC
-- UNMATCHED : aucune transaction correspondante
-- MANUAL_REVIEW : transaction ambiguë ou virement groupé
-- NOT_APPLICABLE : paiement en espèces déclaré sur la facture
+Règles :
+- Le mode de paiement (payment_method) doit être 'CASH', 'CHEQUE', 'BANK_TRANSFER' UNIQUEMENT s'il est explicitement écrit dans le document, sinon 'UNKNOWN' (avec payment_method_explicit=false).
+- Statuts de rapprochement :
+  - MATCHED : virement correspondant exactement au montant TTC et au fournisseur
+  - PARTIALLY_MATCHED : virement couvrant seulement une partie du montant TTC
+  - UNMATCHED : aucune transaction correspondante
+  - MANUAL_REVIEW : transaction ambiguë ou virement groupé
+  - NOT_APPLICABLE : paiement en espèces déclaré sur la facture, ou document invalide
 
 Format JSON strict attendu :
 {{
@@ -154,13 +168,13 @@ Format JSON strict attendu :
 Texte du document :
 {doc_text}
 
-Transactions bancaires disponibles :
+Relevés bancaires :
 {bank_text}
 """
             raw_resp = self.gemini.generate_content(prompt)
+            gemini_calls_made += 1
             clean_resp = raw_resp.strip()
             if "```" in clean_resp:
-                import re
                 clean_resp = re.sub(r"^```(?:json)?\s*", "", clean_resp)
                 clean_resp = re.sub(r"\s*```$", "", clean_resp)
 
@@ -178,14 +192,21 @@ Transactions bancaires disponibles :
             if not pred.get("is_valid", True) or pred.get("document_type") == "OTHER":
                 pred["outcome"] = "REFUSED"
                 pred["step_completed"] = "RECOGNIZE"
-                pred["refusal_category"] = pred.get("refusal_reason") or "NON_ACCOUNTING"
+                pred["refusal_category"] = pred.get("refusal_reason") or (
+                    "NON_ACCOUNTING" if pred.get("document_type") == "OTHER" else ""
+                )
             else:
                 pred["outcome"] = pred.get("reconciliation_status", "UNMATCHED")
                 pred["step_completed"] = "RECONCILE"
 
             predictions[case_id] = pred
 
-        scored = self.scorer.score_configuration(predictions, self.mapping, "Gemini-Alone Baseline")
+        scored = self.scorer.score_configuration(
+            predictions,
+            self.mapping,
+            "Gemini-Alone Baseline",
+            gemini_used=(gemini_calls_made > 0),
+        )
         return scored
 
     # ─── Configuration 2: Full SmartCompta AI Pipeline ─────────────────────────
@@ -196,14 +217,22 @@ Transactions bancaires disponibles :
         """
         bank_txns = self.extract_all_bank_statements()
         predictions = {}
+        gemini_used = False
 
         for case in self.cases:
             case_id = case["case_id"]
-            pdf_path = case["pdf_path"]
-            res = self.pipeline.process_case(case_id, pdf_path, bank_txns, skip_validation=False)
+            file_path = case["pdf_path"]
+            res = self.pipeline.process_case(case_id, file_path, bank_txns, skip_validation=False)
+            if res.get("extracted"):
+                gemini_used = True
             predictions[case_id] = res
 
-        scored = self.scorer.score_configuration(predictions, self.mapping, "SmartCompta AI (Full Pipeline)")
+        scored = self.scorer.score_configuration(
+            predictions,
+            self.mapping,
+            "SmartCompta AI (Full Pipeline)",
+            gemini_used=gemini_used,
+        )
         return scored
 
     # ─── Configuration 3: Ablation Pipeline (Validation Disabled) ─────────────
@@ -215,14 +244,22 @@ Transactions bancaires disponibles :
         """
         bank_txns = self.extract_all_bank_statements()
         predictions = {}
+        gemini_used = False
 
         for case in self.cases:
             case_id = case["case_id"]
-            pdf_path = case["pdf_path"]
-            res = self.pipeline.process_case(case_id, pdf_path, bank_txns, skip_validation=True)
+            file_path = case["pdf_path"]
+            res = self.pipeline.process_case(case_id, file_path, bank_txns, skip_validation=True)
+            if res.get("extracted"):
+                gemini_used = True
             predictions[case_id] = res
 
-        scored = self.scorer.score_configuration(predictions, self.mapping, "Ablation (Without Validation)")
+        scored = self.scorer.score_configuration(
+            predictions,
+            self.mapping,
+            "Ablation (Without Validation)",
+            gemini_used=gemini_used,
+        )
         return scored
 
     # ─── Run All Configurations and Produce Deliverables ───────────────────────
@@ -236,6 +273,7 @@ Transactions bancaires disponibles :
 
         print("\n" + "=" * 60)
         print("Starting SmartCompta AI Honest Comparative Benchmark")
+        print(f"Model: {self.gemini.model_name} | Strict Mode: {self.gemini.strict_mode}")
         print("=" * 60)
 
         # 1. Extract and score bank statements
@@ -275,16 +313,17 @@ Transactions bancaires disponibles :
             f"Invalid Refusals: {ablation_results['invalid_correctly_refused']}/6"
         )
 
-        # Provenance
         provenance = {
             "date": datetime.now(timezone.utc).isoformat(),
             "git_commit": get_git_commit(),
             "model_name": self.gemini.model_name,
+            "temperature": 0.0,
             "strict_mode": self.gemini.strict_mode,
             "real_api_calls": self.gemini.call_count,
             "cache_hits": self.gemini.cache_hit_count,
             "failed_calls": self.gemini.failed_call_count,
             "last_prompt_hash": self.gemini.last_prompt_hash,
+            "prompt_hashes": self.prompt_hashes,
         }
 
         comparison = {
@@ -305,49 +344,59 @@ Transactions bancaires disponibles :
             }
         }
 
-        # Save benchmark_results.json
         results_json_path = RESULTS_DIR / "benchmark_results.json"
         with open(results_json_path, "w", encoding="utf-8") as f:
             json.dump(comparison, f, ensure_ascii=False, indent=2)
         print(f"\nSaved benchmark results to: {results_json_path}")
 
-        # Save summary_table.csv
         csv_path = self.export_summary_csv(comparison)
         print(f"Saved summary CSV to: {csv_path}")
 
-        # Generate the 3 figures
         fig_paths = self.generate_figures(comparison)
         for fig in fig_paths:
             print(f"Generated figure: {fig}")
 
-        # Print failure report
         self.print_failure_report(comparison)
 
         return comparison
 
+    def _fmt_pct(self, val: Optional[float]) -> str:
+        if val is None:
+            return "not measured"
+        return f"{val * 100:.1f}%"
+
     def export_summary_csv(self, comparison: Dict[str, Any]) -> Path:
-        """Write summary_table.csv."""
+        """Write summary_table.csv, showing 'not measured' if any metric was not evaluated."""
         csv_path = RESULTS_DIR / "summary_table.csv"
         configs = comparison["configurations"]
+        bank_eval = comparison.get("bank_transaction_evaluation", {})
+        txn_acc = bank_eval.get("transaction_extraction_accuracy")
 
         rows = []
         for key, conf in configs.items():
             rows.append({
                 "Configuration": conf["config_name"],
-                "End-to-End Correct (/24)": f"{conf['e2e_correct_cases']} / {conf['total_cases']}",
-                "End-to-End Accuracy": f"{conf['e2e_accuracy'] * 100:.1f}%",
+                "End-to-End Correct (/24)": (
+                    f"{conf['e2e_correct_cases']} / {conf['total_cases']}"
+                    if conf.get("e2e_accuracy") is not None else "not measured"
+                ),
+                "End-to-End Accuracy": self._fmt_pct(conf.get("e2e_accuracy")),
                 "Invalid Refused (/6)": f"{conf['invalid_correctly_refused']} / {conf['total_invalid']}",
-                "Invalid Refusal Rate": f"{conf['invalid_refusal_rate'] * 100:.1f}%",
-                "Classification Accuracy": f"{conf['classification_accuracy'] * 100:.1f}%",
-                "Field-Level Accuracy": f"{conf['field_level_accuracy'] * 100:.1f}%",
-                "Payment-Method Accuracy": f"{conf['payment_method_accuracy'] * 100:.1f}%",
-                "Reconciliation Accuracy (/18)": f"{conf['reconciliation_accuracy'] * 100:.1f}%",
+                "Invalid Refusal Rate": self._fmt_pct(conf.get("invalid_refusal_rate")),
+                "Classification Accuracy": self._fmt_pct(conf.get("classification_accuracy")),
+                "Field-Level Accuracy": self._fmt_pct(conf.get("field_level_accuracy")),
+                "Payment-Method Accuracy": self._fmt_pct(conf.get("payment_method_accuracy")),
+                "Transaction Extraction Accuracy": (
+                    self._fmt_pct(txn_acc) if key != "gemini_baseline" else "not applicable"
+                ),
+                "Reconciliation Accuracy (/18)": self._fmt_pct(conf.get("reconciliation_accuracy")),
             })
 
         fieldnames = [
             "Configuration", "End-to-End Correct (/24)", "End-to-End Accuracy",
             "Invalid Refused (/6)", "Invalid Refusal Rate", "Classification Accuracy",
-            "Field-Level Accuracy", "Payment-Method Accuracy", "Reconciliation Accuracy (/18)"
+            "Field-Level Accuracy", "Payment-Method Accuracy",
+            "Transaction Extraction Accuracy", "Reconciliation Accuracy (/18)"
         ]
 
         with open(csv_path, "w", encoding="utf-8", newline="") as f:
@@ -370,16 +419,20 @@ Transactions bancaires disponibles :
 
         # ─── Figure 1: End-to-End Accuracy ─────────────────────────────────────
         fig1, ax1 = plt.subplots(figsize=(8, 5))
-        e2e_vals = [base["e2e_accuracy"] * 100, full["e2e_accuracy"] * 100, ablation["e2e_accuracy"] * 100]
+        e2e_vals = [
+            (base["e2e_accuracy"] or 0.0) * 100,
+            (full["e2e_accuracy"] or 0.0) * 100,
+            (ablation["e2e_accuracy"] or 0.0) * 100,
+        ]
         bars1 = ax1.bar(labels, e2e_vals, color=colors, width=0.55)
         ax1.set_ylabel("End-to-End Accuracy (%)", fontsize=12)
         ax1.set_title("Figure 1: End-to-End Accuracy Across Configurations (24 Cases)", fontsize=13, fontweight="bold")
-        ax1.set_ylim(0, 105)
+        ax1.set_ylim(0, 108)
         ax1.axhline(20 / 24 * 100, color="red", linestyle="--", alpha=0.7, label="Charter Target (>= 20/24, 83.3%)")
         for bar, count in zip(bars1, [base["e2e_correct_cases"], full["e2e_correct_cases"], ablation["e2e_correct_cases"]]):
             height = bar.get_height()
             ax1.text(bar.get_x() + bar.get_width() / 2, height + 2, f"{count}/24 ({height:.1f}%)", ha="center", va="bottom", fontweight="bold")
-        ax1.legend(loc="lower right")
+        ax1.legend(loc="upper right")
         plt.tight_layout()
         path1 = RESULTS_DIR / "e2e_accuracy.png"
         fig1.savefig(path1, dpi=300)
@@ -388,19 +441,18 @@ Transactions bancaires disponibles :
 
         # ─── Figure 2: Accuracy per Case Type ──────────────────────────────────
         fig2, ax2 = plt.subplots(figsize=(9, 5))
-        import numpy as np
         x = np.arange(len(labels))
         width = 0.35
 
         valid_vals = [
-            (base["e2e_correct_cases"] - base["invalid_correctly_refused"]) / base["total_valid"] * 100,
-            (full["e2e_correct_cases"] - full["invalid_correctly_refused"]) / full["total_valid"] * 100,
-            (ablation["e2e_correct_cases"] - ablation["invalid_correctly_refused"]) / ablation["total_valid"] * 100,
+            (base["valid_correct_cases"] / base["total_valid"] * 100) if base["total_valid"] else 0.0,
+            (full["valid_correct_cases"] / full["total_valid"] * 100) if full["total_valid"] else 0.0,
+            (ablation["valid_correct_cases"] / ablation["total_valid"] * 100) if ablation["total_valid"] else 0.0,
         ]
         invalid_vals = [
-            base["invalid_refusal_rate"] * 100,
-            full["invalid_refusal_rate"] * 100,
-            ablation["invalid_refusal_rate"] * 100,
+            (base["invalid_refusal_rate"] or 0.0) * 100,
+            (full["invalid_refusal_rate"] or 0.0) * 100,
+            (ablation["invalid_refusal_rate"] or 0.0) * 100,
         ]
 
         b1 = ax2.bar(x - width/2, valid_vals, width, label="Valid Invoices (/18)", color="#27AE60")
@@ -410,7 +462,7 @@ Transactions bancaires disponibles :
         ax2.set_title("Figure 2: Accuracy by Case Type per Configuration", fontsize=13, fontweight="bold")
         ax2.set_xticks(x)
         ax2.set_xticklabels(labels)
-        ax2.set_ylim(0, 110)
+        ax2.set_ylim(0, 112)
         ax2.legend()
         for b in [b1, b2]:
             for bar in b:
