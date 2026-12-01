@@ -6,7 +6,7 @@ Compares predicted reconciliation against ground truth answer keys for benchmark
 
 import json
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from datetime import date
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple
@@ -47,7 +47,21 @@ class ReconciliationEngine:
         Reconcile a single invoice against a list of candidate transactions.
         """
         inv_id = invoice.get("document_id", "")
-        total_ttc = round2(Decimal(str(invoice.get("total_ttc", "0"))))
+        try:
+            raw_ttc = invoice.get("total_ttc", "0")
+            if raw_ttc is None or str(raw_ttc).strip() == "":
+                raise InvalidOperation("empty total_ttc")
+            total_ttc = round2(Decimal(str(raw_ttc).strip()))
+        except (InvalidOperation, ValueError, TypeError):
+            return {
+                "invoice_id": inv_id,
+                "predicted_status": STATUS_MANUAL,
+                "matched_transaction_ids": [],
+                "paid_amount": "0.00",
+                "remaining_amount": "0.00",
+                "explanation": "Montant TTC absent ou non numérique — rapprochement automatique impossible.",
+                "confidence": "LOW",
+            }
         pm = invoice.get("payment_method", PAYMENT_METHOD_UNKNOWN)
         pm_explicit = invoice.get("payment_method_explicit", False)
         inv_number = invoice.get("invoice_number", "")
@@ -108,7 +122,12 @@ class ReconciliationEngine:
         grouped_candidates = []
 
         for txn in transactions:
-            debit = round2(Decimal(str(txn.get("debit", "0"))))
+            try:
+                raw_debit = txn.get("debit", "0")
+                debit_str = str(raw_debit).strip() if raw_debit is not None else "0"
+                debit = round2(Decimal(debit_str or "0"))
+            except (InvalidOperation, ValueError, TypeError):
+                continue
             if debit <= Decimal("0"):
                 continue
 

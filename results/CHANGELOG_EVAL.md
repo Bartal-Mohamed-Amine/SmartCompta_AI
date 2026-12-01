@@ -45,3 +45,19 @@
   - **With cherry-picked `BANK_TRANSFER` rule:** 18 / 18 (100.0%) tuned accuracy.
   - **After honest reversion (leak removed, no ground-truth tuning):** 15 / 18 (83.3%) reconciliation accuracy. 3 cases (`CONSULT-CON-202601-3103`, `CONSULT-CON-202603-2654`, and `MEDIAG-MED-202602-7537`) with amounts lower than the grouped transfer amount route safely to `MANUAL_REVIEW` instead of `UNMATCHED`.
   - **Audit Verdict:** The 15 / 18 score is kept and reported honestly. Routing ambiguous or potential grouped payments to manual review is safe accounting behavior and an honest reflection of candidate generation without ground-truth knowledge.
+
+---
+
+## Ablation Crash Fix on Non-Numeric `total_ttc` (`InvalidOperation`)
+
+### 1. Defect Discovered During Live Ablation Run
+- **Location:** `src/accounting/reconciliation_engine.py` (`reconcile_invoice`, lines 50 and 111)
+- **What Happened:** During Phase 4 (`Ablation (Without Validation)`), bypassing `validate()` allowed an extraction where Gemini omitted/returned non-numeric `total_ttc` to reach `Decimal(str(invoice.get("total_ttc", "0")))` unguarded, raising `decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]` and aborting the benchmark before saving results.
+- **Why Validation Masked It:** In Full Pipeline (`Phase 3`), `validate()` wraps `Decimal(...)` inside a `try/except` and refuses unparseable extractions as `ARITHMETIC_ERROR`.
+
+### 2. Fix Applied (Crash Guard Only — No Threshold or Rule Tuning)
+- **Change Made:** Caught `(InvalidOperation, ValueError, TypeError)` when parsing `invoice["total_ttc"]` and `txn["debit"]` in `reconcile_invoice()`, returning `STATUS_MANUAL` with `"0.00"` amounts instead of crashing the process. No prompts, thresholds, matching rules, or valid-case scores were modified.
+- **Before vs. After:**
+  - **Before:** Benchmark crashed in Phase 4 (`Ablation (Without Validation)`) with `decimal.InvalidOperation`; Phase 1 matched `33/34` transactions, Phase 2 (`Gemini-Alone Baseline`) scored `10/24`, Phase 3 (`Full Pipeline`) scored `17/24`.
+  - **After:** Phase 4 completes cleanly without crashing while keeping identical Phase 1–3 predictions (`33/34`, `10/24`, `17/24`).
+

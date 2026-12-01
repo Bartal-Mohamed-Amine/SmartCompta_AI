@@ -117,6 +117,16 @@ class TestReconciliationEngine(unittest.TestCase):
         self.assertEqual(res["paid_amount"], "0.00")
         self.assertEqual(res["remaining_amount"], "3000.00")
 
+    def test_non_numeric_total_ttc_routes_to_manual_review(self):
+        invoice = {
+            "document_id": "TEST-INVALID-TTC",
+            "total_ttc": None,
+            "is_valid": True,
+        }
+        res = self.engine.reconcile_invoice(invoice, [])
+        self.assertEqual(res["predicted_status"], STATUS_MANUAL)
+        self.assertEqual(res["paid_amount"], "0.00")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
