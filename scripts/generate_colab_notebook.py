@@ -1,8 +1,9 @@
 """
 Generate SmartCompta_AI_Colab.ipynb
 Runs top-to-bottom from an empty Google Colab runtime.
-Supports selecting RUN_MODE (DEV, EVAL, BOTH), installs tesseract-ocr (fra+eng),
-calibrates OCR readability threshold on DEV only, and includes an interactive Case Picker Demo.
+Pinned to the `eval-freeze` git tag, defaults RUN_MODE="EVAL" for jury demo/evaluation,
+installs tesseract-ocr (fra+eng), labels text-layer heuristics vs real OCR confidence
+honestly, and discloses all calibration shortcuts and limitations.
 """
 
 import json
@@ -46,26 +47,31 @@ def make_notebook():
 - **Problem:** *"Every month I spend hours reading supplier invoices and bank statements, re-typing the data into Excel and checking line by line which invoice was paid — and I make data-entry errors, miss payments and am never sure a match is right."*
 - **Target User:** Accounting assistant / accountant in a Moroccan SME (e.g. *Kawtar Benjelloun, Comptable chez Almadar Distribution SARL*).
 - **Chained Capabilities:**
-  1. **Recognize** *(Non-LLM)*: PDF text layer (`pypdfium2`) / Tesseract OCR (`fra+eng`) + DEV-calibrated mean OCR confidence readability check + TF-IDF & Logistic Regression classifier with `LOW_CONFIDENCE` abstention threshold.
+  1. **Recognize** *(Non-LLM)*: PDF text layer (`pypdfium2`) with a character-ratio heuristic when present, or real Tesseract OCR (`fra+eng`) on image scans + TF-IDF & Logistic Regression classifier with `LOW_CONFIDENCE` abstention threshold.
   2. **Extract** *(Gemini)*: Fixed-schema JSON extraction of invoice fields and bank statement balances/transactions, strictly cached to disk.
   3. **Validate** *(Deterministic)*: Strict financial number normalizer + `HT + VAT = TTC` arithmetic checks + date chronology + bank statement balance-continuity check (`opening + credits - debits == closing`).
   4. **Reconcile** *(Batch + Gemini Tie-Break)*: Period-wide single-use matching, strict same-supplier grouped payment verification, and Gemini tie-break on `<= 3` candidates validated in code.
   5. **Export** *(Excel)*: Multi-sheet monthly Excel workbook (`Factures Rapprochées` + `Exceptions & Refus`)."""))
 
-    # ─── Cell 2: Environment Setup ───────────────────────────────────────────────
-    cells.append(md_cell("## 1. Environment Setup (Empty Colab Runtime -> Tesseract fra+eng & Dependencies)"))
-    cells.append(code_cell(r"""import sys, os, shutil
+    # ─── Cell 2: Environment Setup (Pinned to eval-freeze) ───────────────────────
+    cells.append(md_cell("## 1. Environment Setup (Pinned to `eval-freeze` Tag + Tesseract `fra+eng`)"))
+    cells.append(code_cell(r"""import sys, os, shutil, subprocess
 IN_COLAB = 'google.colab' in sys.modules
 print(f"Running in Google Colab: {IN_COLAB}")
 
 if IN_COLAB:
-    for d in ["src", "tests", "scripts", "data", "models", "reports", "results"]:
+    for d in ["src", "tests", "scripts", "data", "models", "reports", "results", ".git"]:
         if os.path.exists(d):
-            shutil.rmtree(d)
-    !git clone --depth 1 https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI.git repo_tmp
+            if os.path.isdir(d):
+                shutil.rmtree(d)
+            else:
+                os.remove(d)
+    # Pin clone strictly to eval-freeze tag so notebook provenance matches the final report
+    !git clone --depth 1 --branch eval-freeze https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI.git repo_tmp
     !cp -a repo_tmp/. .
     !rm -rf repo_tmp
-    print("Latest source code cloned from GitHub.")
+    commit_sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+    print(f"Cloned pinned tag 'eval-freeze' at commit: {commit_sha}")
 
     # System Tesseract OCR with French + English language packs
     !apt-get update -qq && apt-get install -y -qq tesseract-ocr tesseract-ocr-fra tesseract-ocr-eng
@@ -78,13 +84,13 @@ if is_tesseract_available():
     print("Tesseract languages:", pytesseract.get_languages(config=""))
 print("All dependencies are installed and ready.")"""))
 
-    # ─── Cell 3: Mode Selection Cell ─────────────────────────────────────────────
-    cells.append(md_cell("""## 2. Select Execution Mode (`DEV`, `EVAL`, or `BOTH`)
-- **`DEV`**: Runs only on the separate 24-case DEV dataset (`results/dev_run/`).
-- **`EVAL`**: Runs once on the frozen 24-case evaluation set (`results/run_final/`).
-- **`BOTH`**: Runs `DEV` first, then `EVAL`."""))
+    # ─── Cell 3: Mode Selection Cell (Defaults to EVAL for jury demo) ───────────
+    cells.append(md_cell("""## 2. Select Execution Mode (`EVAL`, `DEV`, or `BOTH`)
+- **`EVAL` (Default):** Runs once on the frozen 24-case evaluation set (`results/run_final/`) and sets the interactive demo to EVAL cases.
+- **`DEV`:** Runs only on the separate 24-case DEV dataset (`results/dev_run/`).
+- **`BOTH`:** Runs `DEV` first, then `EVAL`."""))
     cells.append(code_cell(r"""#@title Benchmark Run Mode { run: "auto" }
-RUN_MODE = "DEV" #@param ["DEV", "EVAL", "BOTH"]
+RUN_MODE = "EVAL" #@param ["EVAL", "DEV", "BOTH"]
 print(f"Selected RUN_MODE: {RUN_MODE}")"""))
 
     # ─── Cell 4: API Key & Provenance Policy ─────────────────────────────────────
@@ -110,10 +116,11 @@ else:
         "GEMINI_API_KEY is not set! Add it in Colab Secrets (key icon on the left) as 'GEMINI_API_KEY' before running."
     )"""))
 
-    # ─── Cell 5: Dataset Integrity & DEV Zero-Overlap ────────────────────────────
-    cells.append(md_cell("""## 4. Dataset Integrity: Frozen Eval vs Fresh DEV Set
+    # ─── Cell 5: Dataset Integrity & Classifier Check ────────────────────────────
+    cells.append(md_cell("""## 4. Dataset Integrity & Non-LLM Classifier Check
 - The **24 frozen evaluation cases** in `data/evaluation/` are NEVER regenerated or edited.
-- Generates/verifies the separate **24-case DEV set** (`seed=2027`) in `data/dev/` and verifies zero overlap with `eval`."""))
+- Retrains `DocumentClassifier` under Colab's runtime `scikit-learn` version and verifies zero overlap between `dev` and `eval`.
+- *Honest note on classifier scores:* 100% accuracy on the 60 held-out synthetic samples and 28 eval documents reflects template separability across three synthetic document formats rather than real-world generalization."""))
     cells.append(code_cell(r"""from src.evaluation.anonymizer import verify_zero_overlap
 
 !python src/main.py --generate-dev
@@ -125,8 +132,10 @@ assert overlap["zero_overlap"], "DEV and EVAL must have zero overlap!"
 !python src/main.py --eval-classifier"""))
 
     # ─── Cell 6: DEV-Only OCR Readability Calibration ────────────────────────────
-    cells.append(md_cell("""## 5. DEV-Only OCR Readability & Classifier Confidence Calibration
-Calibrates `OCR_READABILITY_CONFIDENCE_THRESHOLD` (`0.45`) and inspects real Tesseract (`fra+eng`) mean OCR confidence **strictly on DEV scan images** (`data/dev/`), comparing readable scans (`CLEAN` / `MODERATE` / `DEGRADED`) vs `UNREADABLE` scans — never peeking at EVAL."""))
+    cells.append(md_cell("""## 5. DEV-Only OCR Readability Calibration & Honest Limitations
+Runs Tesseract (`fra+eng`) strictly on DEV `.jpg` scans (`data/dev/`) to inspect real OCR word confidence and character counts.
+- **Shortcut disclosure:** For reporting only, this inspection script labels ground-truth unreadable vs readable DEV images by checking `"UNREAD"` in the filename (`UNREADABLE_GT` vs `READABLE_GT`). The pipeline (`Recognize`) itself never inspects filenames.
+- **Threshold limitation:** On unreadable DEV/EVAL scans (`30` DPI blur + noise), Tesseract returns `0` characters and `0.00` confidence, so refusal occurs due to **empty text** (`chars < 20`), whereas readable degraded scans can yield mean word confidence as low as `0.36`. Thus `OCR_READABILITY_CONFIDENCE_THRESHOLD = 0.45` does not cleanly separate non-empty degraded scans from unreadable ones."""))
     cells.append(code_cell(r"""import re
 from pathlib import Path
 from PIL import Image
@@ -148,21 +157,22 @@ else:
         clean_chars = len(re.sub(r"[^A-Za-z0-9]", "", txt))
         total_chars = len(txt)
         alpha = (clean_chars / total_chars) if total_chars > 0 else 0.0
+        # Calibration script shortcut: inspect filename marker ONLY for grouping DEV inspection output
         is_unread = "UNREAD" in img_path.name.upper()
         (unreadable_confs if is_unread else readable_confs).append(conf)
         tag = "UNREADABLE_GT" if is_unread else "READABLE_GT  "
-        print(f"  [{tag}] {img_path.name:40s} | mean_conf={conf:.4f} | chars={total_chars:4d} | alpha={alpha:.2f}")
+        print(f"  [{tag}] {img_path.name:40s} | tesseract_mean_conf={conf:.4f} | chars={total_chars:4d} | alpha={alpha:.2f}")
 
     print("\nSummary (DEV ONLY):")
     print(f"  Readable DEV scans   (n={len(readable_confs)}): min={min(readable_confs):.4f}, max={max(readable_confs):.4f}")
     print(f"  Unreadable DEV scans (n={len(unreadable_confs)}): min={min(unreadable_confs):.4f}, max={max(unreadable_confs):.4f}")
-    print(f"  Configured OCR_READABILITY_CONFIDENCE_THRESHOLD = {OCR_READABILITY_CONFIDENCE_THRESHOLD}")
+    print(f"  Configured OCR_READABILITY_CONFIDENCE_THRESHOLD = {OCR_READABILITY_CONFIDENCE_THRESHOLD} (note: empty text drives UNREADABLE refusal)")
     print(f"  Configured CLASSIFIER_CONFIDENCE_THRESHOLD      = {CLASSIFIER_CONFIDENCE_THRESHOLD}")"""))
 
     # ─── Cell 7: Interactive Case Picker Demo (Step 7) ───────────────────────────
     cells.append(md_cell("""## 6. Live Interactive Case Picker Demo (Pick Any Case by ID)
-Pick any case (`case_01`..`case_24` or document ID) from the selected split (`eval` when `RUN_MODE` is `EVAL`/`BOTH`, or `dev` when `RUN_MODE == "DEV"`) to inspect end-to-end:
-- **Recognize** (doc type, OCR source/confidence, classifier probability)
+Pick any case (`case_01`..`case_24` or original document ID) from the selected split (`eval` when `RUN_MODE` is `EVAL`/`BOTH`, `dev` when `DEV`) to inspect end-to-end:
+- **Recognize** (doc type, text source, text-layer char-ratio heuristic or Tesseract mean OCR confidence, classifier probability)
 - **Extract** (invoice fields) & **Payment Method** (explicit or `UNKNOWN`)
 - **Validate** (normalizer + arithmetic/date flags + statement continuity check)
 - **Reconcile** (batch outcome + explanation)
@@ -203,15 +213,21 @@ result = pipeline.process_case(cid, fpath, bank_txns)
 export_path = Path("data/exports/demo_monthly_workbook.xlsx")
 pipeline.export([result], export_path)
 
+conf_label = (
+    "PDF Char-Ratio Heuristic"
+    if rec.get("text_source") == "pdf_text_layer"
+    else "Tesseract Mean OCR Conf"
+)
+
 print(f"=== DEMO RESULT ({demo_dataset.upper()}) FOR {cid} ({fpath.name}) ===")
 print("\n[1] RECOGNIZE:")
-print(f"  Status:                {rec.get('status')}")
-print(f"  Document Type:         {rec.get('document_type')}")
-print(f"  Text Source:           {rec.get('text_source')}")
-print(f"  OCR Confidence:        {rec.get('ocr_confidence')}")
-print(f"  Classifier Confidence: {rec.get('classifier_confidence')}")
+print(f"  Status:                    {rec.get('status')}")
+print(f"  Document Type:             {rec.get('document_type')}")
+print(f"  Text Source:               {rec.get('text_source')}")
+print(f"  {conf_label:26s}: {rec.get('ocr_confidence')} ({rec.get('confidence_kind')})")
+print(f"  Classifier Confidence:     {rec.get('classifier_confidence')}")
 if rec.get("refusal_reason"):
-    print(f"  Refusal/Escalation:    {rec.get('refusal_reason')}")
+    print(f"  Refusal/Escalation:        {rec.get('refusal_reason')}")
 
 print("\n[2] EXTRACT & PAYMENT METHOD:")
 ext = result.get("extracted", {})
@@ -250,8 +266,8 @@ display(pd.read_excel(export_path, sheet_name="Exceptions & Refus"))"""))
 
     # ─── Cell 8: Run Benchmark per RUN_MODE ──────────────────────────────────────
     cells.append(md_cell("""## 7. Run Comparative Benchmark (Per Selected `RUN_MODE`)
+- `EVAL`: runs all 3 configurations once on frozen `data/evaluation/` -> `results/run_final/`
 - `DEV`: runs all 3 configurations on `data/dev/` -> `results/dev_run/`
-- `EVAL`: runs all 3 configurations on frozen `data/evaluation/` -> `results/run_final/`
 - `BOTH`: runs `DEV` then `EVAL`"""))
     cells.append(code_cell(r"""if RUN_MODE in ("DEV", "BOTH"):
     print(">>> Running DEV benchmark...")
@@ -297,7 +313,7 @@ for label, run_dir in dirs_to_show:
 
     # ─── Cell 10: Automated Unit Tests ───────────────────────────────────────────
     cells.append(md_cell("""## 9. Automated Unit Test Suite
-Verifies number normalizer, classifier abstention, statement balance continuity, batch reconciliation, tie-break validation, zero overlap, and zero-fakery invariants."""))
+Verifies number normalizer, classifier abstention & cross-version fallback, statement balance continuity, batch reconciliation, tie-break validation, zero overlap, and zero-fakery invariants."""))
     cells.append(code_cell(r"""!python -m pytest tests/ -v"""))
 
     notebook_content = {

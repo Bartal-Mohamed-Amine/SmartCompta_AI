@@ -129,7 +129,12 @@ The baseline state prior to these engineering improvements is preserved untouche
 - **Prompt Template Hashes (SHA-256 prefix, 16 hex chars):**
   - `SmartComptaPipeline.extract`: `78261c5dc9b37ee6` (old) $\rightarrow$ `0a673b6ab4c4ddc6` (new)
   - `ComparativeBenchmark.run_gemini_baseline`: `d26f3bfbc57420bf` (old) $\rightarrow$ `4ce90d93b1b4d74a` (new) (`baseline_template` tag `41588d905a7d3a26` $\rightarrow$ `BASELINE_V2_RAW_STATEMENTS_SCHEMA_HEADER_FOOTER_ID` hash recorded in `comparative_benchmark.py`)
-- **OCR Calibration & Local Tesseract Status:** Added Windows executable lookup in `_resolve_tesseract_cmd()` and added `RUN_MODE` (`DEV`/`EVAL`/`BOTH`) + DEV-only Tesseract `fra+eng` OCR calibration cell to `SmartCompta_AI_Colab.ipynb`. Local `winget` installation of `UB-Mannheim.TesseractOCR` / `tesseract-ocr.tesseract` stalled waiting on Windows UAC elevation in a headless shell; live DEV OCR confidence values (`CLEAN`/`MODERATE`/`DEGRADED` vs `UNREADABLE`) are therefore not yet measured locally and run automatically in Colab (`apt-get install -y tesseract-ocr tesseract-ocr-fra tesseract-ocr-eng`).
+- **OCR Calibration, Honest Labeling & Colab Pinning (`eval-freeze`):**
+  - **Honest DEV Tesseract observation (Colab run on `dfa41d1`):** On both unreadable DEV scans, Tesseract returned `0` characters and `0.00` confidence, whereas readable degraded DEV `.jpg` scans scored as low as `0.36`. Thus refusing unreadable scans demonstrates **empty-text refusal**, not a calibrated separation at `OCR_READABILITY_CONFIDENCE_THRESHOLD = 0.45`.
+  - **Heuristic labeling:** Added `confidence_kind` (`"pdf_text_layer_alpha_heuristic"` vs `"tesseract_mean_word_confidence"`) in `Recognize`, UI, and Colab demo so PDF char-ratio heuristics are never presented as real OCR confidence.
+  - **Calibration shortcut disclosure:** The Colab DEV calibration cell groups `UNREADABLE_GT` vs `READABLE_GT` via `"UNREAD"` in the filename strictly for calibration reporting; `Recognize` and the pipeline itself never use filenames.
+  - **Classifier note:** 100% held-out (60 samples) and eval (28 documents) accuracy reflects template-based class separability rather than general document diversity.
+  - **Notebook pinning:** `SmartCompta_AI_Colab.ipynb` now defaults `RUN_MODE = "EVAL"` and clones `--branch eval-freeze` so Colab provenance matches the frozen tag.
 
 ---
 

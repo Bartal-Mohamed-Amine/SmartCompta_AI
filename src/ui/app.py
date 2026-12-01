@@ -69,9 +69,16 @@ def run_pipeline_demo(selected_case: str, uploaded_pdf):
 
     # 1. Card Recognize
     rec = pipeline.recognize(file_path)
+    conf_val = rec.get("ocr_confidence")
+    conf_label = (
+        "Heuristique ratio texte PDF (non OCR)"
+        if rec.get("text_source") == "pdf_text_layer"
+        else "Confiance moyenne OCR Tesseract"
+    )
+    conf_str = f"{conf_val:.1%}" if isinstance(conf_val, (int, float)) else "N/A"
     rec_md = f"""### 🏷️ 1. Reconnaissance du Document (Non-LLM)
 - **Type Détecté :** `{rec.get('document_type')}`
-- **Confiance OCR :** `{rec.get('ocr_confidence', 0.0):.1%}`
+- **{conf_label} :** `{conf_str}`
 - **Statut Étape 1 :** `{rec.get('status')}`
 """
     if rec.get("refusal_reason"):

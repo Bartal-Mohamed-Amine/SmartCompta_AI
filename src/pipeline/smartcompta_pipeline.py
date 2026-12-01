@@ -215,6 +215,7 @@ class SmartComptaPipeline:
                 "status": "ERROR",
                 "document_type": "UNKNOWN",
                 "ocr_confidence": 0.0,
+                "confidence_kind": "error",
                 "classifier_confidence": 0.0,
                 "classifier_probabilities": {},
                 "text": "",
@@ -230,6 +231,7 @@ class SmartComptaPipeline:
                 "status": "ERROR",
                 "document_type": "UNKNOWN",
                 "ocr_confidence": None,
+                "confidence_kind": "ocr_unavailable",
                 "classifier_confidence": None,
                 "classifier_probabilities": {},
                 "text": "",
@@ -242,6 +244,7 @@ class SmartComptaPipeline:
                 "status": "ERROR",
                 "document_type": "UNKNOWN",
                 "ocr_confidence": 0.0,
+                "confidence_kind": "error",
                 "classifier_confidence": 0.0,
                 "classifier_probabilities": {},
                 "text": "",
@@ -250,22 +253,29 @@ class SmartComptaPipeline:
                 "refusal_category": "ERROR",
             }
 
+        confidence_kind = (
+            "pdf_text_layer_alpha_heuristic"
+            if text_source == "pdf_text_layer"
+            else "tesseract_mean_word_confidence"
+        )
+
         clean_chars = len(re.sub(r"[^A-Za-z0-9]", "", text))
         total_chars = len(text)
         alpha_ratio = (clean_chars / total_chars) if total_chars > 0 else 0.0
 
-        # Readability check derived from real mean OCR confidence and extracted text content
+        # Readability check derived from OCR confidence (or PDF char-ratio heuristic) and extracted text content
         if ocr_confidence < self.ocr_confidence_threshold or total_chars < 20 or alpha_ratio < 0.25:
             return {
                 "status": "REFUSED",
                 "document_type": "UNKNOWN",
                 "ocr_confidence": ocr_confidence,
+                "confidence_kind": confidence_kind,
                 "classifier_confidence": 0.0,
                 "classifier_probabilities": {},
                 "text": text,
                 "text_source": text_source,
                 "refusal_reason": (
-                    f"UNREADABLE: Low OCR confidence ({ocr_confidence:.2f} < {self.ocr_confidence_threshold}) or "
+                    f"UNREADABLE: Low {confidence_kind} ({ocr_confidence:.2f} < {self.ocr_confidence_threshold}) or "
                     f"insufficient readable text (chars={total_chars}, alpha_ratio={alpha_ratio:.2f})."
                 ),
                 "refusal_category": "UNREADABLE",
@@ -282,6 +292,7 @@ class SmartComptaPipeline:
                 "status": "ESCALATED",
                 "document_type": predicted_type,
                 "ocr_confidence": ocr_confidence,
+                "confidence_kind": confidence_kind,
                 "classifier_confidence": round(clf_confidence, 4),
                 "classifier_probabilities": clf_probs,
                 "text": text,
@@ -298,6 +309,7 @@ class SmartComptaPipeline:
                 "status": "REFUSED",
                 "document_type": "OTHER",
                 "ocr_confidence": ocr_confidence,
+                "confidence_kind": confidence_kind,
                 "classifier_confidence": round(clf_confidence, 4),
                 "classifier_probabilities": clf_probs,
                 "text": text,
@@ -310,6 +322,7 @@ class SmartComptaPipeline:
             "status": "OK",
             "document_type": predicted_type,
             "ocr_confidence": ocr_confidence,
+            "confidence_kind": confidence_kind,
             "classifier_confidence": round(clf_confidence, 4),
             "classifier_probabilities": clf_probs,
             "text": text,
