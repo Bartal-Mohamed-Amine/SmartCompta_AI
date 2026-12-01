@@ -1,6 +1,7 @@
 """
 Generate SmartCompta_AI_Colab.ipynb
-Conforming to Charter Annex A and Zero-Fakery Protocol.
+Runs top-to-bottom from an empty Google Colab runtime.
+Conforms strictly to Course Brief (ESIN-UIR Session 1), Charter Annex A, and Zero-Fakery Policy.
 """
 
 import json
@@ -30,8 +31,8 @@ def make_notebook():
         }
 
     # ─── Cell 1: Header ──────────────────────────────────────────────────────────
-    cells.append(md_cell(r"""# SmartCompta AI — Synthetic Dataset Generator & End-to-End Pipeline
-**Université Internationale de Rabat (UIR) — 4th Year Artificial Intelligence Project**  
+    cells.append(md_cell(r"""# SmartCompta AI — End-to-End Accounting Pipeline & Comparative Evaluation
+**Université Internationale de Rabat (UIR) — ESIN · 4th Year Artificial Intelligence**  
 **Academic Year:** 2026–2027  
 **Authors:** Bartal Mohamed Amine · Guelzim Ali  
 **Pair:** SmartCompta AI  
@@ -40,60 +41,49 @@ def make_notebook():
 
 ---
 
-### Project Overview (Annex A — The Project Charter)
-- **1 · Problem:** *"Every month I spend hours reading supplier invoices and bank statements, re-typing the data into Excel and checking line by line which invoice was paid — and I make data-entry errors, miss payments and am never sure a match is right."*
-- **2 · Target User:** Accounting assistant or accountant in a small business (e.g. *Kawtar Benjelloun, Comptable chez Almadar Distribution SARL*).
-- **3 · The 5 Capabilities:**
-  1. `Recognize`: Document file $\rightarrow$ document type + PDF text layer (`pypdfium2`) / Tesseract OCR + confidence check
-  2. `Extract`: Document text $\rightarrow$ invoice/bank fields (Gemini fixed-schema, cached to disk)
-  3. `Validate`: Extracted data $\rightarrow$ checked records + error/confidence flags ($HT + TVA = TTC$, date sanity)
-  4. `Reconcile`: Invoice + statement transactions $\rightarrow$ matched / partially matched / unmatched / manual review
-  5. `Export`: Validated records + exceptions $\rightarrow$ monthly Excel workbook + exceptions sheet
-- **4 · Evaluation Protocol:** Anonymized 24 evaluation cases (18 valid + 6 invalid) evaluated across 3 configurations:
-  1. `Gemini-Alone Baseline`
-  2. `SmartCompta AI (Full Pipeline)`
-  3. `Ablation (Without Validation)`"""))
+### Project Charter Summary (Annex A)
+- **Problem:** *"Every month I spend hours reading supplier invoices and bank statements, re-typing the data into Excel and checking line by line which invoice was paid — and I make data-entry errors, miss payments and am never sure a match is right."*
+- **Target User:** Accounting assistant / accountant in a Moroccan SME (e.g. *Kawtar Benjelloun, Comptable chez Almadar Distribution SARL*).
+- **Chained Capabilities:**
+  1. **Recognize** *(Non-LLM)*: PDF text layer (`pypdfium2`) / Tesseract OCR (`fra+eng`) + mean OCR confidence readability check + TF-IDF & Logistic Regression classifier with `LOW_CONFIDENCE` abstention threshold.
+  2. **Extract** *(Gemini)*: Fixed-schema JSON extraction of invoice fields and bank statement balances/transactions, strictly cached to disk.
+  3. **Validate** *(Deterministic)*: Strict financial number normalizer + `HT + VAT = TTC` arithmetic checks + date chronology + bank statement balance-continuity check (`opening + credits - debits == closing`).
+  4. **Reconcile** *(Batch + Gemini Tie-Break)*: Period-wide single-use matching, strict same-supplier grouped payment verification, and Gemini tie-break on `<= 3` candidates validated in code.
+  5. **Export** *(Excel)*: Multi-sheet monthly Excel workbook (`Factures Rapprochées` + `Exceptions & Refus`)."""))
 
-    # ─── Cell 2: Colab / Local Setup ─────────────────────────────────────────────
-    cells.append(md_cell("## 1. Environment Setup (Local & Google Colab)"))
-    cells.append(code_cell("""# Detect environment (Colab vs Local)
-import sys, os, shutil
+    # ─── Cell 2: Environment Setup ───────────────────────────────────────────────
+    cells.append(md_cell("## 1. Environment Setup (Empty Colab Runtime -> Ready)"))
+    cells.append(code_cell("""import sys, os, shutil
 IN_COLAB = 'google.colab' in sys.modules
-
 print(f"Running in Google Colab: {IN_COLAB}")
 
 if IN_COLAB:
-    # Pull latest source from GitHub
-    if os.path.exists("src"):
-        shutil.rmtree("src")
-    if os.path.exists("tests"):
-        shutil.rmtree("tests")
-    if os.path.exists("scripts"):
-        shutil.rmtree("scripts")
+    # Fresh clone from GitHub into /content
+    for d in ["src", "tests", "scripts", "data", "models", "reports", "results"]:
+        if os.path.exists(d):
+            shutil.rmtree(d)
     !git clone --depth 1 https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI.git repo_tmp
-    !cp -r repo_tmp/. .
+    !cp -a repo_tmp/. .
     !rm -rf repo_tmp
-    print("✓ Latest source code cloned from GitHub.")
+    print("Latest source code cloned from GitHub.")
 
-    # Install system OCR and Python dependencies
-    !apt-get update -qq && apt-get install -y -qq tesseract-ocr tesseract-ocr-fra
-    !pip install -q "pillow<13.0,>=8.0" faker reportlab openpyxl scikit-learn pypdfium2 pytesseract requests pytest matplotlib
-else:
-    print("Local environment detected. Checking dependencies...")
+    # System Tesseract OCR (French + English) and Python packages
+    !apt-get update -qq && apt-get install -y -qq tesseract-ocr tesseract-ocr-fra tesseract-ocr-eng
+    !pip install -q "pillow<13.0,>=8.0" faker reportlab openpyxl scikit-learn pypdfium2 pytesseract requests pytest matplotlib pandas
 
-import faker, reportlab, PIL, openpyxl, sklearn, pypdfium2, pytesseract, requests, matplotlib
-print("✓ All dependencies are installed and ready.")"""))
+import faker, reportlab, PIL, openpyxl, sklearn, pypdfium2, pytesseract, requests, matplotlib, pandas
+from src.pipeline.smartcompta_pipeline import is_tesseract_available
+print(f"Tesseract binary available: {is_tesseract_available()}")
+print("All dependencies are installed and ready.")"""))
 
-    # ─── Cell 3: API Key & Cache Setup ───────────────────────────────────────────
-    cells.append(md_cell("""## 2. Gemini API Key Configuration (Strict Mode)
-Conforming to Charter Item 5 & 8 and Zero-Fakery Protocol:
-- Live API calls are made with a rate limiter (<= 15 requests/min).
-- Every call is cached with cryptographic provenance (`source: "real"`, model, timestamp).
-- Strict mode is active: if no key is found or a call fails, execution halts loudly (no silent fallback or mock simulation)."""))
+    # ─── Cell 3: API Key & Provenance Policy ─────────────────────────────────────
+    cells.append(md_cell("""## 2. Gemini API Key Configuration (Colab Secrets, Strict Mode)
+- Free tier rate limit enforced in `GeminiClient`: <= 12 req/min paced calls + retry backoff.
+- Every call is cached persistently in `data/cache/gemini_cache.json` with `source="real"`.
+- Strict mode fails loudly if `GEMINI_API_KEY` is missing or a call fails (zero simulated fallbacks)."""))
     cells.append(code_cell("""import os
 
 api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-
 if not api_key:
     try:
         from google.colab import userdata
@@ -103,112 +93,162 @@ if not api_key:
 
 if api_key:
     os.environ['GEMINI_API_KEY'] = str(api_key).strip()
-    print("✓ Gemini API key configured from environment / Colab secrets.")
+    print("Gemini API key configured cleanly.")
 else:
-    print("⚠ GEMINI_API_KEY is not set. Add it in Colab Secrets (key icon on the left) as 'GEMINI_API_KEY'.")"""))
+    raise RuntimeError(
+        "GEMINI_API_KEY is not set! Add it in Colab Secrets (key icon on the left) as 'GEMINI_API_KEY' before running."
+    )"""))
 
-    # ─── Cell 4: Synthetic Dataset Generation ────────────────────────────────────
-    cells.append(md_cell("""## 3. Dataset Generation & Validation
-Generates the synthetic dataset:
-- 24 evaluation cases (18 valid invoices + 6 invalid documents: 2 non-accounting, 2 inconsistent totals, 2 unreadable)
-- 4 monthly synthetic bank statements (34 transactions with running balance continuity)
-- 300-sample independent classifier training dataset
-- 171 automated validation and consistency checks
-- Formatted Excel workbooks generation (`smartcompta_evaluation.xlsx` and `smartcompta_training.xlsx`)"""))
-    cells.append(code_cell("""!python src/main.py --generate-all --overwrite"""))
+    # ─── Cell 4: Fresh DEV Set & Non-LLM Verification ────────────────────────────
+    cells.append(md_cell("""## 3. Dataset Integrity: Frozen Eval vs Fresh DEV Set
+- The **24 frozen evaluation cases** in `data/evaluation/` are NEVER regenerated or edited.
+- Generates a fresh **24-case DEV set** (`seed=2027`) in `data/dev/` and verifies zero overlap with `eval` on IDs, invoice numbers, and TTC amounts."""))
+    cells.append(code_cell("""from src.evaluation.anonymizer import verify_zero_overlap
 
-    # ─── Cell 5: Inspect Generation Report ────────────────────────────────────────
-    cells.append(md_cell("## 4. Inspection of Validation Results & Manifest"))
-    cells.append(code_cell("""import json, pandas as pd
-from pathlib import Path
-
-report_path = Path("reports/generation_report.json")
-if not report_path.exists():
-    !python src/main.py --report
-
-with open(report_path, encoding="utf-8") as f:
-    report = json.load(f)
-
-print("--- GENERATION & VALIDATION REPORT ---")
-print(f"Overall Status:            {report['validation']['overall_status']}")
-print(f"Dataset Checks Passed:     {report['validation']['dataset_checks_passed']}")
-print(f"Consistency Checks Passed: {report['validation']['consistency_checks_passed']}")
-print(f"Evaluation Cases:          {report['num_evaluation_cases']} (Valid: {report['num_valid_invoices']}, Invalid: {report['num_invalid_documents']})")
-print(f"Bank Statements:           {report['num_bank_statements']} (Transactions: {report['num_transactions']})")
-print(f"Training Samples:          {report['num_training_samples']}")
-
-manifest_df = pd.read_csv("data/evaluation/manifests/evaluation_manifest.csv")
-display(manifest_df[['document_id', 'document_type', 'expected_class', 'expected_validity', 'expected_reconciliation_status', 'image_quality']].head(10))"""))
-
-    # ─── Cell 6: Non-LLM Classifier (Capability 1) ──────────────────────────────
-    cells.append(md_cell("""## 5. Capability 1: Recognize (Non-LLM TF-IDF Classifier)
-Charter Item 6: *\"scikit-learn TF-IDF + logistic-regression classifier (invoice / bank statement / other), both in capability 1. The classifier is trained only on the separate synthetic training set.\"*"""))
-    cells.append(code_cell("""from src.models.classifier import DocumentClassifier
-
-clf = DocumentClassifier(random_state=42)
-metrics = clf.train()
-
-print(f"Classifier Accuracy on Test Set (20% held-out): {metrics['accuracy']:.2%}")
-print("\nClassification Report:")
-print(metrics['classification_report_str'])
+!python src/main.py --generate-dev --overwrite
+overlap = verify_zero_overlap()
+print("Zero-overlap verification:", overlap)
+assert overlap["zero_overlap"], "DEV and EVAL must have zero overlap!"
 
 !python src/main.py --eval-classifier"""))
 
-    # ─── Cell 7: End-to-End Capabilities 2, 3, 4 ─────────────────────────────────
-    cells.append(md_cell("""## 6. Capabilities 2, 3 & 4: Extract, Validate, Reconcile
-- **Extract (Gemini):** Fixed-schema JSON extraction without ground-truth parameter.
-- **Validate:** Decimal arithmetic check $HT + TVA = TTC$, date chronology.
-- **Reconcile:** Multi-scenario bank reconciliation matching."""))
-    cells.append(code_cell("""# Test on an anonymized evaluation case
-!python src/main.py --pipeline data/evaluation/anonymized_cases/case_01.pdf"""))
+    # ─── Cell 5: Interactive Case Picker Demo (Step 7) ───────────────────────────
+    cells.append(md_cell("""## 4. Live Interactive Case Picker Demo (Pick Any Case by ID)
+Pick any evaluation case (`case_01`..`case_24` or original `EVAL-...` ID) to inspect end-to-end:
+- **Recognize** (doc type, OCR source/confidence, classifier probability)
+- **Extract** (invoice fields) & **Payment Method** (explicit or `UNKNOWN`)
+- **Validate** (normalizer + arithmetic/date flags + statement continuity check)
+- **Reconcile** (batch outcome + explanation)
+- **Exceptions Sheet** & **Monthly Excel Workbook** (`data/exports/demo_monthly_workbook.xlsx`)"""))
+    cells.append(code_cell(r"""#@title Pick an Evaluation Case ID { run: "auto" }
+SELECTED_CASE_ID = "case_01" #@param ["case_01", "case_02", "case_03", "case_04", "case_05", "case_06", "case_07", "case_08", "case_09", "case_10", "case_11", "case_12", "case_13", "case_14", "case_15", "case_16", "case_17", "case_18", "case_19", "case_20", "case_21", "case_22", "case_23", "case_24"]
 
-    # ─── Cell 8: Excel Export (Capability 5) ─────────────────────────────────────
-    cells.append(md_cell("""## 7. Capability 5: Export to Excel
-Converts validated records and exceptions into professional multi-sheet Excel spreadsheets."""))
-    cells.append(code_cell("""import pandas as pd
+import json
+import pandas as pd
 from pathlib import Path
+from src.pipeline.smartcompta_pipeline import SmartComptaPipeline
+from src.evaluation.anonymizer import anonymize_evaluation_cases, load_anonymized_mapping
+from src.utils.config import get_dataset_paths
 
-excel_path = Path("data/exports/smartcompta_evaluation.xlsx")
-if not excel_path.exists():
-    !python src/main.py --export-excel
+pipeline = SmartComptaPipeline()
+cases = anonymize_evaluation_cases("eval")
+mapping = load_anonymized_mapping("eval")
 
-df_factures = pd.read_excel(excel_path, sheet_name="Factures")
-print(f"Factures Exportées ({len(df_factures)} lignes):")
-display(df_factures[['Document ID', 'Fournisseur', 'Total HT', 'Montant TVA', 'Total TTC', 'Mode Paiement', 'Scénario Rapprochement']].head())
+# Support selecting either anonymized case_XX or original document_id
+target_case = next((c for c in cases if c["case_id"] == SELECTED_CASE_ID), None)
+if target_case is None:
+    for cid, info in mapping.items():
+        if info["document_id"] == SELECTED_CASE_ID:
+            target_case = next((c for c in cases if c["case_id"] == cid), None)
+            break
 
-df_recon = pd.read_excel(excel_path, sheet_name="Rapprochement")
-print(f"\nRapprochement Bancaire Exporté ({len(df_recon)} lignes):")
-display(df_recon.head())"""))
+assert target_case is not None, f"Case ID not found: {SELECTED_CASE_ID}"
+cid = target_case["case_id"]
+fpath = target_case["pdf_path"]
 
-    # ─── Cell 9: Comparative Benchmark (Zero-Fakery) ────────────────────────────
-    cells.append(md_cell("""## 8. Honest Comparative Benchmark (Charter Items 7 & 8)
-Executes the honest 3-configuration benchmark:
-1. **Gemini-Alone Baseline**
-2. **SmartCompta AI (Full Pipeline)**
-3. **Ablation Pipeline (Validation Disabled)**
-Saves `results/summary_table.csv`, `results/benchmark_results.json`, and 3 figures."""))
-    cells.append(code_cell("""!python src/main.py --benchmark"""))
+# Extract and validate bank statements
+stmt_pdfs = sorted(Path(get_dataset_paths("eval")["bank_pdf_dir"]).glob("*.pdf"))
+stmts = [pipeline.extract_bank_statement_full(p) for p in stmt_pdfs]
+stmt_val = pipeline.validate_bank_statements(stmts)
+bank_txns = [t for s in stmts for t in s.get("transactions", [])]
 
-    # ─── Cell 10: Display Benchmark Results and Figures ─────────────────────────
-    cells.append(md_cell("""## 9. Benchmark Summary Table and Visualizations"""))
-    cells.append(code_cell("""import pandas as pd
+# Process the selected case + export monthly workbook preview
+rec = pipeline.recognize(fpath)
+result = pipeline.process_case(cid, fpath, bank_txns)
+
+export_path = Path("data/exports/demo_monthly_workbook.xlsx")
+pipeline.export([result], export_path)
+
+print(f"=== DEMO RESULT FOR {cid} ({fpath.name}) ===")
+print("\n[1] RECOGNIZE:")
+print(f"  Status:                {rec.get('status')}")
+print(f"  Document Type:         {rec.get('document_type')}")
+print(f"  Text Source:           {rec.get('text_source')}")
+print(f"  OCR Confidence:        {rec.get('ocr_confidence')}")
+print(f"  Classifier Confidence: {rec.get('classifier_confidence')}")
+if rec.get("refusal_reason"):
+    print(f"  Refusal/Escalation:    {rec.get('refusal_reason')}")
+
+print("\n[2] EXTRACT & PAYMENT METHOD:")
+ext = result.get("extracted", {})
+if ext:
+    for k in ["supplier_name", "supplier_identifier", "invoice_number", "invoice_date", "due_date", "total_ht", "vat_rate", "vat_amount", "total_ttc"]:
+        print(f"  {k:22s}: {ext.get(k)}")
+    print(f"  payment_method        : {ext.get('payment_method', 'UNKNOWN')} (explicit={ext.get('payment_method_explicit', False)})")
+else:
+    print("  (Skipped — stopped at RECOGNIZE)")
+
+print("\n[3] VALIDATE:")
+val = result.get("validation", {})
+if val:
+    print(f"  Status:     {val.get('status')}")
+    print(f"  Confidence: {val.get('confidence')}")
+    print(f"  Flags:      {val.get('flags')}")
+    if val.get("errors"):
+        print(f"  Errors:     {val.get('errors')}")
+print(f"  Bank Statement Balance Continuity: {stmt_val.get('status')} (month_continuity_ok={stmt_val.get('month_continuity_ok')})")
+
+print("\n[4] RECONCILE:")
+recon = result.get("reconciliation", {})
+if recon:
+    print(f"  Predicted Status:  {recon.get('predicted_status')}")
+    print(f"  Matched Txns:      {recon.get('matched_transaction_ids')}")
+    print(f"  Paid / Remaining:  {recon.get('paid_amount')} / {recon.get('remaining_amount')} MAD")
+    print(f"  Explanation:       {recon.get('explanation')}")
+else:
+    print("  (Skipped — stopped before RECONCILE)")
+
+print(f"\n[5] EXPORTED WORKBOOK: {export_path}")
+print("\n--- Sheet: Factures Rapprochées ---")
+display(pd.read_excel(export_path, sheet_name="Factures Rapprochées"))
+print("\n--- Sheet: Exceptions & Refus ---")
+display(pd.read_excel(export_path, sheet_name="Exceptions & Refus"))"""))
+
+    # ─── Cell 6: DEV Benchmark ───────────────────────────────────────────────────
+    cells.append(md_cell("""## 5. Run Benchmark on DEV Set
+Runs all 3 configurations on `data/dev/` and stores artifacts in `results/dev_run/`."""))
+    cells.append(code_cell("""!python src/main.py --benchmark --dataset dev"""))
+
+    # ─── Cell 7: Final EVAL Benchmark ────────────────────────────────────────────
+    cells.append(md_cell("""## 6. Final Evaluation Run (`results/run_final/`)
+Runs all 3 configurations once on the frozen 24 evaluation cases with Tesseract OCR + Gemini strict mode + batch reconciliation + Gemini tie-break."""))
+    cells.append(code_cell("""!python src/main.py --benchmark --dataset eval"""))
+
+    # ─── Cell 8: Results Table, Provenance & Figures ─────────────────────────────
+    cells.append(md_cell("""## 7. Measured Summary Table, Provenance & Required Figures"""))
+    cells.append(code_cell(r"""import json
+import pandas as pd
+from pathlib import Path
 from IPython.display import Image, display
 
-csv_path = Path("results/summary_table.csv")
+run_dir = Path("results/run_final")
+csv_path = run_dir / "summary_table.csv"
 if csv_path.exists():
-    df_results = pd.read_csv(csv_path)
-    print("=== SUMMARY TABLE ===")
-    display(df_results)
+    print("=== COMBINED RESULTS TABLE (Baseline / Frozen v1 / Final / Ablation) ===")
+    display(pd.read_csv(csv_path))
+
+res_path = run_dir / "benchmark_results.json"
+if res_path.exists():
+    with open(res_path, encoding="utf-8") as f:
+        br = json.load(f)
+    print("\n=== PROVENANCE ===")
+    print(json.dumps(br.get("provenance", {}), indent=2))
+    print("\n=== BANK STATEMENT BALANCE VALIDATION ===")
+    print(json.dumps({
+        "status": br.get("bank_statement_validation", {}).get("status"),
+        "month_continuity_ok": br.get("bank_statement_validation", {}).get("month_continuity_ok"),
+        "all_errors": br.get("bank_statement_validation", {}).get("all_errors"),
+    }, indent=2))
 
 for fig_name in ["e2e_accuracy.png", "accuracy_by_case_type.png", "failure_breakdown.png"]:
-    fig_p = Path("results") / fig_name
+    fig_p = run_dir / fig_name
     if fig_p.exists():
         print(f"\n--- {fig_name} ---")
         display(Image(filename=str(fig_p)))"""))
 
-    # ─── Cell 11: Unit Tests ────────────────────────────────────────────────────
-    cells.append(md_cell("""## 10. Automated Test Suite (98 Unit Tests)
-Runs tests verifying arithmetic precision, month continuity, payment method rules, Excel exporter, ML classifier, and leak-free invariance."""))
+    # ─── Cell 9: Automated Unit Tests ────────────────────────────────────────────
+    cells.append(md_cell("""## 8. Automated Unit Test Suite
+Verifies number normalizer, classifier abstention, statement balance continuity, batch reconciliation, tie-break validation, zero overlap, and zero-fakery invariants."""))
     cells.append(code_cell("""!python -m pytest tests/ -v"""))
 
     notebook_content = {

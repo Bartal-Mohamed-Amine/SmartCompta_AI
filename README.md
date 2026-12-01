@@ -15,13 +15,12 @@
 SmartCompta AI is an AI-powered system for automating supplier invoice and bank statement processing, strictly conforming to the 10 points of the Project Charter (Annex A) and evaluated under a zero-fakery protocol.
 
 The system integrates:
-- **Capability 1 (Recognize):** Document classification (`INVOICE`, `BANK_STATEMENT`, `OTHER`) via TF-IDF + Logistic Regression (Non-LLM), PDF text layer extraction via `pypdfium2` when present and good, and real OCR via Tesseract (`pytesseract`) on scan images or image-only PDFs, deriving readability from real OCR confidence.
-- **Capability 2 (Extract):** Fixed-schema JSON extraction powered by Google Gemini (configurable via `GEMINI_MODEL`, defaulting to `gemini-3.5-flash-lite`, with strict provenance and persistent disk caching).
-- **Capability 3 (Validate):** Decimal arithmetic consistency checks ($HT + TVA = TTC$, date chronology, balance continuity).
-- **Capability 4 (Reconcile):** Candidate transaction generation from bank statements + multi-scenario deterministic matching rules.
-- **Capability 5 (Export):** Automated multi-sheet monthly Excel workbooks (`data/exports/*.xlsx`) with exceptions sheet.
-- **Comparative Benchmark:** Real 3-configuration evaluation (Gemini-Alone Baseline vs Full Pipeline vs Ablation without Validation) on 24 anonymized cases.
-- **24 evaluation cases:** 18 valid invoices + 6 invalid documents (2 non-accounting, 2 inconsistent totals, 2 unreadable) + 4 monthly bank statements (34 transactions).
+- **Capability 1 (Recognize):** PDF text layer extraction via `pypdfium2` when sufficient and real Tesseract OCR (`fra+eng` via `pytesseract`) on scan images or image-only PDFs, readability gating from mean OCR confidence (`< 0.45`), and TF-IDF + Logistic Regression classification (`INVOICE`, `BANK_STATEMENT`, `OTHER`) with a DEV-calibrated `LOW_CONFIDENCE` abstention threshold (`< 0.55`).
+- **Capability 2 (Extract):** Fixed-schema JSON extraction powered by Google Gemini (configurable via `GEMINI_MODEL`, defaulting to `gemini-3.5-flash-lite`, with strict provenance and persistent disk caching) covering both invoices and full bank statements (`opening_balance`, `closing_balance`, transactions).
+- **Capability 3 (Validate):** Strict financial number normalizer (`13840,98`, `13 840,98`, `13.840,98`, `13,840.98`, currency suffixes; fails loudly on ambiguous inputs), Decimal arithmetic checks ($HT + TVA = TTC$), date chronology, and bank statement balance-continuity checks ($opening + credits - debits = closing$, running line balances, month continuity).
+- **Capability 4 (Reconcile):** Batch-level period reconciliation with single-use transaction allocation, strict same-supplier grouped-payment matching, and Gemini tie-break (`<= 3` existing candidates) strictly validated against the candidate list in Python.
+- **Capability 5 (Export):** Automated multi-sheet monthly Excel workbooks (`data/exports/*.xlsx`) with an exceptions & refusals sheet.
+- **Separate DEV & EVAL Splits:** Fresh 24-case DEV set (`data/dev/`, `seed=2027`) with verified zero overlap against the 24 frozen evaluation cases (`data/evaluation/`).
 - **Separate training set:** 300 independent samples across 3 classes with zero overlap.
 
 ---
@@ -105,33 +104,37 @@ Generates:
 Conforming to Charter Annex A and Zero-Fakery Protocol:
 
 ```powershell
-python src/main.py --benchmark
+# Develop & iterate on DEV set (results/dev_run/)
+python src/main.py --generate-dev --overwrite
+python src/main.py --benchmark --dataset dev
+
+# Run final frozen evaluation once in Colab with Tesseract + GEMINI_API_KEY (results/run_final/)
+python src/main.py --benchmark --dataset eval
 ```
 
 Runs the 3 evaluation configurations across the 24 anonymized cases:
 1. **Gemini-Alone Baseline**: Direct fixed prompt to Gemini without SmartCompta validation or candidate filtering.
-2. **SmartCompta AI (Full Pipeline)**: Recognize $\rightarrow$ Extract $\rightarrow$ Validate $\rightarrow$ Reconcile $\rightarrow$ Export.
+2. **SmartCompta AI (Full Pipeline)**: Recognize $\rightarrow$ Extract $\rightarrow$ Validate $\rightarrow$ Batch Reconcile (+ Tie-Break) $\rightarrow$ Export.
 3. **Ablation Pipeline (Without Validation)**: Same pipeline with Capability 3 (Validate) disabled.
 
-All outputs are saved to:
-- `results/benchmark_results.json`: Full case-by-case predictions, expected values, failure reasons, and run provenance.
-- `results/summary_table.csv`: Side-by-side metrics across all configurations.
-- `results/e2e_accuracy.png`: End-to-end accuracy bar chart.
-- `results/accuracy_by_case_type.png`: Valid invoices vs invalid refusals.
-- `results/failure_breakdown.png`: Failure breakdown by pipeline step (`RECOGNIZE`, `EXTRACT`, `VALIDATE`, `RECONCILE`).
-- `results/CHANGELOG_EVAL.md`: Audit log of leak removal and crash-guard changes.
+Outputs are saved to `results/run_final/` (eval) or `results/dev_run/` (dev), while the pre-improvement baseline remains archived in `results/frozen_run_v1/`:
+- `benchmark_results.json`: Full case-by-case predictions, expected values, failure reasons, statement validation, and run provenance.
+- `summary_table.csv`: Side-by-side metrics across Baseline, Frozen v1, Final, and Ablation.
+- `e2e_accuracy.png`, `accuracy_by_case_type.png`, `failure_breakdown.png`: Benchmark plots.
+- `results/CHANGELOG_EVAL.md`: Audit log of DEV calibration, fixes, and Rule-9 checks.
 
-### Measured Benchmark Results (Strict Mode, `gemini-3.5-flash-lite`)
+### Measured Baseline Snapshot (`results/frozen_run_v1/`, Strict Mode, `gemini-3.5-flash-lite`)
 
-*Run provenance:* `2026-12-01T01:23:19Z` | Commit `981c694` | Model `gemini-3.5-flash-lite` | Temperature `0.0` | Cache: 46 verified `source="real"` entries (66 cache hits during final clean 3-config run, 0 failed API calls) | Host: Windows without `tesseract` binary installed (`case_21.jpg` & `case_22.jpg` failed loudly as `OCR_UNAVAILABLE` at `RECOGNIZE`).
+*Run provenance:* `2026-12-01T01:23:19Z` | Commit `981c694` | Model `gemini-3.5-flash-lite` | Temperature `0.0` | Cache: 46 verified `source="real"` entries (66 cache hits, 0 failed API calls) | Host: Windows without `tesseract` binary (`case_21.jpg` & `case_22.jpg` failed loudly as `OCR_UNAVAILABLE` at `RECOGNIZE`).
 
-| Configuration | End-to-End (/24) | End-to-End % | Invalid Refused (/6) | Classification % | Field-Level % | Payment Method % | Bank Txn Extraction (/34) | Reconciliation (/18) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Gemini-Alone Baseline** | 10 / 24 | 41.7% | 2 / 6 (33.3%) | 91.7% | 100.0% | 100.0% | not applicable | 44.4% (8 / 18) |
-| **SmartCompta AI (Full Pipeline)** | **17 / 24** | **70.8%** | **4 / 6** (66.7%) | 91.7% | 100.0% | 100.0% | 97.1% (33 / 34) | **72.2%** (13 / 18) |
-| **Ablation (Without Validation)** | 15 / 24 | 62.5% | 2 / 6 (33.3%) | 83.3% | 100.0% | 100.0% | 97.1% (33 / 34) | 72.2% (13 / 18) |
+| Configuration | End-to-End (/24) | Refusals (/6) | Classification % | Field-Level % | Payment Method % | Bank Txn Extraction (/34) | Reconciliation (/18) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Gemini-Alone Baseline** | 10 / 24 (41.7%) | 2 / 6 (33.3%) | 91.7% | 100.0% (126/126) | 100.0% | not measured | 8 / 18 (44.4%) |
+| **SmartCompta AI (Frozen v1)** | 17 / 24 (70.8%) | 4 / 6 (66.7%) | 91.7% | 100.0% (126/126) | 100.0% | 33 / 34 (97.1%) | 13 / 18 (72.2%) |
+| **SmartCompta AI (Final)** | *not yet measured* | *not yet measured* | *not yet measured* | *not yet measured* | *not yet measured* | *not yet measured* | *not yet measured* |
+| **Ablation (Frozen v1)** | 15 / 24 (62.5%) | 2 / 6 (33.3%) | 83.3% | 100.0% (126/126) | 100.0% | 33 / 34 (97.1%) | 13 / 18 (72.2%) |
 
-> **Note on Invalid Scan Cases (`case_21.jpg`, `case_22.jpg`):** Because `tesseract-ocr` is not installed locally on Windows, OCR could not run on the 2 degraded scan `.jpg` files (`OCR_UNAVAILABLE`), accounting for the 2 unrefused invalid cases across all 3 configurations. Full OCR evaluation runs in Google Colab (`apt-get install -y tesseract-ocr tesseract-ocr-fra`).
+> **Colab Execution Status:** The updated `results/run_final/` and `results/dev_run/` live Gemini + Tesseract runs have **not yet been executed locally** (Windows host lacks `GEMINI_API_KEY` and `tesseract`). Run `SmartCompta_AI_Colab.ipynb` top-to-bottom in Google Colab to populate `results/run_final/`.
 
 ---
 
@@ -143,12 +146,13 @@ The test suite covers arithmetic precision, bank continuity, payment method rule
 python -m pytest tests/ -v
 ```
 
-98 unit tests are run across 5 test suites:
+111 unit tests (+ 32 subtests) are run across 6 test suites:
 - `tests/test_accounting.py` (66 tests)
 - `tests/test_classifier.py` (7 tests)
 - `tests/test_excel_exporter.py` (6 tests)
-- `tests/test_reconciliation_engine.py` (7 tests)
-- `tests/test_pipeline_and_benchmark.py` (12 tests)
+- `tests/test_number_normalizer.py` (5 tests / 32 subtests)
+- `tests/test_reconciliation_engine.py` (10 tests)
+- `tests/test_pipeline_and_benchmark.py` (17 tests)
 
 ---
 
@@ -234,13 +238,13 @@ A bank transaction is **never** used to infer the payment method on an invoice.
 
 ---
 
-## Known System Limitations
+## Known System Limitations & Validation Scope
 
 To uphold transparency and the zero-fakery protocol:
-1. **Tesseract OCR Dependency:** Real OCR via `pytesseract` is implemented for `.jpg` scan images and image-only PDFs, deriving readability from actual Tesseract token confidence. However, it requires the `tesseract-ocr` system binary (`apt install tesseract-ocr` on Linux/Colab). When running locally on a host without `tesseract` installed, degraded scan JPGs (`case_21.jpg`, `case_22.jpg`) cannot be OCR'd and fail loudly as `OCR_UNAVAILABLE` rather than faking a refusal.
-2. **French Decimal Comma Parsing in `validate()` / `reconcile_invoice()`:** On two valid invoices (`case_13`, `case_17`), `gemini-3.5-flash-lite` returned French comma-separated decimal strings (e.g., `"13840,98"`), causing `Decimal()` parsing in `validate()` to refuse them as `REFUSED_ARITHMETIC_ERROR` (and `reconcile_invoice()` in Ablation to route them to `MANUAL_REVIEW`). Per the Zero-Fakery Rule 6 freeze, parsing was not altered after observing results.
-3. **Grouped-Payment Candidate Heuristic (Honest 15/18 Standalone Accuracy):** Removing the `scenario_tag` leak caused 3 unmatched/decoy invoices (`case_07`, `case_17`, `case_18`) with TTC below the grouped bank transfer to route safely to `MANUAL_REVIEW` (documented in `results/CHANGELOG_EVAL.md`).
-4. **Reconciliation Tie-Break:** Capability 4 flags ambiguous cases for manual review via deterministic rules rather than calling an interactive Gemini tie-break.
+1. **Tesseract OCR Dependency:** Real OCR via `pytesseract` (`fra+eng`) is implemented for `.jpg` scan images and image-only PDFs, deriving readability from actual Tesseract mean word confidence. When running locally on Windows without `tesseract` installed, degraded scan JPGs (`case_21.jpg`, `case_22.jpg`) cannot be OCR'd and fail loudly as `OCR_UNAVAILABLE`.
+2. **Validation Scope (What Is and Isn't Checked):** Capability 3 validates normalized number syntax, `round2(HT * vat_rate) == VAT`, `HT + VAT == TTC`, `invoice_date <= due_date`, bank statement `opening + credits - debits == closing`, running per-line balances, and month-to-month continuity. It does **not** re-sum individual invoice line items (not in extraction schema) and does **not** verify external tax identifiers (RC/ICE).
+3. **Strict Same-Supplier Grouped-Payment Rule:** Batch reconciliation matches a grouped payment only when its debit equals the sum of `>= 2` unmatched invoices from the **same supplier** (`tol 0.01`) and the supplier appears in the description. Cross-supplier or unnamed grouped transfers (such as `case_11`+`case_12` in the frozen eval set) are honestly not matched as grouped transfers.
+4. **Local vs Colab Verification:** Code changes and 111 unit tests (+ 32 subtests) pass locally; live Gemini + Tesseract execution of `results/run_final/` and `results/dev_run/` has not been executed locally and requires running `SmartCompta_AI_Colab.ipynb` in Google Colab with `GEMINI_API_KEY`.
 
 ---
 
