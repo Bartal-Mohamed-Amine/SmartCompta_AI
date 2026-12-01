@@ -41,10 +41,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.utils.config import (
-    DATA_DIR, EVAL_DIR, TRAIN_DIR, REPORTS_DIR,
+    DATA_DIR, EVAL_DIR, DEV_DIR, TRAIN_DIR, REPORTS_DIR,
     TRAIN_DOCS_DIR, TRAIN_LABELS_DIR, TRAIN_MANIFESTS_DIR,
     EVAL_GROUND_TRUTH_DIR, EVAL_MANIFESTS_DIR, EXPORTS_DIR,
-    NUM_TRAINING_PER_CLASS, DEFAULT_SEED,
+    NUM_TRAINING_PER_CLASS, DEFAULT_SEED, DEV_SEED, get_dataset_paths,
 )
 from src.utils.random_seed import set_seed
 from src.generators.evaluation_dataset_generator import EvaluationDatasetGenerator
@@ -389,18 +389,38 @@ def cmd_reconcile() -> Dict[str, Any]:
     return bm
 
 
-def cmd_run_benchmark() -> Dict[str, Any]:
+def cmd_generate_dev(seed: int, overwrite: bool):
+    """Generate the separate DEV dataset into data/dev/ and verify zero overlap with eval."""
+    from src.evaluation.anonymizer import anonymize_evaluation_cases, verify_zero_overlap
+    dev_paths = get_dataset_paths("dev")
+    gt_file = dev_paths["ground_truth_dir"] / "evaluation_invoices_ground_truth.json"
+    if gt_file.exists() and not overwrite:
+        print("\n[WARN] Existing DEV dataset detected. Use --overwrite to regenerate.\n")
+        return None
+    set_seed(seed)
+    print(f"\n=== Generating DEV Dataset (seed={seed}) ===\n")
+    gen = EvaluationDatasetGenerator(seed=seed, dataset="dev")
+    result = gen.generate()
+    anonymize_evaluation_cases(dataset="dev")
+    overlap_res = verify_zero_overlap()
+    print(f"\n[OK] DEV dataset generated. Zero-overlap check: {overlap_res}")
+    if not overlap_res["zero_overlap"]:
+        raise RuntimeError(f"DEV/EVAL overlap detected: {overlap_res['overlaps']}")
+    return result
+
+
+def cmd_run_benchmark(dataset: str = "eval") -> Dict[str, Any]:
     """Run honest comparative benchmark (SmartCompta AI vs Gemini Baseline vs Ablation)."""
-    print(f"\n=== Running Comparative Evaluation Benchmark (Annex A Protocol) ===\n")
-    cb = ComparativeBenchmark()
+    print(f"\n=== Running Comparative Evaluation Benchmark (dataset={dataset.upper()}) ===\n")
+    cb = ComparativeBenchmark(dataset=dataset)
     results = cb.run_all()
     return results
 
 
-def cmd_run_pipeline(file_path: Optional[str] = None) -> Dict[str, Any]:
-    """Run the 5-capability pipeline on a single document or all evaluation cases."""
+def cmd_run_pipeline(file_path: Optional[str] = None, dataset: str = "eval") -> Dict[str, Any]:
+    """Run the 5-capability pipeline on a single document or all cases in a dataset."""
     pipeline = SmartComptaPipeline()
-    cb = ComparativeBenchmark()
+    cb = ComparativeBenchmark(dataset=dataset)
     bank_txns = cb.extract_all_bank_statements()
 
     if file_path:
@@ -415,14 +435,11 @@ def cmd_run_pipeline(file_path: Optional[str] = None) -> Dict[str, Any]:
             print(f"  Extracted Data: {json.dumps(res.get('extracted'), indent=2, ensure_ascii=False)}")
         return res
     else:
-        print(f"\n=== Running 5-Capability Pipeline on All 24 Evaluation Cases ===")
-        outcomes = []
-        for case in cb.cases:
-            case_id = case["case_id"]
-            pdf_path = case["pdf_path"]
-            res = pipeline.process_case(case_id, pdf_path, bank_txns)
-            outcomes.append(res)
-            print(f"  [{case_id}] -> {res.get('outcome')} ({res.get('step_completed')})")
+        print(f"\n=== Running 5-Capability Pipeline on All 24 {dataset.upper()} Cases (Batch) ===")
+        by_id = pipeline.process_batch(cb.cases, bank_txns)
+        outcomes = [by_id[c["case_id"]] for c in cb.cases]
+        for res in outcomes:
+            print(f"  [{res['case_id']}] -> {res.get('outcome')} ({res.get('step_completed')})")
         print(f"\n[OK] Pipeline executed on {len(outcomes)} documents.")
         return {"outcomes": outcomes}
 
@@ -497,6 +514,14 @@ def main():
         help="Generate only the evaluation dataset"
     )
     parser.add_argument(
+        "--generate-dev", action="store_true",
+        help="Generate the fresh DEV dataset into data/dev/ and verify zero overlap with eval"
+    )
+    parser.add_argument(
+        "--dataset", type=str, choices=["eval", "dev"], default="eval",
+        help="Dataset split to run benchmark or pipeline on (default: eval)"
+    )
+    parser.add_argument(
         "--generate-training", action="store_true",
         help="Generate only the training dataset"
     )
@@ -557,7 +582,7 @@ def main():
 
     # At least one action required
     actions = [
-        args.generate_all, args.generate_evaluation, args.generate_training,
+        args.generate_all, args.generate_evaluation, args.generate_dev, args.generate_training,
         args.validate, args.report, args.export_excel, args.train_classifier,
         bool(args.classify), args.eval_classifier, args.reconcile,
         args.benchmark, bool(args.pipeline), args.ui
@@ -577,6 +602,9 @@ def main():
     else:
         if args.generate_evaluation:
             cmd_generate_evaluation(seed, args.overwrite)
+        if args.generate_dev:
+            dev_seed = DEV_SEED if seed == DEFAULT_SEED else seed
+            cmd_generate_dev(dev_seed, args.overwrite)
         if args.generate_training:
             cmd_generate_training(seed, args.overwrite)
         if args.validate:
@@ -594,9 +622,9 @@ def main():
         if args.reconcile:
             cmd_reconcile()
         if args.benchmark:
-            cmd_run_benchmark()
+            cmd_run_benchmark(dataset=args.dataset)
         if args.pipeline:
-            cmd_run_pipeline(None if args.pipeline == "ALL" else args.pipeline)
+            cmd_run_pipeline(None if args.pipeline == "ALL" else args.pipeline, dataset=args.dataset)
 
 
 if __name__ == "__main__":

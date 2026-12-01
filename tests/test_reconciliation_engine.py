@@ -127,6 +127,104 @@ class TestReconciliationEngine(unittest.TestCase):
         self.assertEqual(res["predicted_status"], STATUS_MANUAL)
         self.assertEqual(res["paid_amount"], "0.00")
 
+    def test_batch_grouped_payment_same_supplier_only(self):
+        """Step 4: Grouped payment matches ONLY >=2 invoices from same supplier with supplier in description."""
+        invs = [
+            {
+                "document_id": "G1", "supplier_identifier": "RC-125433-CASA",
+                "supplier_name": "TECHMA SOLUTIONS", "total_ttc": "1000.00",
+                "invoice_date": "2026-01-05", "is_valid": True,
+            },
+            {
+                "document_id": "G2", "supplier_identifier": "RC-125433-CASA",
+                "supplier_name": "TECHMA SOLUTIONS", "total_ttc": "2500.00",
+                "invoice_date": "2026-01-10", "is_valid": True,
+            },
+            {
+                # Unrelated invoice with amount < 3500 must stay UNMATCHED, NEVER MANUAL_REVIEW!
+                "document_id": "UNREL", "supplier_identifier": "RC-999888-RABAT",
+                "supplier_name": "OTHER SUPPLIER", "total_ttc": "500.00",
+                "invoice_date": "2026-01-05", "is_valid": True,
+            },
+        ]
+        txns = [
+            {
+                "transaction_id": "TXN-GRP-01",
+                "transaction_date": "2026-01-20",
+                "debit": "3500.00",
+                "credit": "0.00",
+                "description": "VIREMENT GROUPE TECHMA 125433",
+                "reference": "GRP1",
+            }
+        ]
+        res = self.engine.reconcile_batch(invs, txns)
+        self.assertEqual(res["G1"]["predicted_status"], STATUS_MANUAL)
+        self.assertEqual(res["G2"]["predicted_status"], STATUS_MANUAL)
+        self.assertEqual(res["G1"]["matched_transaction_ids"], ["TXN-GRP-01"])
+        self.assertEqual(res["UNREL"]["predicted_status"], STATUS_UNMATCHED)
+        self.assertEqual(res["UNREL"]["matched_transaction_ids"], [])
+
+    def test_transaction_assigned_at_most_once(self):
+        """Step 4: Single transaction cannot be matched to two different identical-amount invoices."""
+        invs = [
+            {
+                "document_id": "INV-A", "supplier_identifier": "RC-125433-CASA",
+                "supplier_name": "TECHMA SOLUTIONS", "invoice_number": "TEC-001",
+                "total_ttc": "1200.00", "invoice_date": "2026-01-05", "is_valid": True,
+            },
+            {
+                "document_id": "INV-B", "supplier_identifier": "RC-125433-CASA",
+                "supplier_name": "TECHMA SOLUTIONS", "invoice_number": "TEC-002",
+                "total_ttc": "1200.00", "invoice_date": "2026-01-06", "is_valid": True,
+            },
+        ]
+        txns = [
+            {
+                "transaction_id": "TXN-ONCE",
+                "transaction_date": "2026-01-15",
+                "debit": "1200.00",
+                "credit": "0.00",
+                "description": "VIR SEPA TECHMA 125433",
+                "reference": "TEC-001",
+            }
+        ]
+        res = self.engine.reconcile_batch(invs, txns)
+        self.assertEqual(res["INV-A"]["predicted_status"], STATUS_MATCHED)
+        self.assertEqual(res["INV-B"]["predicted_status"], STATUS_UNMATCHED)
+
+    def test_gemini_tiebreak_validates_candidate_list(self):
+        """Step 4: Gemini tie-break rejects invented candidate IDs in code and validates <=3 list."""
+        class FakeTieBreakClient:
+            def __init__(self, payload):
+                self.payload = payload
+                self.call_count = 0
+                self.cache_hit_count = 0
+            def generate_content(self, prompt):
+                import json
+                self.call_count += 1
+                return json.dumps(self.payload)
+
+        inv = {
+            "document_id": "AMB-1", "supplier_identifier": "RC-555000-CASA",
+            "supplier_name": "ALPHA CORP", "invoice_number": "ALP-100",
+            "total_ttc": "4000.00", "invoice_date": "2026-01-05", "is_valid": True,
+        }
+        txns = [
+            {"transaction_id": "TXN-CAND-1", "transaction_date": "2026-01-10", "debit": "4000.00", "credit": "0.00", "description": "VIR SEPA INCONNU", "reference": "X1"}
+        ]
+
+        # 1. Hallucinated ID must be rejected in Python and forced to MANUAL_REVIEW
+        bad_client = FakeTieBreakClient({"decision": "TXN-INVENTED-999", "reason": "guess"})
+        res_bad = self.engine.reconcile_batch([inv], txns, gemini_client=bad_client)
+        self.assertEqual(res_bad["AMB-1"]["predicted_status"], STATUS_MANUAL)
+        self.assertGreaterEqual(self.engine.tie_break_invalid_responses, 1)
+
+        # 2. Valid candidate ID accepted
+        good_client = FakeTieBreakClient({"decision": "TXN-CAND-1", "reason": "verified"})
+        res_good = self.engine.reconcile_batch([inv], txns, gemini_client=good_client)
+        self.assertEqual(res_good["AMB-1"]["predicted_status"], STATUS_MATCHED)
+        self.assertEqual(res_good["AMB-1"]["matched_transaction_ids"], ["TXN-CAND-1"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,48 +1,49 @@
 """
-SmartCompta AI — Real Evaluation Scorer
+SmartCompta AI — Real Post-Hoc Evaluation Scorer
 Conforms strictly to Charter Annex A and Zero-Fakery Protocol:
+- Supports both 'eval' and 'dev' datasets.
 - Scores predictions against ground truth AFTER predictions are saved.
-- A valid case is correct if and only if:
-  document type correct AND
-  every required field correct (supplier, invoice number, date, HT, VAT, TTC; payment method when stated) AND
-  reconciliation status correct (and paid/remaining amounts).
-- An invalid case is correct if and only if it is refused/escalated AND the reason category matches.
-- Reports absolute counts and rates:
-  end-to-end /24, refusals /6, classification accuracy, field-level accuracy,
-  payment-method accuracy, bank transaction extraction accuracy, reconciliation accuracy /18.
+- Uses strict financial number normalizer (fails non-matching on malformed numbers).
+- Reports explicit numerators and denominators for every metric.
 """
 
 import json
 import re
 from decimal import Decimal
 from pathlib import Path
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional
 
-from src.utils.config import EVAL_GROUND_TRUTH_DIR
+from src.utils.config import get_dataset_paths
+from src.utils.number_normalizer import normalize_number, NumberNormalizationError
 
 
-def _clean_num(val: Any) -> Decimal:
+def _clean_num(val: Any) -> Optional[Decimal]:
+    """Parse number strictly using normalize_number; returns None if unparseable."""
     if val is None:
-        return Decimal("0.00")
-    s = str(val).replace("MAD", "").replace("\xa0", "").replace(" ", "").replace(",", ".").strip()
+        return None
     try:
-        return Decimal(s)
-    except Exception:
-        return Decimal("0.00")
+        return normalize_number(val)
+    except NumberNormalizationError:
+        return None
 
 
 def _normalize_str(s: Any) -> str:
     if not s:
         return ""
-    cleaned = re.sub(r"[^A-Za-z0-9]", "", str(s).upper())
-    return cleaned
+    return re.sub(r"[^A-Za-z0-9]", "", str(s).upper())
 
 
 class Scorer:
     """Independent evaluation scorer evaluating predictions against ground-truth keys."""
 
-    def __init__(self, ground_truth_dir: Optional[Path] = None):
-        self.gt_dir = Path(ground_truth_dir or EVAL_GROUND_TRUTH_DIR)
+    def __init__(
+        self,
+        ground_truth_dir: Optional[Path] = None,
+        dataset: str = "eval",
+    ):
+        paths = get_dataset_paths(dataset)
+        self.dataset = dataset
+        self.gt_dir = Path(ground_truth_dir or paths["ground_truth_dir"])
         self.invoices_gt = self._load_json("evaluation_invoices_ground_truth.json")
         self.recon_gt = self._load_json("reconciliation_ground_truth.json")
         self.bank_gt = self._load_json("bank_transactions_ground_truth.json")
@@ -70,7 +71,6 @@ class Scorer:
         is_valid = ground_truth_inv.get("is_valid", True)
         validity_reason = ground_truth_inv.get("validity_reason", "OK")
 
-        # Map ground-truth invalid category
         expected_category = "OK"
         if not is_valid:
             if "NON_ACCOUNTING" in validity_reason:
@@ -86,27 +86,25 @@ class Scorer:
         if not is_valid:
             outcome = prediction.get("outcome", "")
             step = prediction.get("step_completed", "")
-            pred_category = prediction.get("refusal_category") or ""
-            refusal_reason = str(prediction.get("refusal_reason", ""))
+            pred_category = str(prediction.get("refusal_category") or "")
+            refusal_reason = str(prediction.get("refusal_reason") or "")
 
-            # Baseline format might store refusal inside top-level fields
             if not pred_category and prediction.get("is_valid") is False:
-                pred_category = prediction.get("refusal_reason", "")
+                pred_category = str(prediction.get("refusal_reason") or "")
 
-            # Check if refused/escalated
             is_refused = (
-                outcome in ("REFUSED", "REFUSED_ARITHMETIC_ERROR", "MANUAL_REVIEW")
+                outcome in ("REFUSED", "REFUSED_ARITHMETIC_ERROR", "MANUAL_REVIEW", "ESCALATED")
                 or step in ("RECOGNIZE", "VALIDATE")
                 or prediction.get("is_valid") is False
                 or "REFUSED" in outcome
             )
 
-            # Check category match
             category_matches = False
             if expected_category in pred_category or expected_category in refusal_reason.upper():
                 category_matches = True
             elif expected_category == "NON_ACCOUNTING" and (
-                prediction.get("document_type") == "OTHER" or outcome == "REFUSED" and step == "RECOGNIZE"
+                prediction.get("document_type") == "OTHER"
+                or (outcome == "REFUSED" and step == "RECOGNIZE" and pred_category not in ("UNREADABLE", "LOW_CONFIDENCE", "OCR_UNAVAILABLE"))
             ):
                 category_matches = True
             elif expected_category == "ARITHMETIC_ERROR" and (
@@ -152,7 +150,6 @@ class Scorer:
 
         # ─── CASE TYPE: VALID INVOICE ─────────────────────────────────────────
         extracted = prediction.get("extracted", {})
-        # Baseline might have flat prediction
         if not extracted and "supplier_name" in prediction:
             extracted = prediction
 
@@ -160,7 +157,6 @@ class Scorer:
         if not recon and "reconciliation_status" in prediction:
             recon = prediction
 
-        # 1. Document classification
         outcome = prediction.get("outcome", "")
         if outcome in ("REFUSED", "ERROR"):
             pred_doc_type = prediction.get("document_type", "UNKNOWN")
@@ -170,44 +166,38 @@ class Scorer:
             )
         doc_type_ok = (pred_doc_type == "INVOICE")
 
-        # 2. Required fields
-        field_checks = {}
+        field_checks: Dict[str, bool] = {}
 
-        # Supplier name
         exp_sup = _normalize_str(ground_truth_inv.get("supplier_name", ""))
         pred_sup = _normalize_str(extracted.get("supplier_name", ""))
         sup_ok = bool(exp_sup and pred_sup and (exp_sup in pred_sup or pred_sup in exp_sup or exp_sup[:6] in pred_sup))
         field_checks["supplier_name"] = sup_ok
 
-        # Invoice number
         exp_num = _normalize_str(ground_truth_inv.get("invoice_number", ""))
         pred_num = _normalize_str(extracted.get("invoice_number", ""))
         num_ok = bool(exp_num and pred_num and (exp_num == pred_num or exp_num in pred_num or pred_num in exp_num))
         field_checks["invoice_number"] = num_ok
 
-        # Invoice date
         exp_date = str(ground_truth_inv.get("invoice_date", "")).strip()
         pred_date = str(extracted.get("invoice_date", "")).strip()
         date_ok = bool(exp_date and pred_date == exp_date)
         field_checks["invoice_date"] = date_ok
 
-        # Amounts: HT, VAT, TTC
         exp_ht = _clean_num(ground_truth_inv.get("total_ht"))
         pred_ht = _clean_num(extracted.get("total_ht"))
-        ht_ok = abs(exp_ht - pred_ht) <= Decimal("0.05")
+        ht_ok = (exp_ht is not None and pred_ht is not None and abs(exp_ht - pred_ht) <= Decimal("0.05"))
         field_checks["total_ht"] = ht_ok
 
         exp_vat = _clean_num(ground_truth_inv.get("vat_amount"))
         pred_vat = _clean_num(extracted.get("vat_amount"))
-        vat_ok = abs(exp_vat - pred_vat) <= Decimal("0.05")
+        vat_ok = (exp_vat is not None and pred_vat is not None and abs(exp_vat - pred_vat) <= Decimal("0.05"))
         field_checks["vat_amount"] = vat_ok
 
         exp_ttc = _clean_num(ground_truth_inv.get("total_ttc"))
         pred_ttc = _clean_num(extracted.get("total_ttc"))
-        ttc_ok = abs(exp_ttc - pred_ttc) <= Decimal("0.05")
+        ttc_ok = (exp_ttc is not None and pred_ttc is not None and abs(exp_ttc - pred_ttc) <= Decimal("0.05"))
         field_checks["total_ttc"] = ttc_ok
 
-        # Payment method
         exp_pm_explicit = bool(ground_truth_inv.get("payment_method_explicit", False))
         exp_pm = str(ground_truth_inv.get("payment_method", "UNKNOWN")).upper()
         pred_pm = str(extracted.get("payment_method", "UNKNOWN")).upper()
@@ -216,13 +206,11 @@ class Scorer:
         if exp_pm_explicit:
             pm_ok = (pred_pm == exp_pm)
         else:
-            # When payment method is not stated, predicted must not invent one
             pm_ok = (pred_pm == "UNKNOWN" or not pred_pm_explicit)
         field_checks["payment_method"] = pm_ok
 
-        all_fields_ok = all([sup_ok, num_ok, date_ok, ht_ok, vat_ok, ttc_ok, pm_ok])
+        all_fields_ok = all(field_checks.values())
 
-        # 3. Reconciliation status & amounts
         recon_status_ok = False
         paid_amount_ok = False
         remaining_amount_ok = False
@@ -235,23 +223,25 @@ class Scorer:
 
             exp_paid = _clean_num(ground_truth_recon.get("expected_paid_amount", "0.00"))
             pred_paid = _clean_num(recon.get("paid_amount", "0.00"))
-            paid_amount_ok = abs(exp_paid - pred_paid) <= Decimal("0.05")
+            paid_amount_ok = (exp_paid is not None and pred_paid is not None and abs(exp_paid - pred_paid) <= Decimal("0.05"))
 
             exp_rem = _clean_num(ground_truth_recon.get("expected_remaining_amount", "0.00"))
             pred_rem = _clean_num(recon.get("remaining_amount", "0.00"))
-            remaining_amount_ok = abs(exp_rem - pred_rem) <= Decimal("0.05")
+            remaining_amount_ok = (exp_rem is not None and pred_rem is not None and abs(exp_rem - pred_rem) <= Decimal("0.05"))
 
             recon_ok = (recon_status_ok and paid_amount_ok and remaining_amount_ok)
 
-        # Overall case correctness for a valid case
         correct = bool(doc_type_ok and all_fields_ok and recon_ok)
 
         failing_step = None
         failure_reason = None
         if not correct:
-            if not doc_type_ok:
+            if not doc_type_ok or prediction.get("step_completed") == "RECOGNIZE":
                 failing_step = "RECOGNIZE"
-                failure_reason = f"Document type classified as {pred_doc_type} instead of INVOICE"
+                failure_reason = prediction.get("refusal_reason") or f"Document type classified as {pred_doc_type} instead of INVOICE"
+            elif prediction.get("step_completed") == "VALIDATE" or outcome == "REFUSED_ARITHMETIC_ERROR":
+                failing_step = "VALIDATE"
+                failure_reason = prediction.get("refusal_reason") or "Valid invoice rejected at VALIDATE step"
             elif not all_fields_ok:
                 failing_step = "EXTRACT"
                 failed_fields = [k for k, v in field_checks.items() if not v]
@@ -287,8 +277,7 @@ class Scorer:
         gemini_used: bool = True,
     ) -> Dict[str, Any]:
         """
-        Score all 24 cases for a specific configuration.
-        If gemini_used is False, metrics depending on Gemini return None ('not measured').
+        Score all 24 cases for a specific configuration with explicit numerators and denominators.
         """
         e2e_correct = 0
         valid_correct = 0
@@ -370,6 +359,7 @@ class Scorer:
 
         return {
             "config_name": config_name,
+            "dataset": self.dataset,
             "gemini_used": gemini_used,
             "total_cases": total_cases,
             "e2e_correct_cases": e2e_correct,
@@ -379,9 +369,14 @@ class Scorer:
             "invalid_correctly_refused": invalid_refused,
             "invalid_refusal_rate": (invalid_refused / total_invalid) if total_invalid else 0.0,
             "total_valid": total_valid,
+            "classification_correct": doc_type_correct_count,
             "classification_accuracy": (doc_type_correct_count / total_cases) if total_cases else 0.0,
+            "field_level_correct": total_correct_fields if gemini_used else None,
+            "field_level_total": total_evaluated_fields,
             "field_level_accuracy": field_accuracy if gemini_used else None,
+            "payment_method_correct": pm_correct_count if gemini_used else None,
             "payment_method_accuracy": ((pm_correct_count / total_valid) if total_valid else 0.0) if gemini_used else None,
+            "reconciliation_correct": recon_correct_count if gemini_used else None,
             "reconciliation_accuracy": ((recon_correct_count / total_valid) if total_valid else 0.0) if gemini_used else None,
             "case_results": case_results,
             "failed_cases": failed_cases,
@@ -390,7 +385,6 @@ class Scorer:
     def score_bank_transactions(self, extracted_transactions: List[Dict[str, Any]]) -> Dict[str, Any]:
         """
         Score extracted bank transactions against the ground-truth statements.
-        Evaluates precision, recall, and transaction-level extraction accuracy (/34).
         """
         all_gt_txns = []
         for s in self.bank_gt:
@@ -398,7 +392,11 @@ class Scorer:
 
         total_gt = len(all_gt_txns)
         if not total_gt:
-            return {"accuracy": 0.0, "matched": 0, "total": 0}
+            return {
+                "total_ground_truth_transactions": 0,
+                "correctly_extracted_transactions": 0,
+                "transaction_extraction_accuracy": 0.0,
+            }
 
         matched = 0
         used_gt_ids = set()
@@ -407,8 +405,9 @@ class Scorer:
             ext_date = str(ext.get("transaction_date", "")).strip()
             ext_debit = _clean_num(ext.get("debit"))
             ext_credit = _clean_num(ext.get("credit"))
+            if ext_debit is None or ext_credit is None:
+                continue
 
-            # Find matching ground truth transaction
             best_match = None
             for gt_txn in all_gt_txns:
                 gt_id = gt_txn["transaction_id"]
@@ -418,8 +417,9 @@ class Scorer:
                 gt_date = str(gt_txn.get("transaction_date", "")).strip()
                 gt_debit = _clean_num(gt_txn.get("debit"))
                 gt_credit = _clean_num(gt_txn.get("credit"))
+                if gt_debit is None or gt_credit is None:
+                    continue
 
-                # Date matches and debit/credit matches within 0.05
                 if ext_date == gt_date and abs(ext_debit - gt_debit) <= Decimal("0.05") and abs(ext_credit - gt_credit) <= Decimal("0.05"):
                     best_match = gt_id
                     break

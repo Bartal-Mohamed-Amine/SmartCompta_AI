@@ -11,12 +11,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.utils.config import PROJECT_ROOT, EVAL_OTHER_DIR, EVAL_INVOICE_PDF_DIR
+from src.utils.config import PROJECT_ROOT, EVAL_OTHER_DIR, EVAL_INVOICE_PDF_DIR, get_dataset_paths
 from src.pipeline.smartcompta_pipeline import SmartComptaPipeline
 from src.gemini.gemini_client import (
     GeminiClient, GeminiAuthError, GeminiModelNotFoundError, NonRealCacheEntryError, DEFAULT_GEMINI_MODEL
 )
-from src.evaluation.anonymizer import anonymize_evaluation_cases, load_anonymized_mapping
+from src.evaluation.anonymizer import anonymize_evaluation_cases, load_anonymized_mapping, verify_zero_overlap
 from src.evaluation.scorer import Scorer
 
 
@@ -200,6 +200,92 @@ class TestPipelineAndBenchmark(unittest.TestCase):
         self.assertIsNone(res["field_level_accuracy"])
         self.assertIsNone(res["payment_method_accuracy"])
         self.assertIsNone(res["reconciliation_accuracy"])
+
+    def test_dev_eval_zero_overlap(self):
+        """Step 0: DEV set exists and has strictly zero overlap with EVAL on IDs, numbers, and amounts."""
+        dev_gt = get_dataset_paths("dev")["ground_truth_dir"]
+        if (dev_gt / "evaluation_invoices_ground_truth.json").exists():
+            res = verify_zero_overlap()
+            self.assertTrue(res["zero_overlap"], f"DEV/EVAL overlap: {res['overlaps']}")
+            self.assertEqual(res["eval_count"], 24)
+            self.assertEqual(res["dev_count"], 24)
+
+    def test_validate_french_comma_numbers(self):
+        """Step 1 & 3: validate() normalizes French comma/space numbers cleanly."""
+        french_data = {
+            "total_ht": "11 534,15 MAD",
+            "vat_rate": "0,20",
+            "vat_amount": "2.306,83",
+            "total_ttc": "13840,98",
+            "invoice_date": "2026-01-10",
+            "due_date": "2026-02-10",
+            "payment_method": "CASH",
+            "payment_method_explicit": True,
+        }
+        val = self.pipeline.validate(french_data)
+        self.assertTrue(val["is_valid"], f"Expected valid, got {val['errors']}")
+        self.assertTrue(val["flags"]["numbers_normalized_ok"])
+        self.assertTrue(val["flags"]["arithmetic_ok"])
+
+    def test_validate_ambiguous_number_fails_loudly(self):
+        """Step 1 & 3: ambiguous number like '13,840' fails validation loudly."""
+        amb_data = {
+            "total_ht": "13,840",
+            "vat_rate": "0.20",
+            "vat_amount": "2768.00",
+            "total_ttc": "16608.00",
+            "invoice_date": "2026-01-10",
+            "due_date": "2026-02-10",
+        }
+        val = self.pipeline.validate(amb_data)
+        self.assertFalse(val["is_valid"])
+        self.assertEqual(val["refusal_category"], "ARITHMETIC_ERROR")
+
+    def test_statement_balance_continuity_valid_and_discrepancy(self):
+        """Step 3: Statement balance-continuity check detects missing/corrupted txns & month gaps."""
+        stmt1 = {
+            "statement_id": "STMT-01",
+            "opening_balance": "10 000,00 MAD",
+            "closing_balance": "12 500,00 MAD",
+            "transactions": [
+                {"transaction_id": "T1", "debit": "0.00", "credit": "4 000,00", "balance_after_transaction": "14000,00"},
+                {"transaction_id": "T2", "debit": "1500.00", "credit": "0.00", "balance_after_transaction": "12500.00"},
+            ],
+        }
+        stmt2_ok = {
+            "statement_id": "STMT-02",
+            "opening_balance": "12500.00",
+            "closing_balance": "11500.00",
+            "transactions": [
+                {"transaction_id": "T3", "debit": "1000.00", "credit": "0.00", "balance_after_transaction": "11500.00"},
+            ],
+        }
+        res_ok = self.pipeline.validate_bank_statements([stmt1, stmt2_ok])
+        self.assertTrue(res_ok["is_valid"], f"Expected valid statements, got {res_ok['all_errors']}")
+        self.assertTrue(res_ok["month_continuity_ok"])
+
+        # Now drop T2 -> closing discrepancy caught!
+        stmt1_bad = {
+            **stmt1,
+            "transactions": [stmt1["transactions"][0]],
+        }
+        res_bad = self.pipeline.validate_bank_statements([stmt1_bad, stmt2_ok])
+        self.assertFalse(res_bad["is_valid"])
+        self.assertEqual(res_bad["status"], "BALANCE_DISCREPANCY")
+
+    def test_low_confidence_escalation(self):
+        """Step 2: Documents below classifier abstention threshold escalate with LOW_CONFIDENCE."""
+        from reportlab.pdfgen import canvas
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ood_pdf = Path(tmpdir) / "neutral_doc.pdf"
+            c = canvas.Canvas(str(ood_pdf))
+            c.drawString(72, 720, "xzq wv kjl 123 456 test note alpha beta gamma delta")
+            c.save()
+
+            res = self.pipeline.recognize(ood_pdf)
+            self.assertEqual(res["status"], "ESCALATED")
+            self.assertEqual(res["refusal_category"], "LOW_CONFIDENCE")
+            self.assertIn("LOW_CONFIDENCE", res["refusal_reason"])
 
 
 if __name__ == "__main__":
