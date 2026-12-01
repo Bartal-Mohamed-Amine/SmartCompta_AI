@@ -121,6 +121,7 @@ overlap = verify_zero_overlap()
 print("Zero-overlap verification:", overlap)
 assert overlap["zero_overlap"], "DEV and EVAL must have zero overlap!"
 
+!python src/main.py --train-classifier
 !python src/main.py --eval-classifier"""))
 
     # ─── Cell 6: DEV-Only OCR Readability Calibration ────────────────────────────

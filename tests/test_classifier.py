@@ -86,6 +86,23 @@ class TestDocumentClassifier(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             untrained.predict(["some text"])
 
+    def test_load_retrains_on_sklearn_version_mismatch(self):
+        import pickle
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bad_pkl = Path(tmpdir) / "old_sklearn_model.joblib"
+            with open(bad_pkl, "wb") as f:
+                pickle.dump({
+                    "pipeline": self.classifier.pipeline,
+                    "classes": self.classifier.classes_,
+                    "random_state": 42,
+                    "sklearn_version": "0.0.0-incompatible",
+                }, f)
+            reloaded = DocumentClassifier()
+            reloaded.load(bad_pkl)
+            self.assertTrue(reloaded.is_trained)
+            res = reloaded.predict_single("FACTURE N° INV-001 TOTAL TTC MAD")
+            self.assertEqual(res["predicted_class"], "INVOICE")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -8,8 +8,11 @@ import os
 import csv
 import json
 import pickle
+import warnings
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple, Union
+
+import sklearn
 
 import numpy as np
 import pandas as pd
@@ -196,19 +199,50 @@ class DocumentClassifier:
                 "pipeline": self.pipeline,
                 "classes": self.classes_,
                 "random_state": self.random_state,
+                "sklearn_version": sklearn.__version__,
             }, f)
-        print(f"  [Classifier] Saved model to: {target}")
+        print(f"  [Classifier] Saved model to: {target} (sklearn {sklearn.__version__})")
         return target
 
     def load(self, model_path: Optional[Union[str, Path]] = None):
-        """Load a trained pipeline from disk."""
+        """
+        Load a trained pipeline from disk.
+        If pickled under a different scikit-learn version or incompatible with runtime
+        sklearn (e.g., LogisticRegression.multi_class across 1.6 vs 1.9), automatically
+        retrains cleanly on training_labels.csv and refreshes the saved model.
+        """
         target = Path(model_path or DEFAULT_MODEL_PATH)
         if not target.exists():
             raise FileNotFoundError(f"Model file not found at: {target}")
-        with open(target, "wb") if False else open(target, "rb") as f:
-            data = pickle.load(f)
-        self.pipeline = data["pipeline"]
-        self.classes_ = data.get("classes", list(TRAINING_CLASSES))
-        self.random_state = data.get("random_state", 42)
-        print(f"  [Classifier] Loaded model from: {target}")
+
+        needs_retrain = False
+        try:
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                with open(target, "rb") as f:
+                    data = pickle.load(f)
+            saved_ver = data.get("sklearn_version")
+            if saved_ver and saved_ver != sklearn.__version__:
+                needs_retrain = True
+            elif any("InconsistentVersionWarning" in type(w.message).__name__ for w in caught):
+                needs_retrain = True
+            else:
+                self.pipeline = data["pipeline"]
+                self.classes_ = data.get("classes", list(TRAINING_CLASSES))
+                self.random_state = data.get("random_state", 42)
+                # Verify predict_proba compatibility (catches missing multi_class across sklearn versions)
+                self.pipeline.predict_proba(["FACTURE TEST MAD"])
+        except Exception:
+            needs_retrain = True
+
+        if needs_retrain:
+            print(
+                f"  [Classifier] Model at {target} incompatible with runtime sklearn "
+                f"{sklearn.__version__}; retraining cleanly from training_labels.csv..."
+            )
+            self._build_pipeline()
+            self.train(random_state=self.random_state)
+            self.save(target)
+        else:
+            print(f"  [Classifier] Loaded model from: {target}")
         return self
