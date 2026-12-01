@@ -11,9 +11,7 @@ from pathlib import Path
 from typing import Dict, Any, List
 
 from src.utils.config import (
-    EVAL_INVOICE_PDF_DIR, EVAL_INVOICE_IMG_DIR,
-    EVAL_BANK_PDF_DIR, EVAL_BANK_IMG_DIR,
-    EVAL_OTHER_DIR, EVAL_GROUND_TRUTH_DIR, EVAL_MANIFESTS_DIR,
+    get_dataset_paths,
     IMAGE_QUALITY_CLEAN, IMAGE_QUALITY_MODERATE,
     IMAGE_QUALITY_DEGRADED, IMAGE_QUALITY_UNREADABLE,
     INVOICE_PREFIX, BANK_PREFIX, OTHER_PREFIX,
@@ -35,10 +33,14 @@ def _ensure_dirs(*dirs):
 
 
 class EvaluationDatasetGenerator:
-    """Orchestrates generation of all evaluation documents, ground truths and manifests."""
+    """Orchestrates generation of all evaluation/dev documents, ground truths and manifests."""
 
-    def __init__(self, seed: int):
+    def __init__(self, seed: int, dataset: str = "eval"):
         self.seed = seed
+        self.dataset = dataset.strip().lower()
+        self.paths = get_dataset_paths(self.dataset)
+        self.id_prefix = self.paths["id_prefix"]
+        self.stmt_prefix = "STMT" if self.dataset == "eval" else "DEV-STMT"
         self.rng = random.Random(seed)
         self._all_invoices: List[Dict] = []
         self._all_statements: List[Dict] = []
@@ -46,26 +48,29 @@ class EvaluationDatasetGenerator:
         self._manifest_rows: List[Dict] = []
 
     def generate(self) -> Dict[str, Any]:
-        """Run the complete evaluation dataset generation pipeline."""
+        """Run the complete dataset generation pipeline into target directory."""
         _ensure_dirs(
-            EVAL_INVOICE_PDF_DIR, EVAL_INVOICE_IMG_DIR,
-            EVAL_BANK_PDF_DIR, EVAL_BANK_IMG_DIR,
-            EVAL_OTHER_DIR, EVAL_GROUND_TRUTH_DIR, EVAL_MANIFESTS_DIR,
+            self.paths["invoice_pdf_dir"], self.paths["invoice_img_dir"],
+            self.paths["bank_pdf_dir"], self.paths["bank_img_dir"],
+            self.paths["other_dir"], self.paths["ground_truth_dir"],
+            self.paths["manifests_dir"],
         )
 
-        print("[1/7] Generating invoice data...")
-        invoice_data = build_all_evaluation_invoices(self.seed)
+        print(f"[1/7] Generating invoice data (dataset={self.dataset}, seed={self.seed})...")
+        invoice_data = build_all_evaluation_invoices(self.seed, id_prefix=self.id_prefix)
         valid_invoices = invoice_data["valid"]
         inconsistent_invoices = invoice_data["inconsistent"]
         unreadable_invoices = invoice_data["unreadable"]
 
         print("[2/7] Generating bank statement data...")
-        statements, reconciliation_links = build_all_bank_statements(valid_invoices, self.seed)
+        statements, reconciliation_links = build_all_bank_statements(
+            valid_invoices, self.seed, stmt_prefix=self.stmt_prefix
+        )
         self._all_statements = statements
         self._reconciliation_links = reconciliation_links
 
         print("[3/7] Generating other documents...")
-        other_docs = build_all_other_documents(self.seed)
+        other_docs = build_all_other_documents(self.seed, id_prefix=self.id_prefix)
 
         print("[4/7] Generating PDFs...")
         self._generate_all_pdfs(valid_invoices, inconsistent_invoices, unreadable_invoices,
@@ -95,38 +100,41 @@ class EvaluationDatasetGenerator:
 
     def _generate_all_pdfs(self, valid, inconsistent, unreadable, statements, other_docs):
         """Generate all PDF files."""
+        inv_pdf_dir = self.paths["invoice_pdf_dir"]
+        bank_pdf_dir = self.paths["bank_pdf_dir"]
+        other_dir = self.paths["other_dir"]
 
         # Valid invoices
         for inv in valid:
-            pdf_path = Path(EVAL_INVOICE_PDF_DIR) / f"{inv['document_id']}.pdf"
+            pdf_path = inv_pdf_dir / f"{inv['document_id']}.pdf"
             generate_invoice_pdf(inv, pdf_path)
             inv["_pdf_path"] = str(pdf_path)
             print(f"  PDF: {pdf_path.name}")
 
         # Inconsistent invoices (render them so we can see the error)
         for inv in inconsistent:
-            pdf_path = Path(EVAL_INVOICE_PDF_DIR) / f"{inv['document_id']}.pdf"
+            pdf_path = inv_pdf_dir / f"{inv['document_id']}.pdf"
             generate_invoice_pdf(inv, pdf_path)
             inv["_pdf_path"] = str(pdf_path)
             print(f"  PDF: {pdf_path.name}")
 
         # Unreadable invoices (render then degrade)
         for inv in unreadable:
-            pdf_path = Path(EVAL_INVOICE_PDF_DIR) / f"{inv['document_id']}.pdf"
+            pdf_path = inv_pdf_dir / f"{inv['document_id']}.pdf"
             generate_invoice_pdf(inv, pdf_path)
             inv["_pdf_path"] = str(pdf_path)
             print(f"  PDF: {pdf_path.name}")
 
         # Bank statements
         for stmt in statements:
-            pdf_path = Path(EVAL_BANK_PDF_DIR) / f"{stmt['statement_id']}.pdf"
+            pdf_path = bank_pdf_dir / f"{stmt['statement_id']}.pdf"
             generate_bank_statement_pdf(stmt, pdf_path)
             stmt["_pdf_path"] = str(pdf_path)
             print(f"  PDF: {pdf_path.name}")
 
         # Other documents
         for doc in other_docs:
-            pdf_path = Path(EVAL_OTHER_DIR) / f"{doc['document_id']}.pdf"
+            pdf_path = other_dir / f"{doc['document_id']}.pdf"
             generate_other_document_pdf(doc, pdf_path)
             doc["_pdf_path"] = str(pdf_path)
             print(f"  PDF: {pdf_path.name}")
@@ -135,11 +143,14 @@ class EvaluationDatasetGenerator:
 
     def _generate_all_images(self, valid, inconsistent, unreadable, statements, other_docs):
         """Generate all image files from PDFs."""
+        inv_img_dir = self.paths["invoice_img_dir"]
+        bank_img_dir = self.paths["bank_img_dir"]
+        other_dir = self.paths["other_dir"]
 
         # Valid invoices — mixed quality
         for inv in valid:
             quality = assign_image_quality(inv, self.rng)
-            img_path = Path(EVAL_INVOICE_IMG_DIR) / f"{inv['document_id']}.jpg"
+            img_path = inv_img_dir / f"{inv['document_id']}.jpg"
             meta = generate_image_from_pdf(
                 Path(inv["_pdf_path"]), img_path, quality, rng=self.rng
             )
@@ -150,7 +161,7 @@ class EvaluationDatasetGenerator:
 
         # Inconsistent invoices — clean so error is visible
         for inv in inconsistent:
-            img_path = Path(EVAL_INVOICE_IMG_DIR) / f"{inv['document_id']}.jpg"
+            img_path = inv_img_dir / f"{inv['document_id']}.jpg"
             meta = generate_image_from_pdf(
                 Path(inv["_pdf_path"]), img_path, IMAGE_QUALITY_CLEAN, rng=self.rng
             )
@@ -160,7 +171,7 @@ class EvaluationDatasetGenerator:
 
         # Unreadable invoices — severely degraded
         for inv in unreadable:
-            img_path = Path(EVAL_INVOICE_IMG_DIR) / f"{inv['document_id']}.jpg"
+            img_path = inv_img_dir / f"{inv['document_id']}.jpg"
             meta = generate_image_from_pdf(
                 Path(inv["_pdf_path"]), img_path, IMAGE_QUALITY_UNREADABLE, rng=self.rng
             )
@@ -171,7 +182,7 @@ class EvaluationDatasetGenerator:
         # Bank statements — clean or moderate
         for stmt in statements:
             quality = IMAGE_QUALITY_CLEAN if self.rng.random() > 0.4 else IMAGE_QUALITY_MODERATE
-            img_path = Path(EVAL_BANK_IMG_DIR) / f"{stmt['statement_id']}.jpg"
+            img_path = bank_img_dir / f"{stmt['statement_id']}.jpg"
             meta = generate_image_from_pdf(
                 Path(stmt["_pdf_path"]), img_path, quality, rng=self.rng
             )
@@ -181,7 +192,7 @@ class EvaluationDatasetGenerator:
 
         # Other documents — clean
         for doc in other_docs:
-            img_path = Path(EVAL_OTHER_DIR) / f"{doc['document_id']}.jpg"
+            img_path = other_dir / f"{doc['document_id']}.jpg"
             meta = generate_image_from_pdf(
                 Path(doc["_pdf_path"]), img_path, IMAGE_QUALITY_CLEAN, rng=self.rng
             )
@@ -194,7 +205,7 @@ class EvaluationDatasetGenerator:
     def _write_ground_truths(self, valid, inconsistent, unreadable, statements,
                               reconciliation_links, other_docs):
         """Write all ground truth JSON files."""
-        gt_dir = Path(EVAL_GROUND_TRUTH_DIR)
+        gt_dir = self.paths["ground_truth_dir"]
 
         # 1. evaluation_invoices_ground_truth.json
         all_invoices = valid + inconsistent + unreadable + other_docs
@@ -335,7 +346,8 @@ class EvaluationDatasetGenerator:
             })
 
         # Write CSV
-        manifest_path = Path(EVAL_MANIFESTS_DIR) / "evaluation_manifest.csv"
+        manifest_name = "evaluation_manifest.csv" if self.dataset == "eval" else "dev_manifest.csv"
+        manifest_path = Path(self.paths["manifests_dir"]) / manifest_name
         fieldnames = [
             "document_id", "pdf_filename", "image_filename", "document_type",
             "invoice_id", "statement_id", "expected_class", "expected_validity",

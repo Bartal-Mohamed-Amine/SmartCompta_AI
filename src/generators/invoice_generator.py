@@ -196,6 +196,7 @@ def generate_valid_invoice(
     template_id: int,
     rng: random.Random,
     extra_fields: Optional[Dict] = None,
+    id_prefix: str = "EVAL",
 ) -> Dict[str, Any]:
     """
     Generate one valid invoice with correct arithmetic.
@@ -223,7 +224,7 @@ def generate_valid_invoice(
     vat_amount = compute_vat_amount(total_ht, vat_rate)
     total_ttc = compute_total_ttc(total_ht, vat_amount)
 
-    doc_id = make_invoice_id(supplier["code"], invoice_number)
+    doc_id = make_invoice_id(supplier["code"], invoice_number, prefix=id_prefix)
 
     # Payment reference (only when method is known)
     payment_reference = None
@@ -288,6 +289,7 @@ def generate_inconsistent_invoice(
     index: int,
     template_id: int,
     rng: random.Random,
+    id_prefix: str = "EVAL",
 ) -> Dict[str, Any]:
     """
     Generate an invoice with deliberate arithmetic errors.
@@ -308,7 +310,7 @@ def generate_inconsistent_invoice(
     correct_vat = compute_vat_amount(total_ht, vat_rate)
     correct_ttc = compute_total_ttc(total_ht, correct_vat)
 
-    doc_id = make_inconsistent_id(index + 1)
+    doc_id = make_inconsistent_id(index + 1, prefix=id_prefix)
 
     if error_type == "VAT_ERROR":
         # Wrong VAT amount, TTC derived from wrong VAT
@@ -371,6 +373,7 @@ def generate_unreadable_invoice_metadata(
     month: int,
     index: int,
     rng: random.Random,
+    id_prefix: str = "EVAL",
 ) -> Dict[str, Any]:
     """
     Generate metadata for an invoice that will be rendered unreadable.
@@ -390,7 +393,7 @@ def generate_unreadable_invoice_metadata(
     vat_amount = compute_vat_amount(total_ht, vat_rate)
     total_ttc = compute_total_ttc(total_ht, vat_amount)
 
-    doc_id = make_unreadable_id(index + 1)
+    doc_id = make_unreadable_id(index + 1, prefix=id_prefix)
 
     return {
         "document_id": doc_id,
@@ -422,9 +425,9 @@ def generate_unreadable_invoice_metadata(
     }
 
 
-def build_all_evaluation_invoices(seed: int) -> Dict[str, Any]:
+def build_all_evaluation_invoices(seed: int, id_prefix: str = "EVAL") -> Dict[str, Any]:
     """
-    Build all 24 evaluation invoice/document records (data only, no PDFs yet).
+    Build all 24 evaluation/dev invoice/document records (data only, no PDFs yet).
     Returns dict with 'valid', 'inconsistent', 'unreadable' lists.
     """
     _registry.clear()
@@ -476,6 +479,7 @@ def build_all_evaluation_invoices(seed: int) -> Dict[str, Any]:
             scenario_tag=scenario,
             template_id=tmpl,
             rng=rng,
+            id_prefix=id_prefix,
         )
         valid_invoices.append(inv)
 
@@ -492,6 +496,7 @@ def build_all_evaluation_invoices(seed: int) -> Dict[str, Any]:
             index=i,
             template_id=(i % 4) + 1,
             rng=rng,
+            id_prefix=id_prefix,
         )
         inconsistent_invoices.append(inv)
 
@@ -506,6 +511,7 @@ def build_all_evaluation_invoices(seed: int) -> Dict[str, Any]:
             month=m["month"],
             index=i,
             rng=rng,
+            id_prefix=id_prefix,
         )
         unreadable_invoices.append(inv)
 

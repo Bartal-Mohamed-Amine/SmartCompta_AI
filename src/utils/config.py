@@ -12,6 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 # ─── Data Directories ────────────────────────────────────────────────────────
 DATA_DIR = PROJECT_ROOT / "data"
 EVAL_DIR = DATA_DIR / "evaluation"
+DEV_DIR = DATA_DIR / "dev"
 TRAIN_DIR = DATA_DIR / "training"
 EXPORTS_DIR = DATA_DIR / "exports"
 REPORTS_DIR = PROJECT_ROOT / "reports"
@@ -30,6 +31,37 @@ TRAIN_MANIFESTS_DIR = TRAIN_DIR / "manifests"
 
 # ─── Randomness ───────────────────────────────────────────────────────────────
 DEFAULT_SEED = 42
+DEV_SEED = 2027
+
+
+def get_dataset_paths(dataset: str = "eval") -> dict:
+    """
+    Return all directory and mapping paths for 'eval' (default) or 'dev'.
+    """
+    ds = dataset.strip().lower()
+    if ds == "eval":
+        base = EVAL_DIR
+        prefix = "EVAL"
+    elif ds == "dev":
+        base = DEV_DIR
+        prefix = "DEV"
+    else:
+        raise ValueError(f"Unsupported dataset split: {dataset!r}. Must be 'eval' or 'dev'.")
+
+    return {
+        "dataset": ds,
+        "id_prefix": prefix,
+        "base_dir": base,
+        "invoice_pdf_dir": base / "invoices" / "pdf",
+        "invoice_img_dir": base / "invoices" / "images",
+        "bank_pdf_dir": base / "bank_statements" / "pdf",
+        "bank_img_dir": base / "bank_statements" / "images",
+        "other_dir": base / "other_documents",
+        "ground_truth_dir": base / "ground_truth",
+        "manifests_dir": base / "manifests",
+        "anonymized_dir": base / "anonymized_cases",
+        "mapping_file": base / "ground_truth" / "anonymized_mapping.json",
+    }
 
 # ─── Currency & Locale ───────────────────────────────────────────────────────
 CURRENCY = "MAD"

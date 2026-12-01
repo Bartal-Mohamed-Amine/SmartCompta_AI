@@ -1,0 +1,184 @@
+[
+  {
+    "invoice_id": "DEV-INV-TECHMA-TEC-202601-2303",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-01-0001"
+    ],
+    "expected_status": "MATCHED",
+    "expected_paid_amount": "16548.51",
+    "expected_remaining_amount": "0.00",
+    "explanation": "Virement correspondant exactement au montant TTC.",
+    "confidence_or_review_reason": "HIGH"
+  },
+  {
+    "invoice_id": "DEV-INV-IMPRES-IMP-202602-7533",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-03-0001"
+    ],
+    "expected_status": "MATCHED",
+    "expected_paid_amount": "18363.73",
+    "expected_remaining_amount": "0.00",
+    "explanation": "Virement correspondant exactement au montant TTC.",
+    "confidence_or_review_reason": "HIGH"
+  },
+  {
+    "invoice_id": "DEV-INV-LOGIS-LOG-202603-6597",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-03-0002"
+    ],
+    "expected_status": "MATCHED",
+    "expected_paid_amount": "14004.08",
+    "expected_remaining_amount": "0.00",
+    "explanation": "Virement correspondant exactement au montant TTC.",
+    "confidence_or_review_reason": "HIGH"
+  },
+  {
+    "invoice_id": "DEV-INV-NETPRO-NET-202604-6670",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-04-0001"
+    ],
+    "expected_status": "MATCHED",
+    "expected_paid_amount": "25533.08",
+    "expected_remaining_amount": "0.00",
+    "explanation": "Virement correspondant exactement au montant TTC.",
+    "confidence_or_review_reason": "HIGH"
+  },
+  {
+    "invoice_id": "DEV-INV-PROFORM-PRO-202601-7125",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-02-0001"
+    ],
+    "expected_status": "PARTIALLY_MATCHED",
+    "expected_paid_amount": "12588.22",
+    "expected_remaining_amount": "12588.22",
+    "explanation": "Paiement partiel: 12588.22 MAD réglés sur 25176.44 MAD.",
+    "confidence_or_review_reason": "MEDIUM"
+  },
+  {
+    "invoice_id": "DEV-INV-ELECMAR-ELE-202602-7320",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-02-0002"
+    ],
+    "expected_status": "PARTIALLY_MATCHED",
+    "expected_paid_amount": "14972.24",
+    "expected_remaining_amount": "9981.49",
+    "explanation": "Paiement partiel: 14972.24 MAD réglés sur 24953.73 MAD.",
+    "confidence_or_review_reason": "MEDIUM"
+  },
+  {
+    "invoice_id": "DEV-INV-CONSULT-CON-202603-4765",
+    "related_transaction_ids": [],
+    "expected_status": "UNMATCHED",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "7412.16",
+    "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+    "confidence_or_review_reason": "HIGH"
+  },
+  {
+    "invoice_id": "DEV-INV-MEDIAG-MED-202604-2982",
+    "related_transaction_ids": [],
+    "expected_status": "UNMATCHED",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "30155.44",
+    "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+    "confidence_or_review_reason": "HIGH"
+  },
+  {
+    "invoice_id": "DEV-INV-FOURN9-FOU-202601-8903",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-01-0002"
+    ],
+    "expected_status": "MANUAL_REVIEW",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "56141.26",
+    "explanation": "Description bancaire ambiguë, impossible d'identifier le fournisseur avec certitude.",
+    "confidence_or_review_reason": "Description insuffisante pour match automatique."
+  },
+  {
+    "invoice_id": "DEV-INV-VERDE-VER-202602-8887",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-03-0003"
+    ],
+    "expected_status": "MANUAL_REVIEW",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "31098.18",
+    "explanation": "Description bancaire ambiguë, impossible d'identifier le fournisseur avec certitude.",
+    "confidence_or_review_reason": "Description insuffisante pour match automatique."
+  },
+  {
+    "invoice_id": "DEV-INV-TECHMA-TEC-202603-8021",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-03-0004"
+    ],
+    "expected_status": "MANUAL_REVIEW",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "9483.77",
+    "explanation": "Virement groupé couvrant plusieurs factures: allocation incertaine.",
+    "confidence_or_review_reason": "Paiement groupé, répartition manuelle requise."
+  },
+  {
+    "invoice_id": "DEV-INV-IMPRES-IMP-202604-5434",
+    "related_transaction_ids": [
+      "TXN-DEV-STMT-2026-03-0004"
+    ],
+    "expected_status": "MANUAL_REVIEW",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "91885.58",
+    "explanation": "Virement groupé couvrant plusieurs factures: allocation incertaine.",
+    "confidence_or_review_reason": "Paiement groupé, répartition manuelle requise."
+  },
+  {
+    "invoice_id": "DEV-INV-LOGIS-LOG-202601-5762",
+    "related_transaction_ids": [],
+    "expected_status": "NOT_APPLICABLE",
+    "expected_paid_amount": "4135.59",
+    "expected_remaining_amount": "0.00",
+    "explanation": "Paiement en espèces déclaré sur la facture. Aucune transaction bancaire attendue.",
+    "confidence_or_review_reason": "Méthode de paiement explicite: CASH"
+  },
+  {
+    "invoice_id": "DEV-INV-NETPRO-NET-202602-6867",
+    "related_transaction_ids": [],
+    "expected_status": "NOT_APPLICABLE",
+    "expected_paid_amount": "51937.58",
+    "expected_remaining_amount": "0.00",
+    "explanation": "Paiement en espèces déclaré sur la facture. Aucune transaction bancaire attendue.",
+    "confidence_or_review_reason": "Méthode de paiement explicite: CASH"
+  },
+  {
+    "invoice_id": "DEV-INV-PROFORM-PRO-202603-2415",
+    "related_transaction_ids": [],
+    "expected_status": "MANUAL_REVIEW",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "5689.79",
+    "explanation": "Méthode de paiement indiquée (virement/chèque) mais aucune transaction correspondante.",
+    "confidence_or_review_reason": "Méthode connue mais transaction absente."
+  },
+  {
+    "invoice_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+    "related_transaction_ids": [],
+    "expected_status": "MANUAL_REVIEW",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "54917.92",
+    "explanation": "Méthode de paiement indiquée (virement/chèque) mais aucune transaction correspondante.",
+    "confidence_or_review_reason": "Méthode connue mais transaction absente."
+  },
+  {
+    "invoice_id": "DEV-INV-CONSULT-CON-202601-5119",
+    "related_transaction_ids": [],
+    "expected_status": "UNMATCHED",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "58253.04",
+    "explanation": "Transactions leurres détectées mais non valides: montant similaire sans référence fournisseur.",
+    "confidence_or_review_reason": "HIGH"
+  },
+  {
+    "invoice_id": "DEV-INV-MEDIAG-MED-202602-3390",
+    "related_transaction_ids": [],
+    "expected_status": "UNMATCHED",
+    "expected_paid_amount": "0.00",
+    "expected_remaining_amount": "19600.78",
+    "explanation": "Transactions leurres détectées mais non valides: montant similaire sans référence fournisseur.",
+    "confidence_or_review_reason": "HIGH"
+  }
+]

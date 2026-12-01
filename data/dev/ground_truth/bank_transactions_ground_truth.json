@@ -1,0 +1,440 @@
+[
+  {
+    "statement_id": "DEV-STMT-2026-01",
+    "statement_number": "DEV-STMT-2026-01-001",
+    "bank_name": "BANQUE MAGHRÉBIA FINANCES",
+    "account_holder": "SOCIÉTÉ ALMADAR COMMERCE",
+    "account_id": "MA40 0030 0100 0000 1234 5678 900",
+    "swift": "BMAFMACX",
+    "currency": "MAD",
+    "period_start": "2026-01-01",
+    "period_end": "2026-01-31",
+    "opening_balance": "125000.00",
+    "closing_balance": "178386.23",
+    "template_id": 1,
+    "transactions": [
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-01-0003",
+        "transaction_date": "2026-01-02",
+        "value_date": "2026-01-02",
+        "description": "VIREMENT RECU CLI944",
+        "debit": "0.00",
+        "credit": "44086.00",
+        "balance_after_transaction": "169086.00",
+        "reference": "CLI944",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-01-0001",
+        "transaction_date": "2026-01-10",
+        "value_date": "2026-01-10",
+        "description": "VIR SEPA 125433 REGLEMENT FACT VIR-84C563",
+        "debit": "16548.51",
+        "credit": "0.00",
+        "balance_after_transaction": "152537.49",
+        "reference": "VIR-84C563",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-01-0004",
+        "transaction_date": "2026-01-17",
+        "value_date": "2026-01-17",
+        "description": "VERSEMENT CLIENT CLI479",
+        "debit": "0.00",
+        "credit": "49478.00",
+        "balance_after_transaction": "202015.49",
+        "reference": "CLI479",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-01-0002",
+        "transaction_date": "2026-01-18",
+        "value_date": "2026-01-19",
+        "description": "VIR SEPA VIR8903",
+        "debit": "56141.26",
+        "credit": "0.00",
+        "balance_after_transaction": "145874.23",
+        "reference": "VIR8903",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-01-0006",
+        "transaction_date": "2026-01-18",
+        "value_date": "2026-01-19",
+        "description": "REGLEMENT CLIENT CLI478",
+        "debit": "0.00",
+        "credit": "21886.00",
+        "balance_after_transaction": "167760.23",
+        "reference": "CLI478",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-01-0005",
+        "transaction_date": "2026-01-19",
+        "value_date": "2026-01-21",
+        "description": "REGLEMENT CLIENT CLI105",
+        "debit": "0.00",
+        "credit": "11165.00",
+        "balance_after_transaction": "178925.23",
+        "reference": "CLI105",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-01-0007",
+        "transaction_date": "2026-01-24",
+        "value_date": "2026-01-25",
+        "description": "FRAIS BANCAIRES JAN 2026",
+        "debit": "539.00",
+        "credit": "0.00",
+        "balance_after_transaction": "178386.23",
+        "reference": "",
+        "is_supplier_payment": true
+      }
+    ]
+  },
+  {
+    "statement_id": "DEV-STMT-2026-02",
+    "statement_number": "DEV-STMT-2026-02-001",
+    "bank_name": "BANQUE MAGHRÉBIA FINANCES",
+    "account_holder": "SOCIÉTÉ ALMADAR COMMERCE",
+    "account_id": "MA40 0030 0100 0000 1234 5678 900",
+    "swift": "BMAFMACX",
+    "currency": "MAD",
+    "period_start": "2026-02-01",
+    "period_end": "2026-02-28",
+    "opening_balance": "178386.23",
+    "closing_balance": "262385.95",
+    "template_id": 2,
+    "transactions": [
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0008",
+        "transaction_date": "2026-02-09",
+        "value_date": "2026-02-10",
+        "description": "VERSEMENT CLIENT CLI123",
+        "debit": "0.00",
+        "credit": "32009.00",
+        "balance_after_transaction": "210395.23",
+        "reference": "CLI123",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0006",
+        "transaction_date": "2026-02-10",
+        "value_date": "2026-02-12",
+        "description": "VERSEMENT CLIENT CLI421",
+        "debit": "0.00",
+        "credit": "52512.00",
+        "balance_after_transaction": "262907.23",
+        "reference": "CLI421",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0003",
+        "transaction_date": "2026-02-11",
+        "value_date": "2026-02-12",
+        "description": "VIR SEPA FOURNISSEUR-TIERS DCY9505",
+        "debit": "58495.04",
+        "credit": "0.00",
+        "balance_after_transaction": "204412.19",
+        "reference": "DCY9505",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0010",
+        "transaction_date": "2026-02-11",
+        "value_date": "2026-02-13",
+        "description": "VIREMENT RECU CLI566",
+        "debit": "0.00",
+        "credit": "40289.00",
+        "balance_after_transaction": "244701.19",
+        "reference": "CLI566",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0009",
+        "transaction_date": "2026-02-16",
+        "value_date": "2026-02-17",
+        "description": "VIREMENT RECU CLI216",
+        "debit": "0.00",
+        "credit": "24699.00",
+        "balance_after_transaction": "269400.19",
+        "reference": "CLI216",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0001",
+        "transaction_date": "2026-02-17",
+        "value_date": "2026-02-19",
+        "description": "VIR FOURNISSEUR 156789 PAIEMENT PARTIEL PART7125",
+        "debit": "12588.22",
+        "credit": "0.00",
+        "balance_after_transaction": "256811.97",
+        "reference": "PART7125",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0011",
+        "transaction_date": "2026-02-17",
+        "value_date": "2026-02-19",
+        "description": "FRAIS BANCAIRES FEV 2026",
+        "debit": "303.00",
+        "credit": "0.00",
+        "balance_after_transaction": "256508.97",
+        "reference": "",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0005",
+        "transaction_date": "2026-02-21",
+        "value_date": "2026-02-22",
+        "description": "REGLEMENT CLIENT CLI273",
+        "debit": "0.00",
+        "credit": "22731.00",
+        "balance_after_transaction": "279239.97",
+        "reference": "CLI273",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0007",
+        "transaction_date": "2026-02-21",
+        "value_date": "2026-02-21",
+        "description": "VIREMENT RECU CLI106",
+        "debit": "0.00",
+        "credit": "17559.00",
+        "balance_after_transaction": "296798.97",
+        "reference": "CLI106",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0004",
+        "transaction_date": "2026-02-25",
+        "value_date": "2026-02-25",
+        "description": "VIR SEPA FOURNISSEUR-TIERS DCY7024",
+        "debit": "19440.78",
+        "credit": "0.00",
+        "balance_after_transaction": "277358.19",
+        "reference": "DCY7024",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-02-0002",
+        "transaction_date": "2026-02-26",
+        "value_date": "2026-02-26",
+        "description": "VIR FOURNISSEUR 234098 PAIEMENT PARTIEL PART7320",
+        "debit": "14972.24",
+        "credit": "0.00",
+        "balance_after_transaction": "262385.95",
+        "reference": "PART7320",
+        "is_supplier_payment": true
+      }
+    ]
+  },
+  {
+    "statement_id": "DEV-STMT-2026-03",
+    "statement_number": "DEV-STMT-2026-03-001",
+    "bank_name": "BANQUE MAGHRÉBIA FINANCES",
+    "account_holder": "SOCIÉTÉ ALMADAR COMMERCE",
+    "account_id": "MA40 0030 0100 0000 1234 5678 900",
+    "swift": "BMAFMACX",
+    "currency": "MAD",
+    "period_start": "2026-03-01",
+    "period_end": "2026-03-31",
+    "opening_balance": "262385.95",
+    "closing_balance": "207494.61",
+    "template_id": 1,
+    "transactions": [
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0001",
+        "transaction_date": "2026-03-07",
+        "value_date": "2026-03-07",
+        "description": "VIR SEPA 098712 REGLEMENT FACT VIR-E2DFE4",
+        "debit": "18363.73",
+        "credit": "0.00",
+        "balance_after_transaction": "244022.22",
+        "reference": "VIR-E2DFE4",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0003",
+        "transaction_date": "2026-03-09",
+        "value_date": "2026-03-11",
+        "description": "VIR SEPA VIR8887",
+        "debit": "31098.18",
+        "credit": "0.00",
+        "balance_after_transaction": "212924.04",
+        "reference": "VIR8887",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0007",
+        "transaction_date": "2026-03-10",
+        "value_date": "2026-03-11",
+        "description": "REGLEMENT CLIENT CLI793",
+        "debit": "0.00",
+        "credit": "9937.00",
+        "balance_after_transaction": "222861.04",
+        "reference": "CLI793",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0002",
+        "transaction_date": "2026-03-12",
+        "value_date": "2026-03-14",
+        "description": "VIR SEPA 204561 REGLEMENT FACT VIR-5322EE",
+        "debit": "14004.08",
+        "credit": "0.00",
+        "balance_after_transaction": "208856.96",
+        "reference": "VIR-5322EE",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0008",
+        "transaction_date": "2026-03-13",
+        "value_date": "2026-03-15",
+        "description": "FRAIS BANCAIRES MAR 2026",
+        "debit": "259.00",
+        "credit": "0.00",
+        "balance_after_transaction": "208597.96",
+        "reference": "",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0005",
+        "transaction_date": "2026-03-19",
+        "value_date": "2026-03-20",
+        "description": "VIREMENT RECU CLI246",
+        "debit": "0.00",
+        "credit": "26818.00",
+        "balance_after_transaction": "235415.96",
+        "reference": "CLI246",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0004",
+        "transaction_date": "2026-03-21",
+        "value_date": "2026-03-22",
+        "description": "VIREMENT GROUPE FOURNISSEURS GRPVIR7928",
+        "debit": "101369.35",
+        "credit": "0.00",
+        "balance_after_transaction": "134046.61",
+        "reference": "GRPVIR7928",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-03-0006",
+        "transaction_date": "2026-03-24",
+        "value_date": "2026-03-24",
+        "description": "VERSEMENT CLIENT CLI814",
+        "debit": "0.00",
+        "credit": "73448.00",
+        "balance_after_transaction": "207494.61",
+        "reference": "CLI814",
+        "is_supplier_payment": false
+      }
+    ]
+  },
+  {
+    "statement_id": "DEV-STMT-2026-04",
+    "statement_number": "DEV-STMT-2026-04-001",
+    "bank_name": "BANQUE MAGHRÉBIA FINANCES",
+    "account_holder": "SOCIÉTÉ ALMADAR COMMERCE",
+    "account_id": "MA40 0030 0100 0000 1234 5678 900",
+    "swift": "BMAFMACX",
+    "currency": "MAD",
+    "period_start": "2026-04-01",
+    "period_end": "2026-04-30",
+    "opening_balance": "207494.61",
+    "closing_balance": "463622.53",
+    "template_id": 2,
+    "transactions": [
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0006",
+        "transaction_date": "2026-04-15",
+        "value_date": "2026-04-17",
+        "description": "REGLEMENT CLIENT CLI119",
+        "debit": "0.00",
+        "credit": "16633.00",
+        "balance_after_transaction": "224127.61",
+        "reference": "CLI119",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0008",
+        "transaction_date": "2026-04-17",
+        "value_date": "2026-04-18",
+        "description": "FRAIS BANCAIRES AVR 2026",
+        "debit": "592.00",
+        "credit": "0.00",
+        "balance_after_transaction": "223535.61",
+        "reference": "",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0005",
+        "transaction_date": "2026-04-18",
+        "value_date": "2026-04-18",
+        "description": "REGLEMENT CLIENT CLI589",
+        "debit": "0.00",
+        "credit": "55138.00",
+        "balance_after_transaction": "278673.61",
+        "reference": "CLI589",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0002",
+        "transaction_date": "2026-04-22",
+        "value_date": "2026-04-23",
+        "description": "VIREMENT RECU CLI853",
+        "debit": "0.00",
+        "credit": "68267.00",
+        "balance_after_transaction": "346940.61",
+        "reference": "CLI853",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0007",
+        "transaction_date": "2026-04-24",
+        "value_date": "2026-04-25",
+        "description": "VIREMENT RECU CLI337",
+        "debit": "0.00",
+        "credit": "56997.00",
+        "balance_after_transaction": "403937.61",
+        "reference": "CLI337",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0003",
+        "transaction_date": "2026-04-25",
+        "value_date": "2026-04-27",
+        "description": "VIREMENT RECU CLI548",
+        "debit": "0.00",
+        "credit": "35675.00",
+        "balance_after_transaction": "439612.61",
+        "reference": "CLI548",
+        "is_supplier_payment": false
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0001",
+        "transaction_date": "2026-04-28",
+        "value_date": "2026-04-29",
+        "description": "VIR SEPA 187234 REGLEMENT FACT REF6670",
+        "debit": "25533.08",
+        "credit": "0.00",
+        "balance_after_transaction": "414079.53",
+        "reference": "REF6670",
+        "is_supplier_payment": true
+      },
+      {
+        "transaction_id": "TXN-DEV-STMT-2026-04-0004",
+        "transaction_date": "2026-04-29",
+        "value_date": "2026-04-29",
+        "description": "VIREMENT RECU CLI998",
+        "debit": "0.00",
+        "credit": "49543.00",
+        "balance_after_transaction": "463622.53",
+        "reference": "CLI998",
+        "is_supplier_payment": false
+      }
+    ]
+  }
+]

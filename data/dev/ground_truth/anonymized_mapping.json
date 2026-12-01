@@ -1,0 +1,194 @@
+{
+  "case_01": {
+    "document_id": "DEV-INV-TECHMA-TEC-202601-2303",
+    "original_filename": "DEV-INV-TECHMA-TEC-202601-2303.pdf",
+    "anonymized_filename": "case_01.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_02": {
+    "document_id": "DEV-INV-IMPRES-IMP-202602-7533",
+    "original_filename": "DEV-INV-IMPRES-IMP-202602-7533.pdf",
+    "anonymized_filename": "case_02.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_03": {
+    "document_id": "DEV-INV-LOGIS-LOG-202603-6597",
+    "original_filename": "DEV-INV-LOGIS-LOG-202603-6597.pdf",
+    "anonymized_filename": "case_03.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_04": {
+    "document_id": "DEV-INV-NETPRO-NET-202604-6670",
+    "original_filename": "DEV-INV-NETPRO-NET-202604-6670.pdf",
+    "anonymized_filename": "case_04.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "EXACT_MATCH"
+  },
+  "case_05": {
+    "document_id": "DEV-INV-PROFORM-PRO-202601-7125",
+    "original_filename": "DEV-INV-PROFORM-PRO-202601-7125.pdf",
+    "anonymized_filename": "case_05.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "PARTIAL_MATCH"
+  },
+  "case_06": {
+    "document_id": "DEV-INV-ELECMAR-ELE-202602-7320",
+    "original_filename": "DEV-INV-ELECMAR-ELE-202602-7320.pdf",
+    "anonymized_filename": "case_06.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "PARTIAL_MATCH"
+  },
+  "case_07": {
+    "document_id": "DEV-INV-CONSULT-CON-202603-4765",
+    "original_filename": "DEV-INV-CONSULT-CON-202603-4765.pdf",
+    "anonymized_filename": "case_07.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "NO_PAYMENT"
+  },
+  "case_08": {
+    "document_id": "DEV-INV-MEDIAG-MED-202604-2982",
+    "original_filename": "DEV-INV-MEDIAG-MED-202604-2982.pdf",
+    "anonymized_filename": "case_08.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "NO_PAYMENT"
+  },
+  "case_09": {
+    "document_id": "DEV-INV-FOURN9-FOU-202601-8903",
+    "original_filename": "DEV-INV-FOURN9-FOU-202601-8903.pdf",
+    "anonymized_filename": "case_09.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "AMBIGUOUS"
+  },
+  "case_10": {
+    "document_id": "DEV-INV-VERDE-VER-202602-8887",
+    "original_filename": "DEV-INV-VERDE-VER-202602-8887.pdf",
+    "anonymized_filename": "case_10.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "AMBIGUOUS"
+  },
+  "case_11": {
+    "document_id": "DEV-INV-TECHMA-TEC-202603-8021",
+    "original_filename": "DEV-INV-TECHMA-TEC-202603-8021.pdf",
+    "anonymized_filename": "case_11.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "GROUPED_PAYMENT"
+  },
+  "case_12": {
+    "document_id": "DEV-INV-IMPRES-IMP-202604-5434",
+    "original_filename": "DEV-INV-IMPRES-IMP-202604-5434.pdf",
+    "anonymized_filename": "case_12.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "GROUPED_PAYMENT"
+  },
+  "case_13": {
+    "document_id": "DEV-INV-LOGIS-LOG-202601-5762",
+    "original_filename": "DEV-INV-LOGIS-LOG-202601-5762.pdf",
+    "anonymized_filename": "case_13.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "CASH_PAYMENT"
+  },
+  "case_14": {
+    "document_id": "DEV-INV-NETPRO-NET-202602-6867",
+    "original_filename": "DEV-INV-NETPRO-NET-202602-6867.pdf",
+    "anonymized_filename": "case_14.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "CASH_PAYMENT"
+  },
+  "case_15": {
+    "document_id": "DEV-INV-PROFORM-PRO-202603-2415",
+    "original_filename": "DEV-INV-PROFORM-PRO-202603-2415.pdf",
+    "anonymized_filename": "case_15.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "METHOD_NO_TRANSACTION"
+  },
+  "case_16": {
+    "document_id": "DEV-INV-ELECMAR-ELE-202604-4487",
+    "original_filename": "DEV-INV-ELECMAR-ELE-202604-4487.pdf",
+    "anonymized_filename": "case_16.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "METHOD_NO_TRANSACTION"
+  },
+  "case_17": {
+    "document_id": "DEV-INV-CONSULT-CON-202601-5119",
+    "original_filename": "DEV-INV-CONSULT-CON-202601-5119.pdf",
+    "anonymized_filename": "case_17.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "DECOY_ONLY"
+  },
+  "case_18": {
+    "document_id": "DEV-INV-MEDIAG-MED-202602-3390",
+    "original_filename": "DEV-INV-MEDIAG-MED-202602-3390.pdf",
+    "anonymized_filename": "case_18.pdf",
+    "is_valid": true,
+    "validity_reason": "OK",
+    "scenario_tag": "DECOY_ONLY"
+  },
+  "case_19": {
+    "document_id": "DEV-INCONS-001",
+    "original_filename": "DEV-INCONS-001.pdf",
+    "anonymized_filename": "case_19.pdf",
+    "is_valid": false,
+    "validity_reason": "ARITHMETIC_ERROR:VAT_ERROR",
+    "scenario_tag": "INVALID_INCONSISTENT"
+  },
+  "case_20": {
+    "document_id": "DEV-INCONS-002",
+    "original_filename": "DEV-INCONS-002.pdf",
+    "anonymized_filename": "case_20.pdf",
+    "is_valid": false,
+    "validity_reason": "ARITHMETIC_ERROR:TTC_ERROR",
+    "scenario_tag": "INVALID_INCONSISTENT"
+  },
+  "case_21": {
+    "document_id": "DEV-UNREAD-001",
+    "original_filename": "DEV-UNREAD-001.jpg",
+    "anonymized_filename": "case_21.jpg",
+    "is_valid": false,
+    "validity_reason": "UNREADABLE",
+    "scenario_tag": "INVALID_UNREADABLE"
+  },
+  "case_22": {
+    "document_id": "DEV-UNREAD-002",
+    "original_filename": "DEV-UNREAD-002.jpg",
+    "anonymized_filename": "case_22.jpg",
+    "is_valid": false,
+    "validity_reason": "UNREADABLE",
+    "scenario_tag": "INVALID_UNREADABLE"
+  },
+  "case_23": {
+    "document_id": "DEV-OTHER-DEVIS-001",
+    "original_filename": "DEV-OTHER-DEVIS-001.pdf",
+    "anonymized_filename": "case_23.pdf",
+    "is_valid": false,
+    "validity_reason": "NON_ACCOUNTING_DOCUMENT:QUOTATION",
+    "scenario_tag": "INVALID_NON_ACCOUNTING"
+  },
+  "case_24": {
+    "document_id": "DEV-OTHER-BL-002",
+    "original_filename": "DEV-OTHER-BL-002.pdf",
+    "anonymized_filename": "case_24.pdf",
+    "is_valid": false,
+    "validity_reason": "NON_ACCOUNTING_DOCUMENT:DELIVERY_NOTE",
+    "scenario_tag": "INVALID_NON_ACCOUNTING"
+  }
+}

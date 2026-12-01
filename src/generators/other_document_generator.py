@@ -15,10 +15,10 @@ from src.accounting.invoice_rules import round2, compute_total_ht, compute_vat_a
 from src.generators.invoice_generator import SUPPLIERS, INVOICE_LINES, CUSTOMER_INFO, _random_date_in_month
 
 
-def generate_quotation(index: int, rng: random.Random) -> Dict[str, Any]:
+def generate_quotation(index: int, rng: random.Random, id_prefix: str = "EVAL") -> Dict[str, Any]:
     """Generate a supplier quotation (devis) — not an invoice."""
     supplier = SUPPLIERS[index % len(SUPPLIERS)]
-    year, month = 2026, random.choice([1, 2, 3, 4])
+    year, month = 2026, rng.choice([1, 2, 3, 4])
     doc_date = _random_date_in_month(year, month, rng)
     valid_until = doc_date + timedelta(days=30)
     quote_num = f"DEV-{supplier['code'][:3]}-{year}{month:02d}-{rng.randint(100, 999)}"
@@ -31,7 +31,7 @@ def generate_quotation(index: int, rng: random.Random) -> Dict[str, Any]:
     vat_amount = round2(total_ht * vat_rate)
     total_ttc = round2(total_ht + vat_amount)
 
-    doc_id = make_other_doc_id("DEVIS", index + 1)
+    doc_id = make_other_doc_id("DEVIS", index + 1, prefix=id_prefix)
 
     return {
         "document_id": doc_id,
@@ -60,10 +60,10 @@ def generate_quotation(index: int, rng: random.Random) -> Dict[str, Any]:
     }
 
 
-def generate_delivery_note(index: int, rng: random.Random) -> Dict[str, Any]:
+def generate_delivery_note(index: int, rng: random.Random, id_prefix: str = "EVAL") -> Dict[str, Any]:
     """Generate a delivery note (bon de livraison) — not an invoice."""
     supplier = SUPPLIERS[(index + 3) % len(SUPPLIERS)]
-    year, month = 2026, random.choice([1, 2, 3, 4])
+    year, month = 2026, rng.choice([1, 2, 3, 4])
     doc_date = _random_date_in_month(year, month, rng)
     delivery_num = f"BL-{supplier['code'][:3]}-{year}{month:02d}-{rng.randint(100, 999)}"
     purchase_order = f"BC-{rng.randint(10000, 99999)}"
@@ -71,7 +71,7 @@ def generate_delivery_note(index: int, rng: random.Random) -> Dict[str, Any]:
     ld = rng.choice(INVOICE_LINES)
     qty = rng.randint(2, 20)
 
-    doc_id = make_other_doc_id("BL", index + 1)
+    doc_id = make_other_doc_id("BL", index + 1, prefix=id_prefix)
 
     return {
         "document_id": doc_id,
@@ -94,10 +94,10 @@ def generate_delivery_note(index: int, rng: random.Random) -> Dict[str, Any]:
     }
 
 
-def build_all_other_documents(seed: int) -> list:
-    """Build the 2 non-accounting documents for the evaluation set."""
+def build_all_other_documents(seed: int, id_prefix: str = "EVAL") -> list:
+    """Build the 2 non-accounting documents for the evaluation/dev set."""
     rng = random.Random(seed + 2000)
     return [
-        generate_quotation(0, rng),
-        generate_delivery_note(1, rng),
+        generate_quotation(0, rng, id_prefix=id_prefix),
+        generate_delivery_note(1, rng, id_prefix=id_prefix),
     ]

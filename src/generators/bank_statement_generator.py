@@ -124,6 +124,7 @@ def _random_date_in_month(year: int, month: int, rng: random.Random, exclude: se
 def build_all_bank_statements(
     valid_invoices: List[Dict[str, Any]],
     seed: int,
+    stmt_prefix: str = "STMT",
 ) -> List[Dict[str, Any]]:
     """
     Build four consecutive monthly bank statements that contain the
@@ -315,8 +316,8 @@ def build_all_bank_statements(
     for m_def in BANK_MONTHS:
         year, month = m_def["year"], m_def["month"]
         mk = f"{year}-{month:02d}"
-        stmt_id = make_bank_statement_id(year, month)
-        statement_number = f"STMT-{year}-{month:02d}-001"
+        stmt_id = make_bank_statement_id(year, month, prefix=stmt_prefix)
+        statement_number = f"{stmt_prefix}-{year}-{month:02d}-001"
 
         # Collect transactions for this month
         raw_txns = planned.get(mk, [])
