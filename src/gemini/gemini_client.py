@@ -71,24 +71,25 @@ def _load_env_file():
 class RateLimiter:
     """Rate limiter ensuring <= max_requests per window_seconds."""
 
-    def __init__(self, max_requests: int = 14, window_seconds: float = 60.0):
+    def __init__(self, max_requests: int = 10, window_seconds: float = 60.0, min_spacing: float = 6.2):
         self.max_requests = max_requests
         self.window_seconds = window_seconds
+        self.min_spacing = min_spacing
         self.timestamps: List[float] = []
 
     def wait_if_needed(self):
         now = time.time()
         self.timestamps = [t for t in self.timestamps if now - t < self.window_seconds]
         if len(self.timestamps) >= self.max_requests:
-            sleep_time = self.window_seconds - (now - self.timestamps[0]) + 0.5
+            sleep_time = self.window_seconds - (now - self.timestamps[0]) + 1.0
             if sleep_time > 0:
-                print(f"  [RateLimiter] Window limit ({self.max_requests} req/min) reached. Sleeping {sleep_time:.1f}s...")
+                print(f"  [RateLimiter] Window limit ({self.max_requests} req/{self.window_seconds:.0f}s) reached. Sleeping {sleep_time:.1f}s...")
                 time.sleep(sleep_time)
-        # Pace calls evenly (~4.2s gap) to stay safely under 15 req/min free tier
+        # Pace calls evenly to stay safely under free-tier RPM/TPM limits
         if self.timestamps:
             since_last = time.time() - self.timestamps[-1]
-            if since_last < 4.2:
-                time.sleep(4.2 - since_last)
+            if since_last < self.min_spacing:
+                time.sleep(self.min_spacing - since_last)
         self.timestamps.append(time.time())
 
 
@@ -121,7 +122,7 @@ class GeminiClient:
         self.cache_hit_count = 0
         self.failed_call_count = 0
         self.last_prompt_hash: Optional[str] = None
-        self.rate_limiter = RateLimiter(max_requests=14, window_seconds=60.0)
+        self.rate_limiter = RateLimiter(max_requests=10, window_seconds=60.0, min_spacing=6.2)
 
     def _load_cache(self) -> Dict[str, Dict[str, Any]]:
         if self.cache_file.exists():
@@ -230,7 +231,7 @@ class GeminiClient:
         raise GeminiAPIError("Failed to obtain a valid Gemini response in strict mode.")
 
     def _call_gemini_api_with_retry(
-        self, prompt: str, system_instruction: str, temperature: float, max_retries: int = 3
+        self, prompt: str, system_instruction: str, temperature: float, max_retries: int = 6
     ) -> str:
         """Call Gemini API with rate limiting and retry on transient 429/503 errors."""
         last_exc = None
@@ -244,15 +245,21 @@ class GeminiClient:
                 last_exc = e
                 status = e.response.status_code if e.response is not None else 0
                 if status in (429, 503) and attempt < max_retries - 1:
-                    wait_s = 15 * (attempt + 1)
-                    print(f"  [GeminiClient] HTTP {status} transient error; retrying in {wait_s}s...")
+                    retry_after = 0
+                    if e.response is not None:
+                        ra = e.response.headers.get("Retry-After")
+                        if ra and ra.isdigit():
+                            retry_after = int(ra)
+                    base_wait = 65 if status == 429 else 30 * (attempt + 1)
+                    wait_s = max(retry_after, min(base_wait, 120))
+                    print(f"  [GeminiClient] HTTP {status} transient error (attempt {attempt + 1}/{max_retries}); retrying in {wait_s}s...")
                     time.sleep(wait_s)
                     continue
                 raise
             except Exception as e:
                 last_exc = e
                 if attempt < max_retries - 1:
-                    time.sleep(5)
+                    time.sleep(10)
                     continue
                 raise
         raise last_exc
