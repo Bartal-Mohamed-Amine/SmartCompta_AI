@@ -2,7 +2,7 @@
 SmartCompta AI — Gemini API Client with Strict Mode and Disk Caching
 Handles LLM calls to Google Gemini with:
 - Zero-fakery strict mode (refuses mock/fallback responses by default)
-- Configurable model name via GEMINI_MODEL env var (default: gemini-3.5-flash)
+- Configurable model name via GEMINI_MODEL env var (default: gemini-3.5-flash-lite)
 - Loud failure on model-not-found (HTTP 404) or API failures
 - Disk-based persistent caching with provenance tags (source: "real" | "mock")
 - Rate limiting (<= 15 requests/minute)
@@ -22,7 +22,7 @@ from src.utils.config import DATA_DIR, PROJECT_ROOT
 
 CACHE_DIR = DATA_DIR / "cache"
 CACHE_FILE = CACHE_DIR / "gemini_cache.json"
-DEFAULT_GEMINI_MODEL = "gemini-3.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
 class GeminiError(Exception):
@@ -71,7 +71,7 @@ def _load_env_file():
 class RateLimiter:
     """Rate limiter ensuring <= max_requests per window_seconds."""
 
-    def __init__(self, max_requests: int = 10, window_seconds: float = 60.0, min_spacing: float = 6.2):
+    def __init__(self, max_requests: int = 12, window_seconds: float = 60.0, min_spacing: float = 4.8):
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self.min_spacing = min_spacing
@@ -122,7 +122,7 @@ class GeminiClient:
         self.cache_hit_count = 0
         self.failed_call_count = 0
         self.last_prompt_hash: Optional[str] = None
-        self.rate_limiter = RateLimiter(max_requests=10, window_seconds=60.0, min_spacing=6.2)
+        self.rate_limiter = RateLimiter(max_requests=12, window_seconds=60.0, min_spacing=4.8)
 
     def _load_cache(self) -> Dict[str, Dict[str, Any]]:
         if self.cache_file.exists():
@@ -244,6 +244,11 @@ class GeminiClient:
             except requests.HTTPError as e:
                 last_exc = e
                 status = e.response.status_code if e.response is not None else 0
+                err_text = (e.response.text or "").lower() if e.response is not None else ""
+                if status == 429 and ("per day" in err_text or "daily" in err_text):
+                    raise GeminiAPIError(
+                        f"Daily quota exhausted for model '{self.model_name}' (HTTP 429): {e.response.text}"
+                    ) from e
                 if status in (429, 503) and attempt < max_retries - 1:
                     retry_after = 0
                     if e.response is not None:
