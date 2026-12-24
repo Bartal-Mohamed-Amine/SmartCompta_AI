@@ -1,5 +1,15 @@
 # SmartCompta AI — Automated Accounting AI Pipeline
 
+[![Tests](https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI/actions/workflows/tests.yml/badge.svg)](https://github.com/Bartal-Mohamed-Amine/SmartCompta_AI/actions/workflows/tests.yml)
+
+Reads supplier invoices and bank statements, checks the arithmetic, matches each payment to its invoice, and refuses
+to answer when it is not sure.
+
+**17 of 24 cases handled correctly from start to finish, against 10 of 24 for Gemini alone** (frozen v1 run on
+synthetic documents, see the [baseline snapshot](#measured-baseline-snapshot-resultsfrozen_run_v1-strict-mode-gemini-35-flash-lite)).
+
+![End-to-end accuracy by configuration](results/e2e_accuracy.png)
+
 **Université Internationale de Rabat (UIR) — 4th Year Artificial Intelligence Project**  
 **Academic Year:** 2026–2027  
 
