@@ -1,0 +1,858 @@
+{
+  "case_01": {
+    "case_id": "case_01",
+    "step_completed": "RECONCILE",
+    "outcome": "MATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7548,
+    "extracted": {
+      "supplier_name": "TECHMA SOLUTIONS SARL",
+      "supplier_identifier": "RC-125433-CASABLANCA",
+      "invoice_number": "TEC-202601-1409",
+      "invoice_date": "2026-01-21",
+      "due_date": "2026-02-05",
+      "total_ht": "26824.87",
+      "vat_rate": "0.07",
+      "vat_amount": "1877.74",
+      "total_ttc": "28702.61",
+      "payment_method": "BANK_TRANSFER",
+      "payment_method_explicit": true,
+      "payment_reference": "VIR-34CCDD",
+      "case_id": "case_01",
+      "document_id": "case_01"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_01",
+      "predicted_status": "MATCHED",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-01-0010"
+      ],
+      "paid_amount": "28702.61",
+      "remaining_amount": "0.00",
+      "explanation": "Virement correspondant exactement au montant TTC et identifiant fournisseur.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_02": {
+    "case_id": "case_02",
+    "step_completed": "RECONCILE",
+    "outcome": "MATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7834,
+    "extracted": {
+      "supplier_name": "IMPRES GRAPHIQUE SA",
+      "supplier_identifier": "RC-098712-RABAT",
+      "invoice_number": "IMP-202602-2535",
+      "invoice_date": "2026-02-02",
+      "due_date": "2026-02-17",
+      "total_ht": "20504.16",
+      "vat_rate": "0.14",
+      "vat_amount": "2870.58",
+      "total_ttc": "23374.74",
+      "payment_method": "BANK_TRANSFER",
+      "payment_method_explicit": true,
+      "payment_reference": "VIR-EFDCA3",
+      "case_id": "case_02",
+      "document_id": "case_02"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_02",
+      "predicted_status": "MATCHED",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-02-0003"
+      ],
+      "paid_amount": "23374.74",
+      "remaining_amount": "0.00",
+      "explanation": "Virement correspondant exactement au montant TTC et identifiant fournisseur.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_03": {
+    "case_id": "case_03",
+    "step_completed": "RECONCILE",
+    "outcome": "MATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7662,
+    "extracted": {
+      "supplier_name": "LOGIS TRANSPORT & LIVRAISON",
+      "supplier_identifier": "RC-204561-CASABLANCA",
+      "invoice_number": "LOG-202603-4611",
+      "invoice_date": "2026-03-23",
+      "due_date": "2026-05-22",
+      "total_ht": "13468.72",
+      "vat_rate": "0.07",
+      "vat_amount": "942.81",
+      "total_ttc": "14411.53",
+      "payment_method": "BANK_TRANSFER",
+      "payment_method_explicit": true,
+      "payment_reference": null,
+      "case_id": "case_03",
+      "document_id": "case_03"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_03",
+      "predicted_status": "MATCHED",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-04-0001"
+      ],
+      "paid_amount": "14411.53",
+      "remaining_amount": "0.00",
+      "explanation": "Virement correspondant exactement au montant TTC et identifiant fournisseur.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_04": {
+    "case_id": "case_04",
+    "step_completed": "RECONCILE",
+    "outcome": "MATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7763,
+    "extracted": {
+      "supplier_name": "NETPRO SERVICES INFORMATIQUES",
+      "supplier_identifier": "RC-187234-MARRAKECH",
+      "invoice_number": "NET-202604-3547",
+      "invoice_date": "2026-04-11",
+      "due_date": "2026-05-26",
+      "total_ht": "2886.24",
+      "vat_rate": "0.07",
+      "vat_amount": "202.04",
+      "total_ttc": "3088.28",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_04",
+      "document_id": "case_04"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_04",
+      "predicted_status": "MATCHED",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-04-0004"
+      ],
+      "paid_amount": "3088.28",
+      "remaining_amount": "0.00",
+      "explanation": "Virement correspondant exactement au montant TTC et identifiant fournisseur.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_05": {
+    "case_id": "case_05",
+    "step_completed": "RECONCILE",
+    "outcome": "PARTIALLY_MATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7544,
+    "extracted": {
+      "supplier_name": "PROFORMA BUREAUTIQUE SARL",
+      "supplier_identifier": "RC-156789-FES",
+      "invoice_number": "PRO-202601-6635",
+      "invoice_date": "2026-01-04",
+      "due_date": "2026-02-18",
+      "total_ht": "43670.70",
+      "vat_rate": "0.1",
+      "vat_amount": "4367.07",
+      "total_ttc": "48037.77",
+      "payment_method": "BANK_TRANSFER",
+      "payment_method_explicit": true,
+      "payment_reference": "VIR-741656",
+      "case_id": "case_05",
+      "document_id": "case_05"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_05",
+      "predicted_status": "PARTIALLY_MATCHED",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-01-0004"
+      ],
+      "paid_amount": "28822.66",
+      "remaining_amount": "19215.11",
+      "explanation": "Paiement partiel: 28822.66 MAD réglés sur 48037.77 MAD.",
+      "confidence": "MEDIUM"
+    }
+  },
+  "case_06": {
+    "case_id": "case_06",
+    "step_completed": "RECONCILE",
+    "outcome": "PARTIALLY_MATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7748,
+    "extracted": {
+      "supplier_name": "ELECMAR ÉQUIPEMENTS ÉLECTRIQUES",
+      "supplier_identifier": "RC-234098-TANGER",
+      "invoice_number": "ELE-202602-2139",
+      "invoice_date": "2026-02-19",
+      "due_date": "2026-03-21",
+      "total_ht": "10106.20",
+      "vat_rate": "0.1",
+      "vat_amount": "1010.62",
+      "total_ttc": "11116.82",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_06",
+      "document_id": "case_06"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_06",
+      "predicted_status": "PARTIALLY_MATCHED",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-03-0001"
+      ],
+      "paid_amount": "6670.09",
+      "remaining_amount": "4446.73",
+      "explanation": "Paiement partiel: 6670.09 MAD réglés sur 11116.82 MAD.",
+      "confidence": "MEDIUM"
+    }
+  },
+  "case_07": {
+    "case_id": "case_07",
+    "step_completed": "RECONCILE",
+    "outcome": "UNMATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.766,
+    "extracted": {
+      "supplier_name": "CONSULT STRATÉGIE & DÉVELOPPEMENT",
+      "supplier_identifier": "RC-312456-AGADIR",
+      "invoice_number": "CON-202603-2654",
+      "invoice_date": "2026-03-03",
+      "due_date": "2026-04-02",
+      "total_ht": "22734.12",
+      "vat_rate": "0.14",
+      "vat_amount": "3182.78",
+      "total_ttc": "25916.90",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_07",
+      "document_id": "case_07"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_07",
+      "predicted_status": "UNMATCHED",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "25916.90",
+      "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_08": {
+    "case_id": "case_08",
+    "step_completed": "RECONCILE",
+    "outcome": "UNMATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7941,
+    "extracted": {
+      "supplier_name": "MEDIAGROUP COMMUNICATION",
+      "supplier_identifier": "RC-141256-CASABLANCA",
+      "invoice_number": "MED-202604-2169",
+      "invoice_date": "2026-04-22",
+      "due_date": "2026-06-06",
+      "total_ht": "55457.12",
+      "vat_rate": "0.14",
+      "vat_amount": "7764.00",
+      "total_ttc": "63221.12",
+      "payment_method": "CHEQUE",
+      "payment_method_explicit": true,
+      "payment_reference": "CHQ-817870",
+      "case_id": "case_08",
+      "document_id": "case_08"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_08",
+      "predicted_status": "UNMATCHED",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "63221.12",
+      "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_09": {
+    "case_id": "case_09",
+    "step_completed": "RECONCILE",
+    "outcome": "MANUAL_REVIEW",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7473,
+    "extracted": {
+      "supplier_name": "ATLAS FOURNITURES INDUSTRIELLES",
+      "supplier_identifier": "RC-098432-BENI-MELLAL",
+      "invoice_number": "FOU-202601-4752",
+      "invoice_date": "2026-01-11",
+      "due_date": "2026-01-26",
+      "total_ht": "13313.02",
+      "vat_rate": "0.2",
+      "vat_amount": "2662.60",
+      "total_ttc": "15975.62",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_09",
+      "document_id": "case_09"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_09",
+      "predicted_status": "MANUAL_REVIEW",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-01-0007"
+      ],
+      "paid_amount": "0.00",
+      "remaining_amount": "15975.62",
+      "explanation": "Description bancaire ambiguë, impossible d'identifier le fournisseur avec certitude.",
+      "confidence": "Description insuffisante pour match automatique."
+    }
+  },
+  "case_10": {
+    "case_id": "case_10",
+    "step_completed": "RECONCILE",
+    "outcome": "MANUAL_REVIEW",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7386,
+    "extracted": {
+      "supplier_name": "VERDE NETTOYAGE & FACILITY",
+      "supplier_identifier": "RC-178945-CASABLANCA",
+      "invoice_number": "VER-202602-4483",
+      "invoice_date": "2026-02-07",
+      "due_date": "2026-03-24",
+      "total_ht": "160173.81",
+      "vat_rate": "0.1",
+      "vat_amount": "16017.38",
+      "total_ttc": "176191.19",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_10",
+      "document_id": "case_10"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_10",
+      "predicted_status": "MANUAL_REVIEW",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-02-0005"
+      ],
+      "paid_amount": "0.00",
+      "remaining_amount": "176191.19",
+      "explanation": "Description bancaire ambiguë, impossible d'identifier le fournisseur avec certitude.",
+      "confidence": "Description insuffisante pour match automatique."
+    }
+  },
+  "case_11": {
+    "case_id": "case_11",
+    "step_completed": "RECONCILE",
+    "outcome": "MANUAL_REVIEW",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7826,
+    "extracted": {
+      "supplier_name": "TECHMA SOLUTIONS SARL",
+      "supplier_identifier": "RC-125433-CASABLANCA",
+      "invoice_number": "TEC-202603-7543",
+      "invoice_date": "2026-03-24",
+      "due_date": "2026-05-23",
+      "total_ht": "64935.66",
+      "vat_rate": "0.2",
+      "vat_amount": "12987.13",
+      "total_ttc": "77922.79",
+      "payment_method": "BANK_TRANSFER",
+      "payment_method_explicit": true,
+      "payment_reference": null,
+      "case_id": "case_11",
+      "document_id": "case_11"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_11",
+      "predicted_status": "MANUAL_REVIEW",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-04-0005"
+      ],
+      "paid_amount": "0.00",
+      "remaining_amount": "77922.79",
+      "explanation": "Virement groupé (TXN-STMT-2026-04-0005) égal à la somme de 2 factures, sans nom de fournisseur: répartition à confirmer.",
+      "confidence": "Paiement groupé, répartition manuelle requise."
+    }
+  },
+  "case_12": {
+    "case_id": "case_12",
+    "step_completed": "RECONCILE",
+    "outcome": "MANUAL_REVIEW",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7441,
+    "extracted": {
+      "supplier_name": "IMPRES GRAPHIQUE SA",
+      "supplier_identifier": "RC-098712-RABAT",
+      "invoice_number": "IMP-202604-7916",
+      "invoice_date": "2026-04-05",
+      "due_date": "2026-05-05",
+      "total_ht": "48938.89",
+      "vat_rate": "0.2",
+      "vat_amount": "9787.78",
+      "total_ttc": "58726.67",
+      "payment_method": "BANK_TRANSFER",
+      "payment_method_explicit": true,
+      "payment_reference": "VIR-A8447F",
+      "case_id": "case_12",
+      "document_id": "case_12"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_12",
+      "predicted_status": "MANUAL_REVIEW",
+      "matched_transaction_ids": [
+        "TXN-STMT-2026-04-0005"
+      ],
+      "paid_amount": "0.00",
+      "remaining_amount": "58726.67",
+      "explanation": "Virement groupé (TXN-STMT-2026-04-0005) égal à la somme de 2 factures, sans nom de fournisseur: répartition à confirmer.",
+      "confidence": "Paiement groupé, répartition manuelle requise."
+    }
+  },
+  "case_13": {
+    "case_id": "case_13",
+    "step_completed": "RECONCILE",
+    "outcome": "NOT_APPLICABLE",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7511,
+    "extracted": {
+      "supplier_name": "LOGIS TRANSPORT & LIVRAISON",
+      "supplier_identifier": "RC-204561-CASABLANCA",
+      "invoice_number": "LOG-202601-9797",
+      "invoice_date": "2026-01-22",
+      "due_date": "2026-02-06",
+      "total_ht": "13840.98",
+      "vat_rate": "0.07",
+      "vat_amount": "968.87",
+      "total_ttc": "14809.85",
+      "payment_method": "CASH",
+      "payment_method_explicit": true,
+      "payment_reference": null,
+      "case_id": "case_13",
+      "document_id": "case_13"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_13",
+      "predicted_status": "NOT_APPLICABLE",
+      "matched_transaction_ids": [],
+      "paid_amount": "14809.85",
+      "remaining_amount": "0.00",
+      "explanation": "Paiement en espèces déclaré sur la facture. Aucune transaction bancaire attendue.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_14": {
+    "case_id": "case_14",
+    "step_completed": "RECONCILE",
+    "outcome": "NOT_APPLICABLE",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7679,
+    "extracted": {
+      "supplier_name": "NETPRO SERVICES INFORMATIQUES",
+      "supplier_identifier": "RC-187234-MARRAKECH",
+      "invoice_number": "NET-202602-9201",
+      "invoice_date": "2026-02-01",
+      "due_date": "2026-03-18",
+      "total_ht": "19113.48",
+      "vat_rate": "0.1",
+      "vat_amount": "1911.35",
+      "total_ttc": "21024.83",
+      "payment_method": "CASH",
+      "payment_method_explicit": true,
+      "payment_reference": null,
+      "case_id": "case_14",
+      "document_id": "case_14"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_14",
+      "predicted_status": "NOT_APPLICABLE",
+      "matched_transaction_ids": [],
+      "paid_amount": "21024.83",
+      "remaining_amount": "0.00",
+      "explanation": "Paiement en espèces déclaré sur la facture. Aucune transaction bancaire attendue.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_15": {
+    "case_id": "case_15",
+    "step_completed": "RECONCILE",
+    "outcome": "MANUAL_REVIEW",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7776,
+    "extracted": {
+      "supplier_name": "PROFORMA BUREAUTIQUE SARL",
+      "supplier_identifier": "RC-156789-FES",
+      "invoice_number": "PRO-202603-3504",
+      "invoice_date": "2026-03-27",
+      "due_date": "2026-04-26",
+      "total_ht": "65343.53",
+      "vat_rate": "0.07",
+      "vat_amount": "4574.05",
+      "total_ttc": "69917.58",
+      "payment_method": "BANK_TRANSFER",
+      "payment_method_explicit": true,
+      "payment_reference": null,
+      "case_id": "case_15",
+      "document_id": "case_15"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_15",
+      "predicted_status": "MANUAL_REVIEW",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "69917.58",
+      "explanation": "Méthode de paiement indiquée (BANK_TRANSFER) et échéance dépassée mais aucune transaction correspondante.",
+      "confidence": "Méthode connue mais transaction absente."
+    }
+  },
+  "case_16": {
+    "case_id": "case_16",
+    "step_completed": "RECONCILE",
+    "outcome": "MANUAL_REVIEW",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.8066,
+    "extracted": {
+      "supplier_name": "ELECMAR ÉQUIPEMENTS ÉLECTRIQUES",
+      "supplier_identifier": "RC-234098-TANGER",
+      "invoice_number": "ELE-202604-6947",
+      "invoice_date": "2026-04-01",
+      "due_date": "2026-04-16",
+      "total_ht": "35694.78",
+      "vat_rate": "0.07",
+      "vat_amount": "2498.63",
+      "total_ttc": "38193.41",
+      "payment_method": "CHEQUE",
+      "payment_method_explicit": true,
+      "payment_reference": "CHQ-955662",
+      "case_id": "case_16",
+      "document_id": "case_16"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_16",
+      "predicted_status": "MANUAL_REVIEW",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "38193.41",
+      "explanation": "Méthode de paiement indiquée (CHEQUE) et échéance dépassée mais aucune transaction correspondante.",
+      "confidence": "Méthode connue mais transaction absente."
+    }
+  },
+  "case_17": {
+    "case_id": "case_17",
+    "step_completed": "RECONCILE",
+    "outcome": "UNMATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7263,
+    "extracted": {
+      "supplier_name": "CONSULT STRATÉGIE & DÉVELOPPEMENT",
+      "supplier_identifier": "RC-312456-AGADIR",
+      "invoice_number": "CON-202601-3103",
+      "invoice_date": "2026-01-03",
+      "due_date": "2026-02-02",
+      "total_ht": "95215.57",
+      "vat_rate": "0.14",
+      "vat_amount": "13330.18",
+      "total_ttc": "108545.75",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_17",
+      "document_id": "case_17"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_17",
+      "predicted_status": "UNMATCHED",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "108545.75",
+      "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_18": {
+    "case_id": "case_18",
+    "step_completed": "RECONCILE",
+    "outcome": "UNMATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7208,
+    "extracted": {
+      "supplier_name": "MEDIAGROUP COMMUNICATION",
+      "supplier_identifier": "RC-141256-CASABLANCA",
+      "invoice_number": "MED-202602-7537",
+      "invoice_date": "2026-02-23",
+      "due_date": "2026-04-09",
+      "total_ht": "24194.30",
+      "vat_rate": "0.1",
+      "vat_amount": "2419.43",
+      "total_ttc": "26613.73",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_18",
+      "document_id": "case_18"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_18",
+      "predicted_status": "UNMATCHED",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "26613.73",
+      "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_19": {
+    "case_id": "case_19",
+    "step_completed": "RECONCILE",
+    "outcome": "UNMATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.782,
+    "extracted": {
+      "supplier_name": "LOGIS TRANSPORT & LIVRAISON",
+      "supplier_identifier": "RC-204561-CASABLANCA",
+      "invoice_number": "LOG-202601-4608",
+      "invoice_date": "2026-01-01",
+      "due_date": "2026-01-31",
+      "total_ht": "4808.79",
+      "vat_rate": "0.2",
+      "vat_amount": "1046.10",
+      "total_ttc": "5854.89",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_19",
+      "document_id": "case_19"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_19",
+      "predicted_status": "UNMATCHED",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "5854.89",
+      "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_20": {
+    "case_id": "case_20",
+    "step_completed": "RECONCILE",
+    "outcome": "UNMATCHED",
+    "document_type": "INVOICE",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7445,
+    "extracted": {
+      "supplier_name": "NETPRO SERVICES INFORMATIQUES",
+      "supplier_identifier": "RC-187234-MARRAKECH",
+      "invoice_number": "NET-202602-2160",
+      "invoice_date": "2026-02-02",
+      "due_date": "2026-03-19",
+      "total_ht": "11840.08",
+      "vat_rate": "0.07",
+      "vat_amount": "828.81",
+      "total_ttc": "12854.58",
+      "payment_method": "UNKNOWN",
+      "payment_method_explicit": false,
+      "payment_reference": null,
+      "case_id": "case_20",
+      "document_id": "case_20"
+    },
+    "validation": {
+      "is_valid": true,
+      "status": "SKIPPED",
+      "errors": [],
+      "flags": {}
+    },
+    "reconciliation": {
+      "invoice_id": "case_20",
+      "predicted_status": "UNMATCHED",
+      "matched_transaction_ids": [],
+      "paid_amount": "0.00",
+      "remaining_amount": "12854.58",
+      "explanation": "Aucun virement correspondant trouvé dans les relevés.",
+      "confidence": "HIGH"
+    }
+  },
+  "case_21": {
+    "case_id": "case_21",
+    "step_completed": "RECOGNIZE",
+    "outcome": "REFUSED",
+    "document_type": "UNKNOWN",
+    "refusal_reason": "UNREADABLE: Low tesseract_mean_word_confidence (0.00 < 0.45) or insufficient readable text (chars=0, alpha_ratio=0.00).",
+    "refusal_category": "UNREADABLE",
+    "ocr_confidence": 0.0,
+    "classifier_confidence": 0.0,
+    "text_source": "tesseract_ocr",
+    "extracted": {},
+    "validation": {},
+    "reconciliation": {}
+  },
+  "case_22": {
+    "case_id": "case_22",
+    "step_completed": "RECOGNIZE",
+    "outcome": "REFUSED",
+    "document_type": "UNKNOWN",
+    "refusal_reason": "UNREADABLE: Low tesseract_mean_word_confidence (0.00 < 0.45) or insufficient readable text (chars=0, alpha_ratio=0.00).",
+    "refusal_category": "UNREADABLE",
+    "ocr_confidence": 0.0,
+    "classifier_confidence": 0.0,
+    "text_source": "tesseract_ocr",
+    "extracted": {},
+    "validation": {},
+    "reconciliation": {}
+  },
+  "case_23": {
+    "case_id": "case_23",
+    "step_completed": "RECOGNIZE",
+    "outcome": "REFUSED",
+    "document_type": "OTHER",
+    "refusal_reason": "NON_ACCOUNTING_DOCUMENT: Document classified as non-accounting document.",
+    "refusal_category": "NON_ACCOUNTING",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.6027,
+    "text_source": "pdf_text_layer",
+    "extracted": {},
+    "validation": {},
+    "reconciliation": {}
+  },
+  "case_24": {
+    "case_id": "case_24",
+    "step_completed": "RECOGNIZE",
+    "outcome": "REFUSED",
+    "document_type": "OTHER",
+    "refusal_reason": "NON_ACCOUNTING_DOCUMENT: Document classified as non-accounting document.",
+    "refusal_category": "NON_ACCOUNTING",
+    "ocr_confidence": 0.75,
+    "classifier_confidence": 0.7841,
+    "text_source": "pdf_text_layer",
+    "extracted": {},
+    "validation": {},
+    "reconciliation": {}
+  }
+}
