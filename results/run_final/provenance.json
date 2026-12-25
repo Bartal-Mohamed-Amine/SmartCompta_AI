@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01T21:42:01.545125+00:00",
+  "dataset": "eval",
+  "git_commit": "2dc8a3cb53b83e09dbf3a2ffb8b07db62cf6166e",
+  "model_name": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "strict_mode": true,
+  "real_api_calls": 44,
+  "cache_hits": 26,
+  "failed_calls": 0,
+  "tie_break_full": {
+    "tie_break_invocations": 1,
+    "tie_break_api_calls": 1,
+    "tie_break_cache_hits": 0,
+    "tie_break_invalid_responses": 0
+  },
+  "tie_break_ablation": {
+    "tie_break_invocations": 1,
+    "tie_break_api_calls": 0,
+    "tie_break_cache_hits": 1,
+    "tie_break_invalid_responses": 0
+  },
+  "last_prompt_hash": "673c051274b6c3541ae50ede59d84f7bae18e5458414ce9b134107584a500237",
+  "prompt_hashes": {
+    "baseline_template": "be4085aedde84962"
+  }
+}

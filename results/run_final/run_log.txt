@@ -1,0 +1,111 @@
+>>> Running FINAL EVAL benchmark...
+
+=== Running Comparative Evaluation Benchmark (dataset=EVAL) ===
+
+  [Classifier] Loaded model from: /content/models/document_classifier.joblib
+
+============================================================
+Starting SmartCompta AI Comparative Benchmark (dataset=EVAL)
+Model: gemini-3.5-flash-lite | Strict Mode: True
+Output Dir: /content/results/run_final
+============================================================
+
+[Phase 1/4] Extracting & validating bank statement PDFs...
+  Extracted 34 transactions. Ground-truth matched: 32/34 (94.1%) | Balance Continuity: BALANCE_DISCREPANCY
+
+[Phase 2/4] Running Configuration 1: Gemini-Alone Baseline...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 7.4s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.8s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.6s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.6s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  Gemini Baseline: 9/24 cases (37.5%), Invalid Refusals: 2/6
+
+[Phase 3/4] Running Configuration 2: SmartCompta AI (Full Pipeline)...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 7.4s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 4.0s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.9s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.8s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 4.0s...
+  [GeminiClient] HTTP 503 transient error (attempt 1/6); retrying in 30s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 7.4s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 4.1s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 4.1s...
+  [RateLimiter] Window limit (12 req/60s) reached. Sleeping 3.4s...
+  Full Pipeline: 20/24 cases (83.3%), Invalid Refusals: 6/6 | Tie-Break: {'tie_break_invocations': 1, 'tie_break_api_calls': 1, 'tie_break_cache_hits': 0, 'tie_break_invalid_responses': 0}
+
+[Phase 4/4] Running Configuration 3: Ablation (Without Validation)...
+  Ablation: 18/24 cases (75.0%), Invalid Refusals: 4/6
+
+Saved benchmark results to: /content/results/run_final/benchmark_results.json
+Saved summary CSV to: /content/results/run_final/summary_table.csv
+Generated figure: /content/results/run_final/e2e_accuracy.png
+Generated figure: /content/results/run_final/accuracy_by_case_type.png
+Generated figure: /content/results/run_final/failure_breakdown.png
+
+============================================================
+FAILED CASES BREAKDOWN BY CONFIGURATION
+============================================================
+
+Configuration: Gemini-Alone Baseline
+  01. Case: case_05 (EVAL-INV-PROFORM-PRO-202601-6635) | Step: RECOGNIZE | Scenario: PARTIAL_MATCH
+      Why: NON_ACCOUNTING
+  02. Case: case_07 (EVAL-INV-CONSULT-CON-202603-2654) | Step: RECONCILE | Scenario: NO_PAYMENT
+      Why: Reconciliation mismatch: expected status='UNMATCHED' paid=0.00 remaining=25916.90; got status='PARTIALLY_MATCHED' paid=6670.09 remaining=19246.81
+  03. Case: case_08 (EVAL-INV-MEDIAG-MED-202604-2169) | Step: RECONCILE | Scenario: NO_PAYMENT
+      Why: Reconciliation mismatch: expected status='UNMATCHED' paid=0.00 remaining=63221.12; got status='NOT_APPLICABLE' paid=0.00 remaining=63221.12
+  04. Case: case_09 (EVAL-INV-FOURN9-FOU-202601-4752) | Step: RECONCILE | Scenario: AMBIGUOUS
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=15975.62; got status='MATCHED' paid=15975.62 remaining=0.00
+  05. Case: case_10 (EVAL-INV-VERDE-VER-202602-4483) | Step: RECONCILE | Scenario: AMBIGUOUS
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=176191.19; got status='MATCHED' paid=176191.19 remaining=0.00
+  06. Case: case_11 (EVAL-INV-TECHMA-TEC-202603-7543) | Step: RECONCILE | Scenario: GROUPED_PAYMENT
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=77922.79; got status='UNMATCHED' paid=0.00 remaining=77922.79
+  07. Case: case_12 (EVAL-INV-IMPRES-IMP-202604-7916) | Step: RECONCILE | Scenario: GROUPED_PAYMENT
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=58726.67; got status='UNMATCHED' paid=0.00 remaining=58726.67
+  08. Case: case_13 (EVAL-INV-LOGIS-LOG-202601-9797) | Step: RECONCILE | Scenario: CASH_PAYMENT
+      Why: Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=14809.85 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=14809.85
+  09. Case: case_14 (EVAL-INV-NETPRO-NET-202602-9201) | Step: RECONCILE | Scenario: CASH_PAYMENT
+      Why: Reconciliation mismatch: expected status='NOT_APPLICABLE' paid=21024.83 remaining=0.00; got status='NOT_APPLICABLE' paid=0.00 remaining=21024.83
+  10. Case: case_15 (EVAL-INV-PROFORM-PRO-202603-3504) | Step: RECONCILE | Scenario: METHOD_NO_TRANSACTION
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=69917.58; got status='UNMATCHED' paid=0.00 remaining=69917.58
+  11. Case: case_16 (EVAL-INV-ELECMAR-ELE-202604-6947) | Step: RECONCILE | Scenario: METHOD_NO_TRANSACTION
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=38193.41; got status='NOT_APPLICABLE' paid=0.00 remaining=38193.41
+  12. Case: case_19 (EVAL-INCONS-001) | Step: RECONCILE | Scenario: INVALID_INCONSISTENT
+      Why: Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)
+  13. Case: case_20 (EVAL-INCONS-002) | Step: RECONCILE | Scenario: INVALID_INCONSISTENT
+      Why: Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)
+  14. Case: case_21 (EVAL-UNREAD-001) | Step: RECOGNIZE | Scenario: INVALID_UNREADABLE
+      Why: Refusal category mismatch: expected UNREADABLE, got category='NON_ACCOUNTING' reason='NON_ACCOUNTING'
+  15. Case: case_22 (EVAL-UNREAD-002) | Step: RECOGNIZE | Scenario: INVALID_UNREADABLE
+      Why: Refusal category mismatch: expected UNREADABLE, got category='NON_ACCOUNTING' reason='NON_ACCOUNTING'
+
+Configuration: SmartCompta AI (Final)
+  01. Case: case_10 (EVAL-INV-VERDE-VER-202602-4483) | Step: RECONCILE | Scenario: AMBIGUOUS
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=176191.19; got status='UNMATCHED' paid=0.00 remaining=176191.19
+  02. Case: case_11 (EVAL-INV-TECHMA-TEC-202603-7543) | Step: RECONCILE | Scenario: GROUPED_PAYMENT
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=77922.79; got status='UNMATCHED' paid=0.00 remaining=77922.79
+  03. Case: case_12 (EVAL-INV-IMPRES-IMP-202604-7916) | Step: RECONCILE | Scenario: GROUPED_PAYMENT
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=58726.67; got status='UNMATCHED' paid=0.00 remaining=58726.67
+  04. Case: case_18 (EVAL-INV-MEDIAG-MED-202602-7537) | Step: EXTRACT | Scenario: DECOY_ONLY
+      Why: Required field mismatch on: supplier_name
+
+Configuration: Ablation (Without Validation)
+  01. Case: case_10 (EVAL-INV-VERDE-VER-202602-4483) | Step: RECONCILE | Scenario: AMBIGUOUS
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=176191.19; got status='UNMATCHED' paid=0.00 remaining=176191.19
+  02. Case: case_11 (EVAL-INV-TECHMA-TEC-202603-7543) | Step: RECONCILE | Scenario: GROUPED_PAYMENT
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=77922.79; got status='UNMATCHED' paid=0.00 remaining=77922.79
+  03. Case: case_12 (EVAL-INV-IMPRES-IMP-202604-7916) | Step: RECONCILE | Scenario: GROUPED_PAYMENT
+      Why: Reconciliation mismatch: expected status='MANUAL_REVIEW' paid=0.00 remaining=58726.67; got status='UNMATCHED' paid=0.00 remaining=58726.67
+  04. Case: case_18 (EVAL-INV-MEDIAG-MED-202602-7537) | Step: EXTRACT | Scenario: DECOY_ONLY
+      Why: Required field mismatch on: supplier_name
+  05. Case: case_19 (EVAL-INCONS-001) | Step: RECONCILE | Scenario: INVALID_INCONSISTENT
+      Why: Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)
+  06. Case: case_20 (EVAL-INCONS-002) | Step: RECONCILE | Scenario: INVALID_INCONSISTENT
+      Why: Invalid document was not refused (outcome=UNMATCHED, step=RECONCILE)
