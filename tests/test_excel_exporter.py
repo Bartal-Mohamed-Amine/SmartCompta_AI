@@ -4,6 +4,7 @@ Tests for generating structured, styled Excel workbooks for evaluation and train
 """
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,7 +14,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 import openpyxl
 from src.utils.excel_exporter import ExcelExporter
-from src.utils.config import EXPORTS_DIR
 
 
 class TestExcelExporter(unittest.TestCase):
@@ -21,7 +21,10 @@ class TestExcelExporter(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.exporter = ExcelExporter()
+        # A temporary folder: running the tests must not modify the workbooks tracked in data/exports.
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls._tmp.cleanup)
+        cls.exporter = ExcelExporter(exports_dir=Path(cls._tmp.name))
         cls.exports = cls.exporter.export_all()
 
     def test_export_files_exist(self):
