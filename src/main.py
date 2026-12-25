@@ -54,6 +54,7 @@ from src.validation.consistency_checker import ConsistencyChecker
 from src.utils.excel_exporter import ExcelExporter
 from src.models.classifier import DocumentClassifier, DEFAULT_MODEL_PATH
 from src.accounting.reconciliation_engine import ReconciliationEngine
+from src.gemini.gemini_client import GeminiClient
 from src.pipeline.smartcompta_pipeline import SmartComptaPipeline
 from src.evaluation.comparative_benchmark import ComparativeBenchmark
 
@@ -446,6 +447,25 @@ def cmd_run_pipeline(
         return {"outcomes": outcomes}
 
 
+def cmd_process(folder: str, output: str, offline: bool) -> None:
+    """Process a folder of invoices and bank statements and write the Excel workbook."""
+    from src.pipeline.folder import list_documents, process_documents
+    files = list_documents(Path(folder))
+    if not files:
+        sys.exit(f"No PDF or image found in {folder}")
+    if not offline and not GeminiClient().has_api_key:
+        print("No GEMINI_API_KEY found: using the offline rule-based extractor.")
+        offline = True
+    result = process_documents(SmartComptaPipeline(extractor="offline" if offline else "gemini"), files)
+    for case in result.cases:
+        print(f"  {case['case_id']:<40} {case.get('refusal_category') or case['outcome']}")
+    checks = result.statement_checks
+    print(f"  {len(result.statements)} bank statement(s), balances: {checks['status'] if result.statements else 'none'}")
+    for error in checks["all_errors"]:
+        print(f"    {error}")
+    print(f"\n[OK] Workbook written to {result.save_workbook(Path(output))}")
+
+
 def cmd_generate_all(seed: int, overwrite: bool):
     """Generate all datasets, run validation, export Excel, train classifier and reconcile."""
     ensure_dirs()
@@ -564,8 +584,16 @@ def main():
         help="Run 5-capability pipeline on a single file or ALL evaluation cases"
     )
     parser.add_argument(
+        "--process", type=str, metavar="FOLDER",
+        help="Process a folder of invoices and bank statements into one Excel workbook"
+    )
+    parser.add_argument(
+        "--output", type=str, default="smartcompta.xlsx", metavar="FILE",
+        help="Workbook written by --process (default: smartcompta.xlsx)"
+    )
+    parser.add_argument(
         "--offline", action="store_true",
-        help="With --benchmark or --pipeline: use the rule-based extractor, no API key needed"
+        help="With --process, --benchmark or --pipeline: use the rule-based extractor, no API key needed"
     )
     parser.add_argument(
         "--ui", action="store_true",
@@ -591,7 +619,7 @@ def main():
         args.generate_all, args.generate_evaluation, args.generate_dev, args.generate_training,
         args.validate, args.report, args.export_excel, args.train_classifier,
         bool(args.classify), args.eval_classifier, args.reconcile,
-        args.benchmark, bool(args.pipeline), args.ui
+        args.benchmark, bool(args.pipeline), args.ui, bool(args.process)
     ]
     if not any(actions):
         parser.print_help()
@@ -629,6 +657,8 @@ def main():
             cmd_reconcile()
         if args.benchmark:
             cmd_run_benchmark(dataset=args.dataset, offline=args.offline)
+        if args.process:
+            cmd_process(args.process, args.output, args.offline)
         if args.pipeline:
             cmd_run_pipeline(None if args.pipeline == "ALL" else args.pipeline, dataset=args.dataset, offline=args.offline)
 
