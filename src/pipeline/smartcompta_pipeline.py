@@ -32,7 +32,9 @@ from src.accounting.invoice_rules import round2, verify_invoice_arithmetic
 from src.utils.number_normalizer import normalize_number, NumberNormalizationError
 from src.models.classifier import DocumentClassifier
 from src.gemini.gemini_client import GeminiClient
+from src.extraction import OfflineExtractor
 from src.accounting.reconciliation_engine import ReconciliationEngine
+from src.accounting.duplicates import find_duplicate_invoices
 
 # Thresholds calibrated strictly on DEV set + out-of-distribution text (never on EVAL)
 OCR_READABILITY_CONFIDENCE_THRESHOLD = 0.45
@@ -133,7 +135,12 @@ class SmartComptaPipeline:
         gemini_client: Optional[GeminiClient] = None,
         ocr_confidence_threshold: float = OCR_READABILITY_CONFIDENCE_THRESHOLD,
         classifier_confidence_threshold: float = CLASSIFIER_CONFIDENCE_THRESHOLD,
+        extractor: str = "gemini",
     ):
+        if extractor not in ("gemini", "offline"):
+            raise ValueError(f"extractor must be 'gemini' or 'offline', got {extractor!r}")
+        self.extractor = extractor
+        self.offline_extractor = OfflineExtractor()
         self.classifier = classifier or DocumentClassifier()
         if not self.classifier.is_trained:
             try:
@@ -142,7 +149,7 @@ class SmartComptaPipeline:
                 self.classifier.train()
                 self.classifier.save()
 
-        self.gemini = gemini_client or GeminiClient()
+        self.gemini = None if extractor == "offline" else (gemini_client or GeminiClient())
         self.reconciliation_engine = ReconciliationEngine()
         self.ocr_confidence_threshold = ocr_confidence_threshold
         self.classifier_confidence_threshold = classifier_confidence_threshold
@@ -341,6 +348,8 @@ class SmartComptaPipeline:
         Strict zero-fakery: receives only document text, no ground-truth parameters.
         """
         text = recognize_result.get("text", "")
+        if self.extractor == "offline":
+            return self.offline_extractor.extract_invoice(text)
 
         prompt = f"""Extraire les champs comptables de cette facture fournisseur au format JSON strict.
 Règles strictes :
@@ -394,6 +403,8 @@ Texte du document :
         text, _, _ = self.read_document_text(path)
         if not text:
             return {"statement_id": path.stem, "transactions": []}
+        if self.extractor == "offline":
+            return {**self.offline_extractor.extract_statement(text, path.stem), "extraction_source": "offline-rules"}
 
         prompt = f"""Extraire les soldes d'ouverture et de clôture ainsi que la liste exhaustive des transactions bancaires de ce relevé de compte au format JSON strict.
 Pour le relevé, extraire :
@@ -448,13 +459,28 @@ Texte du relevé :
             if "transaction_id" not in txn or not txn["transaction_id"]:
                 txn["transaction_id"] = f"TXN-{stmt_name}-{idx:04d}"
 
-        return {
+        statement = {
             "statement_id": stmt_name,
             "statement_number": parsed.get("statement_number", stmt_name),
             "opening_balance": parsed.get("opening_balance"),
             "closing_balance": parsed.get("closing_balance"),
             "transactions": txns,
+            "extraction_source": "gemini",
         }
+        return self._cross_check_statement(statement, text)
+
+    def _cross_check_statement(self, statement: Dict[str, Any], text: str) -> Dict[str, Any]:
+        """
+        If the balances of a model-read statement do not add up, read it again with the rule-based parser and use that
+        version only when its own balances do. Otherwise the original stays, and validation reports the discrepancy.
+        """
+        first = self.validate_bank_statement(statement)
+        if first["is_valid"]:
+            return statement
+        second = self.offline_extractor.extract_statement(text, statement["statement_id"])
+        if not second["transactions"] or not self.validate_bank_statement(second)["is_valid"]:
+            return statement
+        return {**second, "extraction_source": "offline-rules", "replaced_model_errors": first["errors"]}
 
     def extract_bank_statement(self, file_path: Path) -> List[Dict[str, Any]]:
         """
@@ -531,7 +557,12 @@ Texte du relevé :
         if pm_val != "UNKNOWN" and not pm_explicit:
             warnings.append("Payment method present without payment_method_explicit=true flag.")
 
+        missing_fields = [f for f in ("supplier_name", "invoice_number", "invoice_date") if not extracted.get(f)]
+        if missing_fields:
+            warnings.append(f"Fields not found on the document: {', '.join(missing_fields)}")
+
         flags = {
+            "missing_fields": missing_fields,
             "numbers_normalized_ok": numbers_ok,
             "arithmetic_ok": arith_ok,
             "dates_ok": dates_ok,
@@ -567,7 +598,10 @@ Texte du relevé :
           - opening_balance + sum(credits) - sum(debits) == closing_balance (tol 0.01)
           - per-line running balance consistency against balance_after_transaction
         """
-        errors: List[str] = []
+        errors: List[str] = [
+            f"Statement {statement.get('statement_id', 'UNKNOWN')}: unreadable line: {line}"
+            for line in statement.get("unresolved_lines", [])
+        ]
         warnings: List[str] = []
         stmt_id = statement.get("statement_id", "UNKNOWN")
 
@@ -942,6 +976,16 @@ Texte du relevé :
                 "reconciliation": {},
             }
             valid_invoices_for_recon.append(extracted)
+
+        # The same invoice sent twice must not be paid twice: only the first copy goes on to reconciliation.
+        duplicates = find_duplicate_invoices(valid_invoices_for_recon)
+        for cid, original in duplicates.items():
+            results[cid].update({
+                "outcome": "MANUAL_REVIEW",
+                "refusal_category": "DUPLICATE_INVOICE",
+                "refusal_reason": f"DUPLICATE_INVOICE: same supplier and invoice number as {original}.",
+            })
+        valid_invoices_for_recon = [i for i in valid_invoices_for_recon if i["case_id"] not in duplicates]
 
         # Batch-level reconciliation across all validated invoices of the period
         recon_by_id = self.reconcile_batch(
