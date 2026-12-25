@@ -19,7 +19,6 @@ from typing import Dict, List, Any, Optional, Tuple
 
 import pypdfium2 as pdfium
 from PIL import Image
-import openpyxl
 
 try:
     import pytesseract
@@ -33,6 +32,7 @@ from src.utils.number_normalizer import normalize_number, NumberNormalizationErr
 from src.models.classifier import DocumentClassifier
 from src.gemini.gemini_client import GeminiClient
 from src.extraction import OfflineExtractor
+from src.reporting import build_workbook
 from src.accounting.reconciliation_engine import ReconciliationEngine
 from src.accounting.duplicates import find_duplicate_invoices
 
@@ -754,67 +754,7 @@ Texte du relevé :
         Export processed accounting records and exceptions to Excel workbook.
         Includes low-confidence escalations, refusals, arithmetic failures, and manual review cases.
         """
-        wb = openpyxl.Workbook()
-        ws_valid = wb.active
-        ws_valid.title = "Factures Rapprochées"
-
-        headers_valid = [
-            "Case ID", "Fournisseur", "N° Facture", "Date", "Échéance",
-            "Total HT", "TVA", "Total TTC", "Mode Paiement", "Statut Rapprochement",
-            "Montant Réglé", "Solde Restant", "Motif / Confiance"
-        ]
-        ws_valid.append(headers_valid)
-
-        ws_exc = wb.create_sheet(title="Exceptions & Refus")
-        headers_exc = ["Case ID", "Étape", "Catégorie", "Motif / Erreurs"]
-        ws_exc.append(headers_exc)
-
-        for case in processed_cases:
-            case_id = case.get("case_id", "")
-            outcome = case.get("outcome", "")
-            refusal_cat = case.get("refusal_category", "")
-            extracted = case.get("extracted", {})
-            recon = case.get("reconciliation", {})
-
-            is_early_exception = (
-                outcome in ("REFUSED", "REFUSED_ARITHMETIC_ERROR", "ERROR", "ESCALATED")
-                or refusal_cat == "LOW_CONFIDENCE"
-            )
-            if is_early_exception:
-                ws_exc.append([
-                    case_id,
-                    case.get("step_completed", "UNKNOWN"),
-                    refusal_cat or outcome,
-                    str(case.get("refusal_reason", case.get("errors", ""))),
-                ])
-            else:
-                ws_valid.append([
-                    case_id,
-                    extracted.get("supplier_name", ""),
-                    extracted.get("invoice_number", ""),
-                    extracted.get("invoice_date", ""),
-                    extracted.get("due_date", ""),
-                    str(extracted.get("total_ht", "")),
-                    str(extracted.get("vat_amount", "")),
-                    str(extracted.get("total_ttc", "")),
-                    extracted.get("payment_method", ""),
-                    outcome,
-                    str(recon.get("paid_amount", "0.00")),
-                    str(recon.get("remaining_amount", "0.00")),
-                    str(recon.get("explanation", "")),
-                ])
-                if outcome == "MANUAL_REVIEW":
-                    ws_exc.append([
-                        case_id,
-                        case.get("step_completed", "RECONCILE"),
-                        "MANUAL_REVIEW",
-                        str(recon.get("explanation", "Rapprochement manuel requis.")),
-                    ])
-
-        output_path = Path(output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        wb.save(output_path)
-        return output_path
+        return build_workbook(processed_cases, output_path)
 
     # ─── End-to-End Case Execution ────────────────────────────────────────────
 
@@ -916,7 +856,7 @@ Texte du relevé :
             case_id = case["case_id"]
             file_path = case.get("pdf_path") or case.get("file_path")
 
-            rec_res = self.recognize(file_path)
+            rec_res = case.get("recognized") or self.recognize(file_path)
             if rec_res["status"] in ("REFUSED", "ERROR", "ESCALATED"):
                 results[case_id] = {
                     "case_id": case_id,
