@@ -82,4 +82,4 @@ To preserve complete transparency with the jury, the charter's original pre-expe
 4. **LLM Reconciliation Tie-Break (Item 5 / Step 4):** Period-wide batch reconciliation assigns each transaction at most once, enforces strict same-supplier + supplier-in-description grouped payments, and invokes Gemini tie-break only on `<= 3` existing ambiguous candidates with Python-side candidate ID validation.
 5. **Targets vs. Measured Results (Item 7):**
    - `frozen_run_v1` (Windows without Tesseract, before DEV improvements): Full Pipeline `17/24` (`70.8%`), Refusals `4/6`, Beats Baseline (`10/24`, `41.7%`). Target `>= 20/24` and `>= 5/6` were **not yet met** on `frozen_run_v1`.
-   - `run_final` (after Steps 0–4): Pending live execution in Google Colab with `GEMINI_API_KEY` + `tesseract-ocr` (`results/run_final/`).
+   - `run_final` (Colab, tag `eval-freeze`): Full Pipeline `20/24` (`83.3%`), Refusals `6/6`, Beats Baseline (`9/24`, `37.5%`). All three targets **met**. See `results/run_final/`.

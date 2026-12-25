@@ -148,3 +148,28 @@ Verified via static scan after final edits:
 - `_simulate_response` in `src/`: `0` hits.
 
 
+
+---
+
+## Final EVAL Run and Later Changes
+
+### Final run (`results/run_final/`, tag `eval-freeze`, commit `2dc8a3c`, 1 December 2026)
+
+- Gemini alone `9 / 24`, SmartCompta AI `20 / 24`, without validation `18 / 24`. Refusals `6 / 6`. Charter target met.
+- The output folder was not committed at the time. It was recovered from the notebook by `scripts/recover_final_run.py`.
+- Failures: `case_10` (Gemini misread a February statement line, so its payment was missing), `case_11` and `case_12`
+  (grouped transfer over two suppliers, no name in the label), `case_18` (supplier name).
+
+### Changes made after the final run
+
+These changes were made knowing the failures above, so **no later EVAL score is a blind measurement**. The `20 / 24`
+stays the reported result.
+
+1. **Statement cross-check.** A statement whose balances do not add up is read again by the rule-based parser, and
+   replaced only if that version balances. Prompted by `case_10`.
+2. **Unnamed grouped transfers.** A transfer labelled as grouped that equals exactly one combination of 2 to 4 open
+   invoices sends them to manual review. The same failure was already recorded on DEV (`case_11`, `case_12`).
+3. **Offline extractor**, written on DEV documents. DEV `22 / 24`, then EVAL once: `24 / 24`.
+4. **Duplicate invoices** go to manual review. No case in DEV or EVAL contains one.
+5. **OCR keeps line breaks.** This changes the text sent to Gemini for scans.
+6. **Mock answers are no longer cached.** Without a key, the old interface displayed a placeholder invoice.
