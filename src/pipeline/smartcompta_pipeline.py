@@ -103,19 +103,21 @@ def run_tesseract_ocr(img: Image.Image) -> Tuple[str, float]:
         kwargs["lang"] = lang_arg
 
     data = pytesseract.image_to_data(img, **kwargs)
-    words = []
+    lines: Dict[Tuple[int, int, int], List[str]] = {}
     confs = []
-    for txt, conf in zip(data.get("text", []), data.get("conf", [])):
+    positions = zip(data["block_num"], data["par_num"], data["line_num"])
+    for txt, conf, position in zip(data.get("text", []), data.get("conf", []), positions):
         txt_str = str(txt).strip()
         try:
             conf_val = float(conf)
         except (ValueError, TypeError):
             conf_val = -1.0
         if txt_str and conf_val >= 0:
-            words.append(txt_str)
+            lines.setdefault(position, []).append(txt_str)
             confs.append(conf_val)
 
-    extracted_text = " ".join(words).strip()
+    # Keep the line breaks: supplier names and table rows are unreadable as one long string.
+    extracted_text = "\n".join(" ".join(words) for words in lines.values()).strip()
     mean_conf = (sum(confs) / len(confs) / 100.0) if confs else 0.0
     return extracted_text, round(mean_conf, 4)
 
