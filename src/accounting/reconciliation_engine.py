@@ -27,6 +27,9 @@ from src.utils.config import (
 from src.accounting.invoice_rules import round2
 from src.utils.number_normalizer import normalize_number, NumberNormalizationError
 
+# Largest number of invoices searched for one unnamed grouped transfer. More would make a chance match plausible.
+MAX_UNNAMED_GROUP = 4
+
 _GENERIC_SUPPLIER_TOKENS = {"SARL", "AU", "SA", "MAROC", "SOCIETE", "ETS", "STE"}
 
 
@@ -425,6 +428,42 @@ Réponds uniquement en JSON strict :
                             "confidence": "Paiement groupé, répartition manuelle requise.",
                         }
                     break
+
+        # Pass 4b: a transfer labelled as grouped that names no supplier. Only an exact sum counts, and a person still
+        # has to confirm it, so the invoices go to manual review with the transfer attached.
+        for txn in prepared_txns:
+            label = f"{txn.get('description') or ''} {txn.get('reference') or ''}".upper()
+            if txn["transaction_id"] in used_txn_ids or "GROUP" not in label:
+                continue
+            open_items = [
+                it for it in remaining_after_partial
+                if it["inv_id"] not in grouped_matched_ids and it["total_ttc"] < txn["_debit_dec"]
+            ]
+            matches = [
+                combo
+                for k in range(2, min(MAX_UNNAMED_GROUP, len(open_items)) + 1)
+                for combo in itertools.combinations(open_items, k)
+                if abs(sum(c["total_ttc"] for c in combo) - txn["_debit_dec"]) <= Decimal("0.01")
+            ]
+            if len(matches) != 1:
+                continue  # no exact sum, or several: naming invoices would be a guess
+            used_txn_ids.add(txn["transaction_id"])
+            for it in matches[0]:
+                grouped_matched_ids.add(it["inv_id"])
+                dated_after = bool(it["inv_date"] and txn["_date_obj"] and txn["_date_obj"] < it["inv_date"])
+                results[it["inv_id"]] = {
+                    "invoice_id": it["inv_id"],
+                    "predicted_status": STATUS_MANUAL,
+                    "matched_transaction_ids": [txn["transaction_id"]],
+                    "paid_amount": "0.00",
+                    "remaining_amount": str(it["total_ttc"]),
+                    "explanation": (
+                        f"Virement groupé ({txn['transaction_id']}) égal à la somme de {len(matches[0])} factures, "
+                        "sans nom de fournisseur: répartition à confirmer."
+                        + (" Attention: le virement est antérieur à cette facture." if dated_after else "")
+                    ),
+                    "confidence": "Paiement groupé, répartition manuelle requise.",
+                }
 
         remaining_after_grouped = [
             it for it in remaining_after_partial if it["inv_id"] not in grouped_matched_ids
