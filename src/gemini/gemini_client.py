@@ -122,6 +122,7 @@ class GeminiClient:
         self.cache_hit_count = 0
         self.failed_call_count = 0
         self.last_prompt_hash: Optional[str] = None
+        self.has_api_key = bool(self.api_key) and not self.api_key.startswith("mock_")
         self.rate_limiter = RateLimiter(max_requests=12, window_seconds=60.0, min_spacing=4.8)
 
     def _load_cache(self) -> Dict[str, Dict[str, Any]]:
@@ -161,6 +162,7 @@ class GeminiClient:
         prompt: str,
         system_instruction: str = "",
         temperature: float = 0.0,
+        response_mime_type: str = "application/json",
     ) -> str:
         """
         Generate content from Gemini with strict-mode checking and disk caching.
@@ -192,7 +194,9 @@ class GeminiClient:
         # Call live API if key is present
         if self.api_key and not self.api_key.startswith("mock_"):
             try:
-                response_text = self._call_gemini_api_with_retry(prompt, system_instruction, temperature)
+                response_text = self._call_gemini_api_with_retry(
+                    prompt, system_instruction, temperature, response_mime_type=response_mime_type
+                )
                 self.call_count += 1
                 self.cache[req_hash] = {
                     "source": "real",
@@ -215,30 +219,22 @@ class GeminiClient:
 
         # Non-strict mode fallback (UNIT TESTS ONLY)
         if not self.strict_mode:
-            simulated_response = self._simulate_test_response(prompt)
-            self.cache[req_hash] = {
-                "source": "mock",
-                "model": self.model_name,
-                "temperature": temperature,
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-                "prompt_hash": req_hash,
-                "response_text": simulated_response,
-            }
-            self._save_cache()
-            return simulated_response
+            # Never cached: a mock written to the shared cache could later be read as a real answer.
+            return self._simulate_test_response(prompt)
 
         self.failed_call_count += 1
         raise GeminiAPIError("Failed to obtain a valid Gemini response in strict mode.")
 
     def _call_gemini_api_with_retry(
-        self, prompt: str, system_instruction: str, temperature: float, max_retries: int = 6
+        self, prompt: str, system_instruction: str, temperature: float, max_retries: int = 6,
+        response_mime_type: str = "application/json",
     ) -> str:
         """Call Gemini API with rate limiting and retry on transient 429/503 errors."""
         last_exc = None
         for attempt in range(max_retries):
             self.rate_limiter.wait_if_needed()
             try:
-                return self._call_gemini_api(prompt, system_instruction, temperature)
+                return self._call_gemini_api(prompt, system_instruction, temperature, response_mime_type)
             except GeminiModelNotFoundError:
                 raise
             except requests.HTTPError as e:
@@ -269,7 +265,9 @@ class GeminiClient:
                 raise
         raise last_exc
 
-    def _call_gemini_api(self, prompt: str, system_instruction: str, temperature: float) -> str:
+    def _call_gemini_api(
+        self, prompt: str, system_instruction: str, temperature: float, response_mime_type: str = "application/json"
+    ) -> str:
         """Call Google Generative Language REST API using x-goog-api-key header."""
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -284,7 +282,7 @@ class GeminiClient:
             ],
             "generationConfig": {
                 "temperature": temperature,
-                "responseMimeType": "application/json",
+                "responseMimeType": response_mime_type,
             }
         }
         if system_instruction:
