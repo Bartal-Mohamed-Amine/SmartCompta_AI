@@ -275,10 +275,13 @@ class Scorer:
         case_mapping: Dict[str, Dict[str, Any]],
         config_name: str,
         gemini_used: bool = True,
+        extraction_ran: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """
         Score all 24 cases for a specific configuration with explicit numerators and denominators.
         """
+        # Metrics are "not measured" when nothing was extracted, whichever backend was meant to do it.
+        measured = gemini_used if extraction_ran is None else extraction_ran
         e2e_correct = 0
         valid_correct = 0
         invalid_refused = 0
@@ -364,20 +367,20 @@ class Scorer:
             "total_cases": total_cases,
             "e2e_correct_cases": e2e_correct,
             "valid_correct_cases": valid_correct,
-            "e2e_accuracy": (e2e_correct / total_cases if total_cases else 0.0) if gemini_used else None,
+            "e2e_accuracy": (e2e_correct / total_cases if total_cases else 0.0) if measured else None,
             "total_invalid": total_invalid,
             "invalid_correctly_refused": invalid_refused,
             "invalid_refusal_rate": (invalid_refused / total_invalid) if total_invalid else 0.0,
             "total_valid": total_valid,
             "classification_correct": doc_type_correct_count,
             "classification_accuracy": (doc_type_correct_count / total_cases) if total_cases else 0.0,
-            "field_level_correct": total_correct_fields if gemini_used else None,
+            "field_level_correct": total_correct_fields if measured else None,
             "field_level_total": total_evaluated_fields,
-            "field_level_accuracy": field_accuracy if gemini_used else None,
-            "payment_method_correct": pm_correct_count if gemini_used else None,
-            "payment_method_accuracy": ((pm_correct_count / total_valid) if total_valid else 0.0) if gemini_used else None,
-            "reconciliation_correct": recon_correct_count if gemini_used else None,
-            "reconciliation_accuracy": ((recon_correct_count / total_valid) if total_valid else 0.0) if gemini_used else None,
+            "field_level_accuracy": field_accuracy if measured else None,
+            "payment_method_correct": pm_correct_count if measured else None,
+            "payment_method_accuracy": ((pm_correct_count / total_valid) if total_valid else 0.0) if measured else None,
+            "reconciliation_correct": recon_correct_count if measured else None,
+            "reconciliation_accuracy": ((recon_correct_count / total_valid) if total_valid else 0.0) if measured else None,
             "case_results": case_results,
             "failed_cases": failed_cases,
         }

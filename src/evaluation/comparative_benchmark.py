@@ -58,14 +58,19 @@ class ComparativeBenchmark:
         strict_mode: bool = True,
         dataset: str = "eval",
         output_dir: Optional[Path] = None,
+        extractor: str = "gemini",
     ):
+        self.extractor = extractor
         self.dataset = dataset.strip().lower()
         self.paths = get_dataset_paths(self.dataset)
-        default_out = RESULTS_DIR / ("run_final" if self.dataset == "eval" else "dev_run")
+        if extractor == "offline":
+            default_out = RESULTS_DIR / f"offline_{self.dataset}"
+        else:
+            default_out = RESULTS_DIR / ("run_final" if self.dataset == "eval" else "dev_run")
         self.output_dir = Path(output_dir or default_out)
 
-        self.gemini = gemini_client or GeminiClient(strict_mode=strict_mode)
-        self.pipeline = SmartComptaPipeline(gemini_client=self.gemini)
+        self.gemini = None if extractor == "offline" else (gemini_client or GeminiClient(strict_mode=strict_mode))
+        self.pipeline = SmartComptaPipeline(gemini_client=self.gemini, extractor=extractor)
         self.scorer = Scorer(dataset=self.dataset)
         self.cases = anonymize_evaluation_cases(dataset=self.dataset)
         self.mapping = load_anonymized_mapping(dataset=self.dataset)
@@ -268,6 +273,50 @@ Relevés bancaires :
         )
         scored["tie_break_provenance"] = self.pipeline.reconciliation_engine.get_tiebreak_provenance()
         return scored
+
+    # ─── Offline Run (No Language Model) ──────────────────────────────────────
+
+    def run_offline(self) -> Dict[str, Any]:
+        """
+        Score the pipeline with the rule-based extractor, with and without validation. There is no Gemini baseline
+        here: this answers "what does the project do without an API key", not the charter claim.
+        """
+        if self.extractor != "offline":
+            raise ValueError("run_offline() needs ComparativeBenchmark(extractor='offline')")
+        bank_txns = self.extract_all_bank_statements()
+        configurations = {}
+        for tag, label, skip in (
+            ("full_pipeline", "SmartCompta AI (offline)", False),
+            ("ablation_pipeline", "Offline without validation", True),
+        ):
+            predictions = self.pipeline.process_batch(self.cases, bank_txns, skip_validation=skip)
+            self._save_predictions(tag, predictions)
+            configurations[tag] = self.scorer.score_configuration(
+                predictions, self.mapping, label, gemini_used=False, extraction_ran=True
+            )
+
+        results = {
+            "provenance": {
+                "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "dataset": self.dataset,
+                "git_commit": get_git_commit(),
+                "extractor": self.pipeline.offline_extractor.name,
+                "real_api_calls": 0,
+            },
+            "bank_transaction_evaluation": self.scorer.score_bank_transactions(bank_txns),
+            "bank_statement_validation": self.statement_validation,
+            "configurations": configurations,
+        }
+        with open(self.output_dir / "benchmark_results.json", "w", encoding="utf-8") as f:
+            json.dump(results, f, ensure_ascii=False, indent=2)
+
+        for conf in configurations.values():
+            print(
+                f"  {conf['config_name']}: {conf['e2e_correct_cases']}/{conf['total_cases']} cases, "
+                f"{conf['invalid_correctly_refused']}/{conf['total_invalid']} refusals"
+            )
+        self.print_failure_report(results)
+        return results
 
     # ─── Run All Configurations and Produce Deliverables ───────────────────────
 

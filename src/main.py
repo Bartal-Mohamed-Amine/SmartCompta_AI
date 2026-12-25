@@ -409,18 +409,20 @@ def cmd_generate_dev(seed: int, overwrite: bool):
     return result
 
 
-def cmd_run_benchmark(dataset: str = "eval") -> Dict[str, Any]:
+def cmd_run_benchmark(dataset: str = "eval", offline: bool = False) -> Dict[str, Any]:
     """Run honest comparative benchmark (SmartCompta AI vs Gemini Baseline vs Ablation)."""
     print(f"\n=== Running Comparative Evaluation Benchmark (dataset={dataset.upper()}) ===\n")
-    cb = ComparativeBenchmark(dataset=dataset)
-    results = cb.run_all()
-    return results
+    if offline:
+        return ComparativeBenchmark(dataset=dataset, extractor="offline").run_offline()
+    return ComparativeBenchmark(dataset=dataset).run_all()
 
 
-def cmd_run_pipeline(file_path: Optional[str] = None, dataset: str = "eval") -> Dict[str, Any]:
+def cmd_run_pipeline(
+    file_path: Optional[str] = None, dataset: str = "eval", offline: bool = False
+) -> Dict[str, Any]:
     """Run the 5-capability pipeline on a single document or all cases in a dataset."""
-    pipeline = SmartComptaPipeline()
-    cb = ComparativeBenchmark(dataset=dataset)
+    cb = ComparativeBenchmark(dataset=dataset, extractor="offline" if offline else "gemini")
+    pipeline = cb.pipeline
     bank_txns = cb.extract_all_bank_statements()
 
     if file_path:
@@ -562,6 +564,10 @@ def main():
         help="Run 5-capability pipeline on a single file or ALL evaluation cases"
     )
     parser.add_argument(
+        "--offline", action="store_true",
+        help="With --benchmark or --pipeline: use the rule-based extractor, no API key needed"
+    )
+    parser.add_argument(
         "--ui", action="store_true",
         help="Launch interactive Gradio Web UI dashboard and Gemini chatbot"
     )
@@ -622,9 +628,9 @@ def main():
         if args.reconcile:
             cmd_reconcile()
         if args.benchmark:
-            cmd_run_benchmark(dataset=args.dataset)
+            cmd_run_benchmark(dataset=args.dataset, offline=args.offline)
         if args.pipeline:
-            cmd_run_pipeline(None if args.pipeline == "ALL" else args.pipeline, dataset=args.dataset)
+            cmd_run_pipeline(None if args.pipeline == "ALL" else args.pipeline, dataset=args.dataset, offline=args.offline)
 
 
 if __name__ == "__main__":
